@@ -1,0 +1,33 @@
+---
+import TrackNav from '../../components/TrackNav.astro';
+import TrackRow from '../../components/TrackRow.astro';
+import Base from '../../layouts/Base.astro';
+import { inModule, modules, problems } from '../../lib/content.ts';
+import { FIRST_GAP, gapAfter } from '../../lib/progress.ts';
+---
+<Base title="Tracker" description="Tick off every problem and get each one back for review.">
+  <div class="page tracker">
+    <h1>Tracker</h1>
+    <p class="intro">Tick a problem when you solve it. It comes back under Review {FIRST_GAP} days later, then after {gapAfter(2)}, {gapAfter(3)} and {gapAfter(4)} days, with a longer gap each time you solve it again.</p>
+    <TrackNav on="problems" />
+    <div class="overall">
+      <div class="tally" data-tally=""><span><b>0</b> of {problems.length} solved</span><progress max={problems.length} value="0" aria-label="All problems solved"></progress></div>
+      <button type="button" data-reset="" disabled>Reset everything</button>
+    </div>
+    {modules.map((m) => (
+      <details class="topic" data-topic={m.slug}>
+        <summary>
+          <h2>{m.title}</h2>
+          <span class="tally" data-tally={m.slug}><span><b>0</b> / {inModule(m.slug).length}</span><progress max={inModule(m.slug).length} value="0" aria-label={`${m.title} solved`}></progress></span>
+        </summary>
+        {m.sections.map((s) => (
+          <section>
+            {m.sections.length > 1 && <h3>{s.title}</h3>}
+            <ol class="track">{inModule(m.slug).filter((p) => p.section === s.slug).map((p) => <TrackRow p={p} />)}</ol>
+          </section>
+        ))}
+        <button type="button" data-reset={m.slug} data-title={m.title} disabled>Reset {m.title}</button>
+      </details>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import TrackNav from '../../components/TrackNav.astro';
+import TrackRow from '../../components/TrackRow.astro';
+import Base from '../../layouts/Base.astro';
+import { problems, url } from '../../lib/content.ts';
+import { FIRST_GAP } from '../../lib/progress.ts';
+---
+<Base title="Review" description="Solved problems that are due to be solved again.">
+  <div class="page tracker">
+    <h1>Review</h1>
+    <p class="intro">Solve each due problem again, then press Solved again. Each time, it stays away twice as long. Untick a problem to take it out of the loop.</p>
+    <TrackNav on="review" />
+    <section>
+      <h2>Due now<span class="count" data-size="due"></span></h2>
+      <ol class="track review" data-list="due"></ol>
+      <p class="soft" data-empty="due">Nothing to review today.</p>
+    </section>
+    <section>
+      <h2>Coming up<span class="count" data-size="later"></span></h2>
+      <ol class="track review" data-list="later"></ol>
+      <p class="soft" data-empty="later">Problems you tick on the <a href={url('/tracker')}>tracker</a> wait here, {FIRST_GAP} days the first time.</p>
+    </section>
+    <ol hidden data-list="rest">{problems.map((p) => <TrackRow p={p} review />)}</ol>
+  </div>
+</Base>

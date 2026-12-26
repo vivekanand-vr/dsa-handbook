@@ -1,12 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { BOOKS, notesOf, url } from '../../lib/content.ts';
+// one line for each part, by the last piece of its address
+const about: Record<string, string> = {
+  'big-o-basics': 'What Big O means, the ranking from O(1) to O(n!), and what the limits on n tell you.',
+  'complexity-from-code': 'Loops, recursion, space and amortized cost, with six practice questions.',
+  'sorting-algorithms-compared': 'Tables, measured times, and when to use merge, quick, heap or insertion sort.',
+  'cheat-sheet': 'Data structures, C++ containers, graphs, common patterns and popular comparisons.',
+};
 const book = BOOKS.find((b) => b.slug === 'complexity-analysis')!;
 ---
 <Base title={book.title} description={book.blurb}>
   <div class="page">
     <h1>{book.title}</h1>
     <p class="intro">{book.blurb}</p>
-    <ol class="rows">{notesOf('complexity-analysis').map((n) => <li><a href={url(n.route)}>{n.title}</a></li>)}</ol>
+    <ol class="rows">{notesOf('complexity-analysis').map((n) => <li><a href={url(n.route)}>{n.title}</a><span class="soft">{about[n.route.split('/').pop()!]}</span></li>)}</ol>
   </div>
 </Base>

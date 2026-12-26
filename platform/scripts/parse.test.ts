@@ -59,6 +59,7 @@ test('helpers move out of the solution, unless they are the solution', () => {
   const code = 'int solve() {\n  return 1;\n}\n\nvoid printIt() {\n}';
   assert.match(splitHelpers(code, 'x').helpers, /^void printIt/);
   assert.equal(splitHelpers('Node* buildTree() {\n}', 'build_tree').helpers, '');
+  assert.equal(splitHelpers('int buildMatrix(int n) {\n}\n\nint buildList(int n) {\n}', 'graph_representation').helpers, '');
 });
 
 // Nothing the author wrote may be lost: every word of every comment and every code line must survive.

@@ -596,4 +596,4 @@ for (auto& it : v) {
 - [../../Module%2002-Sorting%20Algorithms/SORTING_ALGORITHMS.md](../../Module%2002-Sorting%20Algorithms/SORTING_ALGORITHMS.md) — the `O(n log n)` that every algorithm in this note is paying for.
 - [../../C%2B%2B%20Data%20Structures/04-CPP-Pair-Reference.md](../../C%2B%2B%20Data%20Structures/04-CPP-Pair-Reference.md) — `pair` and custom comparators, the mechanics behind every sort key here.
 - [../../C%2B%2B%20Data%20Structures/01-CPP-Vector-Reference.md](../../C%2B%2B%20Data%20Structures/01-CPP-Vector-Reference.md) — `sort`, `max_element`, and the slot-table idioms.
-- [../../Analysis%20of%20algorithms/Part_05_Advanced_Analysis_Techniques.md](../../Analysis%20of%20algorithms/Part_05_Advanced_Analysis_Techniques.md) — amortised analysis, which is what makes the DSU's `α(n)` claim in §7 meaningful.
+- [../../Analysis%20of%20algorithms/Part_02_Complexity_From_Code.md](../../Analysis%20of%20algorithms/Part_02_Complexity_From_Code.md) — amortized cost, the idea behind the DSU's `α(n)` claim in §7.

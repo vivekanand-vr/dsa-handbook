@@ -217,7 +217,7 @@ function GraphView({ v }: { v: Of<'graph'> }) {
         {v.nodes.map((n) => (
           <g key={n.id} className={cls('node', v.tones?.[n.id])}>
             <circle cx={p(n.id).x} cy={p(n.id).y} r="19" />
-            <text x={p(n.id).x} y={p(n.id).y + 6}>{n.id}</text>
+            <text x={p(n.id).x} y={p(n.id).y + 6}>{n.v ?? n.id}</text>
             {v.badges && <text className="badge" x={p(n.id).x} y={p(n.id).y + 36}>{v.badges[n.id]}</text>}
           </g>
         ))}

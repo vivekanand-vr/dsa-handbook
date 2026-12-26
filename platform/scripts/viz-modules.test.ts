@@ -1,18 +1,17 @@
-// The arrays, binary search, strings, linked list, bit manipulation and BST modules are fully covered: every problem has a visualization
+// Every module in FULL is fully covered: every problem has a visualization
 // with several dry runs, and every answer is checked against an independent one on random input.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { test } from 'node:test';
 import { type Args, examplesOf, type Frame, lineOf, parseInput, pickFunctions, type Viz } from '../src/viz/core.ts';
 import { VIZ, vizById } from '../src/viz/index.ts';
-import { buildCatalog, REPO } from './catalog.ts';
+import { buildCatalog } from './catalog.ts';
+import { pageCode } from './page-code.ts';
 
-const FULL = ['arrays', 'binary-search', 'strings', 'linked-list', 'bit-manipulation', 'binary-search-trees', 'stacks-and-queues', 'sliding-window-and-two-pointers', 'greedy-algorithms', 'recursion', 'binary-trees'];
+const FULL = ['arrays', 'binary-search', 'strings', 'linked-list', 'bit-manipulation', 'binary-search-trees', 'stacks-and-queues', 'sliding-window-and-two-pointers', 'greedy-algorithms', 'recursion', 'binary-trees', 'heaps', 'graphs', 'dynamic-programming', 'tries'];
 const covered = buildCatalog().problems.filter((p) => FULL.includes(p.module));
 const sources = new Map<string, string[]>();
 const codeOf = (v: Viz) => {
-  if (!sources.has(v.id)) sources.set(v.id, pickFunctions(fs.readFileSync(path.join(REPO, v.file), 'utf8').replace(/\r/g, ''), v.fns));
+  if (!sources.has(v.id)) sources.set(v.id, pickFunctions(pageCode(v.file), v.fns));
   return sources.get(v.id)!;
 };
 const inspect = (v: Viz, frames: Frame[], what: string) => {
@@ -100,7 +99,9 @@ const compare = (id: string, make: () => [Args, unknown] | null, tidy: (x: any) 
       inspect(v, frames, what);
       const got = frames.at(-1)!.vars!.ans;
       assert.notEqual(got, undefined, `${what}: no answer`);
-      assert.equal(tidy(got), want, what);
+      // some problems have several right answers: then the expected value is a test for one
+      if (typeof want === 'function') assert.ok(want(got), `${what}: ${got}`);
+      else assert.equal(tidy(got), want, what);
       ran++;
     }
     assert.ok(ran > 25, `only ${ran} rounds`);
@@ -942,6 +943,273 @@ compare('build-in-post', () => { const t = randTree(8); return [{ order: post(t.
 compare('serialize-tree', () => { const t = randTree(); let s = ''; const q: (Node | null)[] = [t.root]; while (q.length) { const n = q.shift()!; s += n ? `${n.v},` : 'null,'; if (n) q.push(n.l, n.r); } return [{ level: t.level }, s]; });
 compare('flatten-tree', () => { const t = randTree(); return [{ level: t.level }, csv(pre(t.root))]; });
 
+// heaps
+const isHeap = (a: number[], ok: (p: number, c: number) => boolean) => a.every((x, i) => !i || ok(a[(i - 1) >> 1], x));
+const numbers = (s: string) => s.split(', ').map(Number);
+compare('priority-queue', () => {
+  // the same slots as the C++ heap, so that change and remove hit the same values
+  const h: number[] = [];
+  const got: number[] = [];
+  const swap = (i: number, j: number) => ([h[i], h[j]] = [h[j], h[i]]);
+  const up = (i: number): void => { const p = (i - 1) >> 1; if (i > 0 && h[p] < h[i]) (swap(i, p), up(p)); };
+  const down = (i: number): void => { const c = [2 * i + 1, 2 * i + 2].filter((x) => x < h.length).sort((x, y) => h[y] - h[x] || x - y)[0]; if (c !== undefined && h[c] > h[i]) (swap(i, c), down(c)); };
+  const ops = Array.from({ length: rnd(1, 12) }, () => {
+    const [kind, i, x] = [h.length ? rnd(0, 6) : rnd(0, 3), rnd(0, Math.max(0, h.length - 1)), rnd(0, 30)];
+    if (kind < 3) return (h.push(x), up(h.length - 1), `push ${x}`);
+    if (kind === 3) return (got.push(h[0] ?? -1), 'top');
+    if (kind === 4) { got.push(h[0]); const last = h.pop()!; if (h.length) ((h[0] = last), down(0)); return 'pop'; }
+    if (kind === 5) { const old = h[i]; h[i] = x; (x > old ? up : down)(i); return `change ${i} ${x}`; }
+    const last = h.pop()!;
+    if (i < h.length) ((h[i] = last), up(i), down(i));
+    return `remove ${i}`;
+  });
+  return [{ ops: ops.join(', ') }, csv(got) || 'none'];
+});
+compare('binary-heap', () => { const a = list(rnd(1, 8), 0, 20); const x = rnd(0, 20); const up = asc([...a, x]); const min = rnd(0, 1); return [{ arr: a, type: min ? 'min' : 'max', x }, csv(min ? up : up.reverse())]; });
+compare('is-min-heap', arr(() => { const a = list(rnd(1, 8), 0, 9); return rnd(0, 1) ? asc(a) : a; }, (a) => isHeap(a, (p, c) => p <= c)));
+compare('min-to-max-heap', arr(() => asc(list(rnd(1, 10), 0, 20)), (a) => (got: string) => isHeap(numbers(got), (p, c) => p >= c) && csv(asc(numbers(got))) === csv(a)));
+compare('kth-smallest', () => { const a = list(rnd(1, 10), 0, 20); const k = rnd(1, a.length); return [{ arr: a, k }, asc(a)[k - 1]]; });
+compare('sort-k-sorted', () => { const a = asc(list(rnd(1, 10), 0, 20)); const k = rnd(0, 4); const b: number[] = []; for (let i = 0; i < a.length; i += k + 1) b.push(...shuffle(a.slice(i, i + k + 1))); const args = { arr: b, k }; return vizById('sort-k-sorted').check!(args) ? null : [args, csv(a)]; });
+compare('merge-k-lists', () => { const ls = Array.from({ length: rnd(1, 4) }, () => asc(list(rnd(0, 5), 0, 20))); if (!ls.flat().length) return null; return [{ lists: ls.map(csv).join('; ') }, csv(asc(ls.flat()))]; });
+compare('replace-by-rank', arr(() => list(rnd(1, 9), 0, 9), (a) => { const s = asc([...new Set(a)]); return csv(a.map((x) => s.indexOf(x) + 1)); }));
+compare('task-scheduler-heap', () => { const t = list(rnd(1, 12), 0, 3).map((x) => 'ABCD'[x]).join(''); const n = rnd(0, 5); const f = [...new Set(t)].map((c) => t.split(c).length - 1); const m = Math.max(...f); return [{ tasks: t, n }, Math.max(t.length, (m - 1) * (n + 1) + f.filter((x) => x === m).length)]; });
+compare('hand-of-straights', () => {
+  const k = rnd(1, 3);
+  const hand = rnd(0, 1) ? shuffle(Array.from({ length: rnd(1, 3) }, () => rnd(0, 4)).flatMap((s) => Array.from({ length: k }, (_, i) => s + i))) : list(rnd(1, 9), 0, 5);
+  let left = asc(hand);
+  let ok = !(hand.length % k);
+  while (ok && left.length) for (let v = left[0], i = 0; i < k; i++, v++) { const p = left.indexOf(v); if (p < 0) ok = false; else left = left.filter((_, q) => q !== p); }
+  return [{ hand, k }, ok];
+});
+compare('design-twitter', () => {
+  const all: [number, number][] = []; const follows = new Set<string>(); const feeds: string[] = []; let id = 1;
+  const ops = Array.from({ length: rnd(1, 14) }, () => {
+    const [kind, u, v] = [rnd(0, 5), rnd(1, 3), rnd(1, 3)];
+    if (kind < 2) return (all.push([u, id]), `post ${u} ${id++}`);
+    if (kind === 2) return (follows.add(`${u}>${v}`), `follow ${u} ${v}`);
+    if (kind === 3) return (follows.delete(`${u}>${v}`), `unfollow ${u} ${v}`);
+    feeds.push(`[${csv(all.filter(([w]) => w === u || follows.has(`${u}>${w}`)).map((x) => x[1]).reverse().slice(0, 10))}]`);
+    return `feed ${u}`;
+  });
+  return [{ ops: ops.join(', ') }, feeds.join(' ') || 'none'];
+});
+compare('connect-ropes', arr(() => list(rnd(1, 6), 1, 20), (a) => { const go = (x: number[]): number => (x.length < 2 ? 0 : Math.min(...x.flatMap((p, i) => x.slice(i + 1).map((q, j) => p + q + (x.length > 5 && p + q > asc(x)[0] + asc(x)[1] ? 1e9 : go([p + q, ...x.filter((_, z) => z !== i && z !== i + 1 + j)])))))); return go(a); }));
+compare('kth-largest-stream', () => { const k = rnd(1, 4); const a = list(rnd(k - 1, 6), 0, 20); const adds = list(rnd(1, 6), 0, 20); return [{ k, arr: a, adds }, csv(adds.map((_, i) => asc([...a, ...adds.slice(0, i + 1)]).at(-k)!))]; });
+compare('max-sum-combinations', () => { const n = rnd(1, 4); const [a, b] = [list(n, 0, 9), list(n, 0, 9)]; const k = rnd(1, n * n); return [{ a, b, k }, csv(asc(a.flatMap((x) => b.map((y) => x + y))).reverse().slice(0, k))]; });
+compare('median-stream', arr(() => list(rnd(1, 9), 0, 20), (a) => csv(a.map((_, i) => { const s = asc(a.slice(0, i + 1)); return (s[i >> 1] + s[(i + 1) >> 1]) / 2; }))));
+compare('top-k-frequent', () => { const a = list(rnd(1, 12), 0, 5); const f = [...new Set(a)].map((x) => [a.filter((y) => y === x).length, x]).sort((x, y) => y[0] - x[0] || y[1] - x[1]); const args = { arr: a, k: rnd(1, f.length) }; return vizById('top-k-frequent').check!(args) ? null : [args, csv(f.slice(0, args.k).map((x) => x[1]))]; });
+
+// graphs: a random graph, and distances found by relaxing every pair through every vertex
+type Edges = number[][];
+const graph = (n: number, m: number, { directed = false, w = null as [number, number] | null, dag = false, from = 0 } = {}): Edges => {
+  const all = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => [i + from, j + from])).flat().filter(([a, b]) => (directed && !dag ? a !== b : a < b));
+  return shuffle(all.map((_, i) => i)).slice(0, m).map((i) => (directed || rnd(0, 1) ? all[i] : [all[i][1], all[i][0]])).map((e) => (w ? [...e, rnd(...w)] : e));
+};
+const dists = (n: number, edges: Edges, directed = false) => {
+  const d = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : Infinity)));
+  for (const [a, b, w = 1] of edges) { d[a][b] = Math.min(d[a][b], w); if (!directed) d[b][a] = Math.min(d[b][a], w); }
+  for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+  return d;
+};
+const parts = (n: number, edges: Edges) => { const d = dists(n, edges); return [...new Set(Array.from({ length: n }, (_, i) => d[i].flatMap((x, j) => (x < Infinity ? [j] : [])).join(' ')))]; };
+const cyclic = (n: number, edges: Edges) => { const d = dists(n, edges, true); return edges.some(([a, b]) => d[b][a] < Infinity); };
+const show = (x: number) => (x === Infinity ? '∞' : x);
+const sets = (s: string) => s.slice(1, -1).split('] [').map((x) => numbers(x).sort((a, b) => a - b).join(' ')).sort().join('|');
+const plain = () => { const n = rnd(1, 6); return { n, edges: graph(n, rnd(0, 8)) }; };
+const arrows = () => { const n = rnd(1, 6); return { n, edges: graph(n, rnd(0, 7), { directed: true }) }; };
+const inOrder = (order: number[], n: number, edges: Edges) => order.length === n && new Set(order).size === n && edges.every(([a, b]) => order.indexOf(a) < order.indexOf(b));
+
+compare('graph-representation', () => { const g = plain(); return [g, Array.from({ length: g.n }, (_, i) => `${i}: ${g.edges.filter((e) => e.includes(i)).map((e) => e[0] + e[1] - i).join(' ') || '–'}`).join(', ')]; });
+compare('provinces', () => { const { n, edges } = plain(); const m = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => Number(i === j || edges.some((e) => e.includes(i) && e.includes(j))))); return [{ m }, parts(n, edges).length]; });
+compare('connected-components', () => { const g = plain(); return [g, parts(g.n, g.edges).sort().join('|')]; }, sets);
+for (const id of ['undirected-cycle-dfs', 'undirected-cycle-bfs']) compare(id, () => { const g = plain(); return [g, g.edges.length > g.n - parts(g.n, g.edges).length]; });
+compare('bipartite', () => { const g = plain(); return [g, Array.from({ length: 1 << g.n }, (_, m) => m).some((m) => g.edges.every(([a, b]) => ((m >> a) ^ (m >> b)) & 1))]; });
+const dists2 = (g: { n: number; edges: Edges }, s: number) => dists(g.n, g.edges)[s];
+compare('bfs', () => { const g = plain(); const d = dists2(g, 0); return [g, (got: string) => { const o = numbers(got); return csv(asc(o)) === csv(d.flatMap((x, i) => (x < Infinity ? [i] : []))) && o.every((v, i) => !i || d[o[i - 1]] <= d[v]); }]; });
+compare('dfs', () => { const g = plain(); const order: number[] = []; const go = (u: number) => { order.push(u); for (const e of g.edges) if (e.includes(u) && !order.includes(e[0] + e[1] - u)) go(e[0] + e[1] - u); }; go(0); return [g, csv(order)]; });
+const wordSet = () => { const all = ['a', 'b', 'c'].flatMap((x) => ['a', 'b', 'c'].flatMap((y) => ['a', 'b'].map((z) => x + y + z))); const w = shuffle(all.map((_, i) => i)).map((i) => all[i]); return { from: w[0], to: w[1], dict: w.slice(rnd(0, 6) ? 1 : 2, rnd(4, 9)) }; };
+const apart = (a: string, b: string) => [...a].filter((c, i) => c !== b[i]).length === 1;
+const ladders = ({ from, to, dict }: ReturnType<typeof wordSet>) => {
+  let paths = [[from]];
+  for (const seen = new Set([from]); dict.includes(to) && paths.length; ) {
+    const hit = paths.filter((p) => p.at(-1) === to);
+    if (hit.length) return hit;
+    paths = paths.flatMap((p) => dict.filter((w) => !seen.has(w) && apart(w, p.at(-1)!)).map((w) => [...p, w]));
+    paths.forEach((p) => seen.add(p.at(-1)!));
+  }
+  return [];
+};
+compare('word-ladder', () => { const x = wordSet(); return [{ ...x, dict: x.dict.join(' ') }, ladders(x)[0]?.length ?? 0]; });
+compare('word-ladder-ii', () => { const x = wordSet(); return [{ ...x, dict: x.dict.join(' ') }, ladders(x).map((p) => p.join(' → ')).sort().join(', ') || 'none']; }, (s) => s.split(', ').sort().join(', '));
+
+/** Everything connected to a start cell, found by growing the set until it stops. */
+const spread = (m: number[][], start: string[], ok: (v: number, i: number, j: number) => boolean) => {
+  const on = new Set(start);
+  for (let size = -1; size !== on.size; ) { size = on.size; m.forEach((x, i) => x.forEach((v, j) => { if (ok(v, i, j) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => on.has(`${i + a},${j + b}`))) on.add(`${i},${j}`); })); }
+  return on;
+};
+const cellsOf = (m: number[][]) => m.flatMap((x, i) => x.map((v, j) => ({ v, i, j, k: `${i},${j}`, edge: !i || !j || i === m.length - 1 || j === x.length - 1 })));
+const bits = (n = rnd(1, 5), m = rnd(1, 5)) => matrix(n, m, 0, 2).map((x) => x.map((v) => Number(v > 0)));
+const slashed = (m: unknown[][], by = ' ') => m.map((x) => x.join(by)).join(' / ');
+const islandsOf = (m: number[][]) => { const left = new Set(cellsOf(m).filter((c) => c.v).map((c) => c.k)); const all: string[][] = []; for (const k of left) { const on = [...spread(m, [k], (v) => !!v)]; on.forEach((x) => left.delete(x)); all.push(on); } return all; };
+compare('flood-fill', () => { const m = matrix(rnd(1, 5), rnd(1, 5), 0, 1); const [sr, sc, color] = [rnd(0, m.length - 1), rnd(0, m[0].length - 1), rnd(0, 3)]; const on = spread(m, [`${sr},${sc}`], (v) => v === m[sr][sc]); return [{ m, sr, sc, color }, slashed(m.map((x, i) => x.map((v, j) => (on.has(`${i},${j}`) ? color : v))))]; });
+compare('zero-one-matrix', () => { const m = bits(); const zero = cellsOf(m).filter((c) => !c.v); return zero.length ? [{ m }, slashed(m.map((x, i) => x.map((_, j) => Math.min(...zero.map((z) => Math.abs(z.i - i) + Math.abs(z.j - j))))))] : null; });
+const outside = (m: number[][]) => spread(m, cellsOf(m).filter((c) => c.v && c.edge).map((c) => c.k), (v) => !!v);
+compare('surrounded-regions', () => { const m = bits(); const on = outside(m); return [{ board: m.map((x) => x.map((v) => 'XO'[v]).join('')).join('; ') }, slashed(m.map((x, i) => x.map((_, j) => (on.has(`${i},${j}`) ? 'O' : 'X'))), '')]; });
+compare('enclaves', () => { const m = bits(); return [{ m }, cellsOf(m).filter((c) => c.v).length - outside(m).size]; });
+const shape = (k: string[]) => { const p = k.map((x) => x.split(',').map(Number)); const [a, b] = [0, 1].map((z) => Math.min(...p.map((x) => x[z]))); return p.map(([x, y]) => `${x - a},${y - b}`).sort().join(' '); };
+const turn = (k: string[]) => k.map((x) => { const [a, b] = x.split(',').map(Number); return `${b},${-a}`; });
+const flip = (k: string[]) => k.map((x) => { const [a, b] = x.split(',').map(Number); return `${a},${-b}`; });
+compare('distinct-islands', () => { const m = matrix(rnd(1, 5), rnd(1, 6), 0, 1); return [{ m }, new Set(islandsOf(m).map(shape)).size]; });
+compare('distinct-islands-ii', () => { const m = matrix(rnd(1, 5), rnd(1, 6), 0, 1); return [{ m }, new Set(islandsOf(m).map((k) => { const all: string[] = []; for (let i = 0; i < 4; i++) { all.push(shape(k), shape(flip(k))); k = turn(k); } return all.sort()[0]; })).size]; });
+compare('rotting-oranges', () => { const m = matrix(rnd(1, 4), rnd(1, 5), 0, 2); let on = new Set(cellsOf(m).filter((c) => c.v === 2).map((c) => c.k)); const goal = cellsOf(m).filter((c) => c.v).length; let t = 0; while (on.size < goal) { const next = new Set(on); for (const c of cellsOf(m)) if (c.v === 1 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => on.has(`${c.i + a},${c.j + b}`))) next.add(c.k); if (next.size === on.size) return [{ m }, -1]; on = next; t++; } return [{ m }, t]; });
+
+// directed graphs
+for (const id of ['topological-sort', 'topological-sort-dfs']) compare(id, () => { const n = rnd(1, 6); const p = shuffle(Array.from({ length: n }, (_, i) => i)); const edges = graph(n, rnd(0, 7), { directed: true, dag: true }).map(([a, b]) => [p[a], p[b]]); return [{ n, edges }, (got: string) => inOrder(numbers(got), n, edges)]; });
+for (const id of ['directed-cycle-dfs', 'directed-cycle-bfs']) compare(id, () => { const g = arrows(); return [g, cyclic(g.n, g.edges)]; });
+compare('course-schedule', () => { const g = arrows(); return [g, !cyclic(g.n, g.edges)]; });
+compare('course-schedule-ii', () => { const g = arrows(); const bad = cyclic(g.n, g.edges); return [g, (got: string) => (got === 'none' ? bad : !bad && inOrder(numbers(got), g.n, g.edges.map(([a, b]) => [b, a])))]; });
+compare('eventual-safe-states', () => { const g = arrows(); const d = dists(g.n, g.edges, true); const loop = g.edges.filter(([a, b]) => d[b][a] < Infinity).map((e) => e[0]); return [g, csv(d.flatMap((x, i) => (loop.some((v) => x[v] < Infinity) ? [] : [i]))) || 'none']; });
+compare('alien-dictionary', () => {
+  const alphabet = shuffle([0, 1, 2, 3]).map((i) => 'abcd'[i]).join('');
+  const key = (w: string, by: string) => [...w].map((c) => by.indexOf(c)).join('');
+  let ws = [...new Set(Array.from({ length: rnd(1, 5) }, () => list(rnd(1, 3), 0, 3).map((i) => 'abcd'[i]).join('')))];
+  if (rnd(0, 3)) ws = ws.sort((a, b) => (key(a, alphabet) < key(b, alphabet) ? -1 : 1));
+  const used = [...new Set(ws.join(''))];
+  const every = (x: string[]): string[] => (x.length < 2 ? [x.join('')] : x.flatMap((c) => every(x.filter((y) => y !== c)).map((r) => c + r)));
+  const fits = every(used).filter((o) => ws.every((w, i) => !i || key(ws[i - 1], o) <= key(w, o)));
+  return [{ dict: ws.join(' ') }, (got: string) => (fits.length ? fits.includes(got) : got === 'none')];
+});
+
+// shortest paths
+compare('shortest-path-bfs', () => { const g = plain(); const [src, dest] = [rnd(0, g.n - 1), rnd(0, g.n - 1)]; const d = dists(g.n, g.edges)[src][dest]; return [{ ...g, src, dest }, d === Infinity ? -1 : d]; });
+compare('shortest-path-dag', () => { const n = rnd(1, 6); const edges = graph(n, rnd(0, 8), { directed: true, dag: true, w: [1, 9] }); return [{ n, edges }, csv(dists(n, edges, true)[0].map((x) => (x === Infinity ? -1 : x)))]; });
+compare('dijkstra', () => { const n = rnd(1, 6); const edges = graph(n, rnd(0, 9), { w: [1, 9] }); const src = rnd(0, n - 1); return [{ n, edges, src }, csv(dists(n, edges)[src].map(show))]; });
+compare('network-delay', () => { const n = rnd(1, 6); const edges = graph(n, rnd(0, 10), { directed: true, w: [1, 9], from: 1 }); const k = rnd(1, n); const m = Math.max(...dists(n, edges.map(([a, b, w]) => [a - 1, b - 1, w]), true)[k - 1]); return [{ n, edges, k }, m === Infinity ? -1 : m]; });
+compare('cheapest-flights', () => { const n = rnd(2, 5); const edges = graph(n, rnd(0, 9), { directed: true, w: [1, 20] }); const [src, dst] = distinct(2, 0, n - 1); const k = rnd(0, 4); const go = (u: number, left: number): number => (u === dst ? 0 : left ? Math.min(Infinity, ...edges.filter((e) => e[0] === u).map((e) => e[2] + go(e[1], left - 1))) : Infinity); const c = go(src, k + 1); return [{ n, edges, src, dst, k }, c === Infinity ? -1 : c]; });
+compare('count-shortest-paths', () => { const n = rnd(1, 6); const edges = graph(n, rnd(0, 9), { w: [1, 3] }); const best = dists(n, edges)[0][n - 1]; const go = (u: number, left: number): number => (u === n - 1 && !left ? 1 : 0) + (left > 0 ? add(edges.filter((e) => (e[0] === u || e[1] === u) && e[2] <= left).map((e) => go(e[0] + e[1] - u, left - e[2]))) : 0); return [{ n, edges }, best === Infinity ? 0 : go(0, best)]; });
+compare('min-multiplications', () => { const a = distinct(rnd(1, 3), 2, 40); const start = rnd(1, 50); let end = start; const steps = rnd(0, 4); for (let i = 0; i < steps; i++) end = (end * a[rnd(0, a.length - 1)]) % 100000; const args = { arr: a, start, end }; if (vizById('min-multiplications').check!(args)) return null; let on = new Set([start]); let t = 0; while (!on.has(end)) { on = new Set([...on].flatMap((x) => a.map((y) => (x * y) % 100000))); t++; } return [args, t]; });
+compare('bellman-ford', () => {
+  const n = rnd(1, 5); const edges = graph(n, rnd(0, 8), { directed: true, w: [-3, 9] }); const src = rnd(0, n - 1);
+  const walk = (k: number) => { let d = Array(n).fill(Infinity); d[src] = 0; for (let i = 0; i < k; i++) d = d.map((x, v) => Math.min(x, ...edges.filter((e) => e[1] === v).map((e) => d[e[0]] + e[2]))); return d; };
+  const d = walk(n);
+  return [{ n, edges, src }, csv(d) === csv(walk(3 * n)) ? csv(d.map(show)) : '-1'];
+});
+compare('floyd-warshall', () => { const n = rnd(1, 5); const m = matrix(n, n, 0, 9).map((x, i) => x.map((v, j) => (i === j ? 0 : v))); const edges = m.flatMap((x, i) => x.flatMap((w, j) => (w ? [[i, j, w]] : []))); let d = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : Infinity))); for (let r = 0; r < n; r++) d = d.map((x) => x.map((v, j) => Math.min(v, ...edges.filter((e) => e[1] === j).map((e) => x[e[0]] + e[2])))); return [{ m }, slashed(d.map((x) => x.map(show)))]; });
+compare('fewest-neighbours-city', () => { const n = rnd(1, 6); const edges = graph(n, rnd(0, 9), { w: [1, 9] }); const limit = rnd(0, 12); const c = dists(n, edges).map((x) => x.filter((v) => v <= limit).length); return [{ n, edges, limit }, c.lastIndexOf(Math.min(...c))]; });
+compare('binary-matrix-path', () => { const n = rnd(1, 5); const m = matrix(n, n, 0, 3).map((x) => x.map((v) => Number(v > 2))); const open = cellsOf(m).filter((c) => !c.v); const id = (i: number, j: number) => open.findIndex((c) => c.i === i && c.j === j); const edges = open.flatMap((a, i) => open.flatMap((b, j) => (i < j && Math.abs(a.i - b.i) < 2 && Math.abs(a.j - b.j) < 2 ? [[i, j]] : []))); const [s, t] = [id(0, 0), id(n - 1, n - 1)]; const d = s < 0 || t < 0 ? Infinity : dists(open.length, edges)[s][t]; return [{ m }, d === Infinity ? -1 : d + 1]; });
+compare('min-effort-path', () => { const m = matrix(rnd(1, 4), rnd(1, 4), 0, 12); const end = `${m.length - 1},${m[0].length - 1}`; for (let e = 0; ; e++) { const on = new Set(['0,0']); for (let size = 0; size !== on.size; ) { size = on.size; for (const c of cellsOf(m)) for (const o of cellsOf(m)) if (on.has(o.k) && Math.abs(c.i - o.i) + Math.abs(c.j - o.j) === 1 && Math.abs(c.v - o.v) <= e) on.add(c.k); } if (on.has(end)) return [{ m }, e]; } });
+
+// trees and disjoint sets
+for (const id of ['prim', 'kruskal']) compare(id, () => { const n = rnd(2, 5); const edges = graph(n, rnd(n - 1, 9), { w: [1, 9] }); if (parts(n, edges).length > 1) return null; return [{ n, edges }, Math.min(...combos(edges.map((_, i) => i), n - 1).filter((c) => parts(n, c.map((i) => edges[i])).length === 1).map((c) => add(c.map((i) => edges[i][2]))))]; });
+for (const id of ['disjoint-set', 'disjoint-set-size']) compare(id, () => { const pairs = list(2 * rnd(1, 8), 1, 5); return [{ pairs }, parts(5, pairs.flatMap((x, i) => (i % 2 ? [] : [[x - 1, pairs[i + 1] - 1]]))).map((p) => p.split(' ').map((x) => Number(x) + 1).join(' ')).sort().join(' | ')]; });
+compare('connect-network', () => { const g = plain(); return [g, g.edges.length < g.n - 1 ? -1 : parts(g.n, g.edges).length - 1]; });
+compare('stones-removed', () => { const k = distinct(rnd(1, 9), 0, 24); const pts = k.map((x) => [Math.floor(x / 5), x % 5]); return [{ pts }, pts.length - parts(pts.length, pts.flatMap((p, i) => pts.flatMap((q, j) => (i < j && (p[0] === q[0] || p[1] === q[1]) ? [[i, j]] : [])))).length]; });
+compare('accounts-merge', () => { const acc = Array.from({ length: rnd(1, 6) }, () => distinct(rnd(1, 3), 0, 9).map((x) => `e${x}`)); const p = parts(acc.length, acc.flatMap((a, i) => acc.flatMap((b, j) => (i < j && a.some((x) => b.includes(x)) ? [[i, j]] : [])))); return [{ list: acc.map((a) => `Ann: ${a.join(' ')}`).join('; ') }, p.map((g) => `Ann: ${[...new Set(g.split(' ').flatMap((i) => acc[+i]))].sort().join(' ')}`).sort().join('; ')]; }, (s) => s.split('; ').sort().join('; '));
+compare('islands-ii', () => { const [m, n] = [rnd(1, 4), rnd(1, 4)]; const pts = Array.from({ length: rnd(1, 9) }, () => [rnd(0, m - 1), rnd(0, n - 1)]); const g = matrix(m, n, 0, 0); return [{ m, n, pts }, csv(pts.map(([a, b]) => { g[a][b] = 1; return islandsOf(g).length; }))]; });
+compare('large-island', () => { const n = rnd(1, 4); const m = matrix(n, n, 0, 1); const big = (g: number[][]) => Math.max(0, ...islandsOf(g).map((x) => x.length)); return [{ m }, Math.max(big(m), ...cellsOf(m).filter((c) => !c.v).map((c) => big(m.map((x, i) => x.map((v, j) => (i === c.i && j === c.j ? 1 : v))))))]; });
+compare('swim-rising-water', () => { const n = rnd(1, 4); const h = distinct(n * n, 0, n * n - 1); const m = Array.from({ length: n }, (_, i) => h.slice(i * n, i * n + n)); let t = m[0][0]; while (!spread(m, ['0,0'], (v) => v <= t).has(`${n - 1},${n - 1}`) || t < m[n - 1][n - 1]) t++; return [{ m }, t]; });
+compare('bridges', () => { const g = plain(); const p = parts(g.n, g.edges).length; return [g, g.edges.filter((e) => parts(g.n, g.edges.filter((x) => x !== e)).length > p).map((e) => asc(e).join('-')).sort().join(' ') || 'none']; }, (s) => s.split(' ').sort().join(' '));
+compare('articulation-points', () => { const g = plain(); const p = parts(g.n, g.edges).length; return [g, csv(Array.from({ length: g.n }, (_, i) => i).filter((v) => parts(g.n, g.edges.filter((e) => !e.includes(v))).length - 1 > p - (g.edges.some((e) => e.includes(v)) ? 0 : 1))) || '-1']; });
+compare('kosaraju', () => { const g = arrows(); const d = dists(g.n, g.edges, true); return [g, [...new Set(d.map((x, i) => x.flatMap((v, j) => (v < Infinity && d[j][i] < Infinity ? [j] : [])).join(' ')))].sort().join('|')]; }, sets);
+
+// dynamic programming on grids: plain recursion over every path
+const tens = (n: number, m: number) => matrix(n, m, 0, 20);
+const hop = (a: number[], k: number) => { const go = (i: number): number => (i ? Math.min(...Array.from({ length: Math.min(i, k) }, (_, j) => go(i - j - 1) + Math.abs(a[i] - a[i - j - 1]))) : 0); return go(a.length - 1); };
+compare('frog-jump', arr(() => list(rnd(2, 8), 0, 20), (a) => hop(a, 2)));
+compare('frog-jump-k', () => { const a = list(rnd(2, 8), 0, 20); const k = rnd(1, 5); return [{ arr: a, k }, hop(a, k)]; });
+compare('ninja-training', () => { const m = tens(rnd(1, 5), 3); const go = (d: number, last: number): number => (d === m.length ? 0 : Math.max(...[0, 1, 2].filter((a) => a !== last).map((a) => m[d][a] + go(d + 1, a)))); return [{ m }, go(0, 3)]; });
+const routes = (m: number[][], i = 0, j = 0): number[] => (m[i]?.[j] === undefined ? [] : i === m.length - 1 && j === m[0].length - 1 ? [m[i][j]] : [...routes(m, i + 1, j), ...routes(m, i, j + 1)].map((s) => s + m[i][j]));
+compare('unique-paths', () => { const [rows, cols] = [rnd(1, 6), rnd(1, 6)]; return [{ rows, cols }, routes(matrix(rows, cols, 0, 0)).length]; });
+compare('unique-paths-ii', () => { const m = matrix(rnd(1, 5), rnd(1, 5), 0, 3).map((x) => x.map((v) => Number(v > 2))); return [{ m }, routes(m).filter((s) => !s).length]; });
+compare('min-path-sum', () => { const m = tens(rnd(1, 5), rnd(1, 5)); return [{ m }, Math.min(...routes(m))]; });
+compare('triangle', () => { const t = Array.from({ length: rnd(1, 6) }, (_, i) => list(i + 1, -9, 9)); const go = (i: number, j: number): number => (t[i] ? t[i][j] + Math.min(go(i + 1, j), go(i + 1, j + 1)) : 0); return [{ t: t.map((x) => x.join(' ')).join('; ') }, go(0, 0)]; });
+compare('falling-path-sum', () => { const n = rnd(1, 5); const m = matrix(n, n, -9, 9); const go = (i: number, j: number): number => (i === n ? 0 : m[i][j] === undefined ? Infinity : m[i][j] + Math.min(...[-1, 0, 1].map((d) => go(i + 1, j + d)))); return [{ m }, Math.min(...m[0].map((_, j) => (n === 1 ? m[0][j] : go(0, j))))]; });
+compare('ninja-friends', () => { const m = tens(rnd(1, 4), rnd(2, 4)); const c = m[0].length; const go = (i: number, a: number, b: number): number => (a < 0 || b < 0 || a >= c || b >= c ? -Infinity : i === m.length ? 0 : (a === b ? m[i][a] : m[i][a] + m[i][b]) + Math.max(...[-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => go(i + 1, a + x, b + y))))); return [{ m }, go(0, 0, c - 1)]; });
+const boxes = (m: number[][]) => cellsOf(m).flatMap((a) => cellsOf(m).filter((b) => b.i >= a.i && b.j >= a.j && m.slice(a.i, b.i + 1).every((x) => x.slice(a.j, b.j + 1).every(Boolean))).map((b) => [b.i - a.i + 1, b.j - a.j + 1]));
+compare('maximal-rectangle-dp', () => { const m = bits(); return [{ m }, Math.max(0, ...boxes(m).map(([x, y]) => x * y))]; });
+compare('count-squares', () => { const m = bits(); return [{ m }, boxes(m).filter(([x, y]) => x === y).length]; });
+
+// subsets and knapsacks: every choice
+const chosen = (a: number[]) => Array.from({ length: 1 << a.length }, (_, m) => a.map((_, i) => i).filter((i) => (m >> i) & 1));
+const sums = (a: number[]) => chosen(a).map((s) => add(s.map((i) => a[i])));
+compare('dp-subset-sum', () => { const a = list(rnd(1, 6), 1, 12); const k = rnd(0, 12); return [{ arr: a, k }, sums(a).includes(k)]; });
+compare('dp-partition-equal', arr(() => list(rnd(1, 5), 1, 5), (a) => sums(a).includes(add(a) / 2)));
+compare('dp-min-difference', arr(() => list(rnd(1, 5), 0, 5), (a) => Math.min(...sums(a).map((s) => Math.abs(add(a) - 2 * s)))));
+compare('dp-min-difference-ii', arr(() => list(2 * rnd(1, 3), -20, 20), (a) => Math.min(...chosen(a).filter((s) => 2 * s.length === a.length).map((s) => Math.abs(add(a) - 2 * add(s.map((i) => a[i])))))));
+compare('dp-count-subsets', () => { const a = list(rnd(1, 6), 0, 8); const k = rnd(0, 12); return [{ arr: a, k }, sums(a).filter((s) => s === k).length]; });
+compare('dp-count-partitions', () => { const a = list(rnd(1, 6), 0, 4); const d = rnd(0, 8); return [{ arr: a, d }, sums(a).filter((s) => add(a) - 2 * s === d).length]; });
+compare('dp-target-sum', () => { const a = list(rnd(1, 6), 0, 4); const target = rnd(-2, 8); return [{ arr: a, target }, sums(a).filter((s) => add(a) - 2 * s === target).length]; });
+const items = () => { const n = rnd(1, 5); return { wt: list(n, 1, 6), val: list(n, 0, 20), W: rnd(1, 12) }; };
+compare('dp-knapsack', () => { const x = items(); return [x, Math.max(...chosen(x.wt).filter((s) => add(s.map((i) => x.wt[i])) <= x.W).map((s) => add(s.map((i) => x.val[i]))))]; });
+const fill = (wt: number[], val: number[], W: number): number => Math.max(0, ...wt.flatMap((w, i) => (w <= W ? [val[i] + fill(wt, val, W - w)] : [])));
+compare('dp-unbounded-knapsack', () => { const x = items(); if (x.W > 9) return null; return [x, fill(x.wt, x.val, x.W)]; });
+compare('dp-rod-cutting', arr(() => list(rnd(1, 7), 0, 20), (a) => fill(a.map((_, i) => i + 1), a, a.length)));
+const change = (c: number[], left: number): number[][] => (!left ? [[]] : c.flatMap((x, i) => (x <= left ? change(c.slice(i), left - x).map((r) => [x, ...r]) : [])));
+compare('dp-coin-change', () => { const a = distinct(rnd(1, 4), 1, 7); const amount = rnd(0, 12); const w = change(a, amount).map((x) => x.length); return [{ arr: a, amount }, w.length ? Math.min(...w) : -1]; });
+compare('dp-coin-change-ii', () => { const a = distinct(rnd(1, 4), 1, 7); const amount = rnd(0, 12); return [{ arr: a, amount }, change(a, amount).length]; });
+
+// strings
+const word = (n: number, abc = 'abc') => list(n, 0, abc.length - 1).map((i) => abc[i]).join('');
+const picks = (s: string) => chosen([...s].map(Number)).map((x) => x.map((i) => s[i]).join(''));
+const common = (a: string, b: string) => { const in2 = new Set(picks(b)); return Math.max(...picks(a).filter((x) => in2.has(x)).map((x) => x.length)); };
+const within = (x: string, s: string) => { let i = 0; for (const c of s) if (c === x[i]) i++; return i === x.length; };
+const two = () => ({ a: word(rnd(1, 6)), b: word(rnd(1, 6)) });
+compare('dp-lcs', () => { const x = two(); return [x, common(x.a, x.b)]; });
+compare('dp-print-lcs', () => { const x = two(); return [x, (got: string) => { const s = got === 'empty' ? '' : got; return within(s, x.a) && within(s, x.b) && s.length === common(x.a, x.b); }]; });
+compare('dp-common-substring', () => { const x = two(); return [x, Math.max(0, ...subs([...x.a].map((_, i) => i)).map((i) => i.map((k) => x.a[k]).join('')).filter((s) => x.b.includes(s)).map((s) => s.length))]; });
+const mirrored = (s: string) => Math.max(...picks(s).filter((x) => x === [...x].reverse().join('')).map((x) => x.length));
+compare('dp-lps', () => { const s = word(rnd(1, 7)); return [{ s }, mirrored(s)]; });
+compare('dp-palindrome-insertions', () => { const s = word(rnd(1, 7)); return [{ s }, s.length - mirrored(s)]; });
+compare('dp-min-delete-insert', () => { const x = two(); return [x, x.a.length + x.b.length - 2 * common(x.a, x.b)]; });
+compare('dp-supersequence', () => { const x = two(); return [x, (got: string) => within(x.a, got) && within(x.b, got) && got.length === x.a.length + x.b.length - common(x.a, x.b)]; });
+compare('dp-distinct-subsequences', () => { const s = word(rnd(1, 7), 'ab'); const t = word(rnd(1, 3), 'ab'); return [{ s, t }, picks(s).filter((x) => x === t).length]; });
+const edits = (a: string, b: string): number => (!a || !b ? a.length + b.length : Math.min(edits(a.slice(1), b) + 1, edits(a, b.slice(1)) + 1, edits(a.slice(1), b.slice(1)) + Number(a[0] !== b[0])));
+compare('dp-edit-distance', () => { const x = { a: word(rnd(1, 5)), b: word(rnd(1, 5)) }; return [x, edits(x.a, x.b)]; });
+compare('dp-wildcard', () => { const s = word(rnd(1, 5), 'ab'); const p = word(rnd(1, 5), 'ab?**'); return [{ s, p }, new RegExp(`^${p.replace(/\*/g, '.*').replace(/\?/g, '.')}$`).test(s)]; });
+
+// stocks: every possible choice on every day
+const trade = (p: number[], left: number, { rest = 0, fee = 0 } = {}) => {
+  const go = (d: number, held: boolean, k: number): number => (d >= p.length ? 0 : Math.max(go(d + 1, held, k), held ? p[d] - fee + go(d + 1 + rest, false, k - 1) : k ? go(d + 1, true, k) - p[d] : -Infinity));
+  return go(0, false, left);
+};
+const week = () => list(rnd(1, 8), 0, 20);
+for (const [id, k, more] of [['dp-stock', 1, {}], ['dp-stock-ii', 9, {}], ['dp-stock-iii', 2, {}], ['dp-stock-cooldown', 9, { rest: 1 }]] as const) compare(id, arr(week, (a) => trade(a, k, more)));
+compare('dp-stock-iv', () => { const a = week(); const k = rnd(1, 4); return [{ arr: a, k }, trade(a, k)]; });
+compare('dp-stock-fee', () => { const a = week(); const fee = rnd(0, 6); return [{ arr: a, fee }, trade(a, 9, { fee })]; });
+
+// increasing subsequences: every subsequence
+const rows8 = () => list(rnd(1, 8), 0, 9);
+const seqs = (a: number[]) => chosen(a).slice(1).map((s) => s.map((i) => a[i]));
+const rises = (s: number[]) => s.every((x, i) => !i || s[i - 1] < x);
+const most = (a: number[][]) => Math.max(...a.map((s) => s.length));
+for (const id of ['dp-lis', 'dp-lis-binary-search']) compare(id, arr(rows8, (a) => most(seqs(a).filter(rises))));
+compare('dp-print-lis', arr(rows8, (a) => (got: string) => rises(numbers(got)) && seqs(a).some((s) => csv(s) === got) && numbers(got).length === most(seqs(a).filter(rises))));
+compare('dp-count-lis', arr(rows8, (a) => { const s = seqs(a).filter(rises); return s.filter((x) => x.length === most(s)).length; }));
+compare('dp-bitonic', arr(rows8, (a) => most(seqs(a).filter((s) => { const p = s.indexOf(Math.max(...s)); return rises(s.slice(0, p + 1)) && rises(s.slice(p).reverse()); }))));
+const divides = (s: number[]) => s.every((x) => s.every((y) => x % y === 0 || y % x === 0));
+compare('dp-divisible-subset', arr(() => distinct(rnd(1, 7), 1, 24), (a) => (got: string) => { const g = numbers(got); return divides(g) && g.every((x) => a.includes(x)) && new Set(g).size === g.length && g.length === most(seqs(a).filter(divides)); }));
+compare('dp-string-chain', () => { const w = [...new Set(Array.from({ length: rnd(1, 8) }, () => word(rnd(1, 4), 'ab')))]; const go = (x: string): number => 1 + Math.max(0, ...w.filter((y) => y.length === x.length + 1 && within(x, y)).map(go)); return [{ list: w.join(' ') }, Math.max(...w.map(go))]; });
+
+// partitions
+const orders = <X,>(a: X[]): X[][] => (a.length < 2 ? [a] : a.flatMap((x, i) => orders([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [x, ...r])));
+compare('dp-matrix-chain', arr(() => list(rnd(2, 6), 1, 9), (a) => { const go = (x: number[]): number => (x.length < 3 ? 0 : Math.min(...x.slice(1, -1).map((_, i) => x[i] * x[i + 1] * x[i + 2] + go(x.filter((_, j) => j !== i + 1))))); return go(a); }));
+compare('dp-cut-stick', () => { const n = rnd(5, 20); const cuts = distinct(rnd(1, 4), 1, n - 1); return [{ n, cuts }, Math.min(...orders(cuts).map((o) => { const at = [0, n]; return add(o.map((c) => { const cost = Math.min(...at.filter((x) => x > c)) - Math.max(...at.filter((x) => x < c)); at.push(c); return cost; })); }))]; });
+compare('dp-burst-balloons', arr(() => list(rnd(1, 5), 0, 9), (a) => { const go = (x: number[]): number => Math.max(0, ...x.map((v, i) => v * (x[i - 1] ?? 1) * (x[i + 1] ?? 1) + go(x.filter((_, j) => j !== i)))); return go(a); }));
+compare('dp-boolean-ways', () => { let s = 'TF'[rnd(0, 1)]; for (let i = rnd(0, 4); i > 0; i--) s += '&|^'[rnd(0, 2)] + 'TF'[rnd(0, 1)]; const all = (x: string): boolean[] => (x.length === 1 ? [x === 'T'] : [...x].flatMap((op, i) => (i % 2 ? all(x.slice(0, i)).flatMap((l) => all(x.slice(i + 1)).map((r) => (op === '&' ? l && r : op === '|' ? l || r : l !== r))) : []))); return [{ s }, all(s).filter(Boolean).length]; });
+compare('dp-parse-boolean', () => { const make = (d: number): [string, boolean] => { const k = d ? rnd(0, 4) : rnd(0, 1); if (k < 2) return ['tf'[k], !k]; const x = Array.from({ length: k === 2 ? 1 : rnd(1, 3) }, () => make(d - 1)); const v = x.map((y) => y[1]); return [`${'!&|'[k - 2]}(${x.map((y) => y[0]).join(',')})`, k === 2 ? !v[0] : k === 3 ? v.every(Boolean) : v.some(Boolean)]; }; const [s, v] = make(2); return s.length > 24 ? null : [{ s }, v]; });
+const splits = <X,>(a: X[]): X[][][] => Array.from({ length: 1 << (a.length - 1) }, (_, m) => { const p: X[][] = [[a[0]]]; a.slice(1).forEach((x, i) => ((m >> i) & 1 ? p.push([x]) : p.at(-1)!.push(x))); return p; });
+compare('dp-palindrome-cuts', () => { const s = word(rnd(1, 7), 'ab'); return [{ s }, Math.min(...splits([...s]).filter((p) => p.every((x) => x.join('') === [...x].reverse().join(''))).map((p) => p.length)) - 1]; });
+compare('dp-partition-max-sum', () => { const a = list(rnd(1, 8), 0, 20); const k = rnd(1, a.length); return [{ arr: a, k }, Math.max(...splits(a).filter((p) => p.every((x) => x.length <= k)).map((p) => add(p.map((x) => x.length * Math.max(...x)))))]; });
+
+// tries: a plain list of words or numbers
+compare('trie', () => { const has: string[] = []; const got: boolean[] = []; const ops = Array.from({ length: rnd(1, 10) }, () => { const w = word(rnd(1, 3), 'ab'); const k = rnd(0, 3); if (k < 2) return (has.push(w), `insert ${w}`); got.push(k === 2 ? has.includes(w) : has.some((x) => x.startsWith(w))); return `${k === 2 ? 'search' : 'starts'} ${w}`; }); return [{ ops: ops.join(', ') }, csv(got) || 'none']; });
+compare('trie-ii', () => { let has: string[] = []; const got: number[] = []; const ops = Array.from({ length: rnd(1, 10) }, () => { const w = word(rnd(1, 3), 'ab'); const k = rnd(0, 4); if (k < 2) return (has.push(w), `insert ${w}`); if (k === 2) { const i = has.indexOf(w); has = has.filter((_, j) => j !== i); return `erase ${w}`; } got.push(has.filter((x) => (k === 3 ? x === w : x.startsWith(w))).length); return `${k === 3 ? 'count' : 'prefix'} ${w}`; }); return [{ ops: ops.join(', ') }, csv(got) || 'none']; });
+compare('trie-all-prefixes', () => { const w = Array.from({ length: rnd(1, 8) }, () => word(rnd(1, 4), 'ab')); return [{ list: w.join(' ') }, w.filter((x) => [...x].every((_, i) => w.includes(x.slice(0, i + 1)))).sort((a, b) => b.length - a.length || (a < b ? -1 : 1))[0] ?? 'None']; });
+compare('trie-distinct-substrings', () => { const s = word(rnd(1, 6), 'ab'); return [{ s }, new Set([...s].flatMap((_, i) => [...s].map((_, j) => s.slice(i, j + 1)))).size + (s.length === 1 ? 1 : 0)]; });
+compare('trie-max-xor', arr(() => list(rnd(1, 7), 0, 31), (a) => Math.max(...a.flatMap((x) => a.map((y) => x ^ y)))));
+compare('trie-xor-queries', () => { const a = list(rnd(1, 7), 0, 31); const qs = Array.from({ length: rnd(1, 5) }, () => list(2, 0, 31)); return [{ arr: a, qs }, csv(qs.map(([x, m]) => Math.max(-1, ...a.filter((y) => y <= m).map((y) => x ^ y))))]; });
+
 test('impossible input is turned down with a message', () => {
   const bad: [string, Args][] = [
     ['union', { a: [2, 1], b: [1] }], ['missing-number', { arr: [1, 1] }], ['single-number', { arr: [1, 1, 2, 2] }], ['rearrange-signs', { arr: [1, 2] }],
@@ -965,6 +1233,16 @@ test('impossible input is turned down with a message', () => {
     ['distance-k', { level: [1, 1], target: 1, k: 1 }], ['burn-tree', { level: [1, 2], target: 5 }], ['count-complete-nodes', { level: [1, null, 2] }],
     ['build-pre-in', { order: [1, 2], inorder: [1, 3] }], ['build-in-post', { order: [1, 2, 3], inorder: [2, 3, 1] }],
     ['m-coloring', { V: 2, edges: [[0, 2]], m: 1 }], ['sudoku-solver', { m: [[5, 5, 0, 0, 0, 0, 0, 0, 0], ...Array(8).fill(Array(9).fill(0))] }],
+    ['sort-k-sorted', { arr: [3, 2, 1], k: 1 }], ['kth-smallest', { arr: [1], k: 2 }], ['min-to-max-heap', { arr: [3, 1] }], ['merge-k-lists', { lists: '2, 1' }], ['kth-largest-stream', { k: 3, arr: [1], adds: [1] }],
+    ['max-sum-combinations', { a: [1, 2], b: [1], k: 1 }], ['top-k-frequent', { arr: [1, 2], k: 1 }], ['priority-queue', { ops: Array(15).fill('pop').join(', ') }], ['design-twitter', { ops: Array(15).fill('feed 1').join(', ') }],
+    ['bfs', { n: 2, edges: [[0, 2]] }], ['dijkstra', { n: 2, edges: [[0, 1, 1]], src: 2 }], ['topological-sort', { n: 2, edges: [[0, 1], [1, 0]] }], ['prim', { n: 3, edges: [[0, 1, 1]] }], ['floyd-warshall', { m: [[1]] }],
+    ['provinces', { m: [[1, 1], [0, 1]] }], ['bipartite', { n: 2, edges: [[0, 1], [1, 0]] }], ['word-ladder', { from: 'ab', to: 'abc', dict: 'abc' }], ['flood-fill', { m: [[1]], sr: 1, sc: 0, color: 1 }], ['zero-one-matrix', { m: [[1]] }],
+    ['surrounded-regions', { board: 'XX; X' }], ['alien-dictionary', { dict: 'a b c d e f g h' }], ['shortest-path-dag', { n: 2, edges: [[0, 1, 1], [1, 0, 1]] }], ['cheapest-flights', { n: 2, edges: [], src: 0, dst: 0, k: 1 }],
+    ['network-delay', { n: 2, edges: [[0, 1, 1]], k: 1 }], ['min-multiplications', { arr: [2, 3, 7], start: 1, end: 0 }], ['bellman-ford', { n: 2, edges: [[-1, 0, 1]], src: 0 }], ['binary-matrix-path', { m: [[0, 0]] }],
+    ['stones-removed', { pts: [[0, 0], [0, 0]] }], ['accounts-merge', { list: 'Ann:' }], ['islands-ii', { m: 1, n: 1, pts: [[1, 1]] }], ['large-island', { m: [[1, 0]] }], ['swim-rising-water', { m: [[1]] }],
+    ['frog-jump', { arr: [1] }], ['triangle', { t: '1; 2' }], ['falling-path-sum', { m: [[1, 2]] }], ['dp-partition-equal', { arr: [20, 20] }], ['dp-min-difference-ii', { arr: [1] }], ['dp-knapsack', { wt: [1], val: [1, 2], W: 1 }],
+    ['dp-target-sum', { arr: [20, 20], target: 0 }], ['dp-divisible-subset', { arr: [2, 2] }], ['dp-string-chain', { list: 'a a' }], ['dp-cut-stick', { n: 3, cuts: [3] }], ['dp-parse-boolean', { s: '&(t' }], ['dp-partition-max-sum', { arr: [1], k: 2 }],
+    ['trie', { ops: Array(11).fill('search a').join(', ') }], ['trie-all-prefixes', { list: 'a b c d e f g h i' }],
   ];
   for (const [id, args] of bad) assert.equal(typeof vizById(id).check!(args), 'string', id);
   const m = vizById('set-zeros').inputs[0];

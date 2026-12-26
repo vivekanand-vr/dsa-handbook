@@ -1,0 +1,16 @@
+---
+// One problem in the tracker or the review list. src/lib/tracker.ts fills in the state.
+import { linkOf, modules, type Problem, siteOf, url } from '../lib/content.ts';
+interface Props { p: Problem; review?: boolean }
+const { p, review = false } = Astro.props;
+const link = linkOf(p);
+---
+<li data-track={p.route.slice(1)} data-module={p.module} data-title={p.title}>
+  <label class="tick-box"><input type="checkbox" autocomplete="off" aria-label={`${p.title} is solved`} /></label>
+  <span class="what">
+    <a href={url(p.route)}>{p.title}</a>
+    {review && <span class="soft">{modules.find((m) => m.slug === p.module)!.title}. <span data-times></span></span>}
+  </span>
+  {link ? <a class="out-link" href={link} target="_blank" rel="noopener" aria-label={`${p.title} on ${siteOf(link)} (new tab)`}>{siteOf(link)} ↗</a> : <span class="out-link" />}
+  <span class="when"><span data-when></span><button type="button" data-again hidden>Solved again</button></span>
+</li>

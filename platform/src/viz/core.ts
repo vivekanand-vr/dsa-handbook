@@ -17,7 +17,7 @@ export type View =
   /** prev: the backward links of a doubly linked list, drawn under the forward ones */
   | { k: 'list'; label?: string; vals: Val[]; next: (number | null)[]; prev?: (number | null)[]; ptr: Record<string, number | null>; tones?: Tones }
   | { k: 'tree'; label?: string; nodes: TreeNode[]; shown?: number; tones?: Tones; ptr?: Record<string, Val | null>; badges?: Record<string, Val> }
-  | { k: 'graph'; nodes: { id: number; x: number; y: number }[]; edges: { a: number; b: number; w?: number }[]; directed?: boolean; tones?: Tones; edgeTones?: Tones; badges?: Record<string, Val> }
+  | { k: 'graph'; nodes: { id: number; x: number; y: number; v?: Val }[]; edges: { a: number; b: number; w?: number }[]; directed?: boolean; tones?: Tones; edgeTones?: Tones; badges?: Record<string, Val> }
   | { k: 'spans'; label: string; items: [number, number][]; max: number; tones?: Tones; empty?: string }
   | { k: 'grid'; label?: string; rows: Val[][]; tones?: Tones; rowHead?: Val[]; colHead?: Val[] };
 
