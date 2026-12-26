@@ -10,7 +10,7 @@ Needs Node 22.18 or newer.
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # static site in dist/
-npm test           # parser and visualization tests
+npm test           # parser, visualization and tracker tests
 npm run check      # types
 npm run check:links   # after a build: every internal link and anchor
 ```
@@ -28,8 +28,15 @@ One setting has to be made once: **Settings → Pages → Build and deployment �
 1. Add the `.cpp` file to its module folder in the usual format (`// Q:`, `Approach:`, `Algorithm Steps`, complexity, code, `DRY RUN`).
 2. Run `npm run outputs` to record what the program prints. This needs `g++`; set `GXX` to choose a compiler. Skipping it only leaves out the output section.
 3. Run `npm run dev` or `npm run build`. The page, sidebar, search and links appear by themselves. While `dev` is already running, `npm run extract` picks up changes.
+4. Add the page's address and its LeetCode or GeeksforGeeks link to `src/data/links.json`. `npm test` fails if it is missing.
 
 In a dry run, each `-----` line starts a new slide and a `=====` banner starts a new section.
+
+## Tracker
+
+`/tracker` lists every problem with a checkbox, and `/tracker/review` lists the ones to solve again. A solved problem is due 5 days after the first time it was solved, then 10, 20, 40, 80 and 160 days after each later time, and every 160 days from there (`gapAfter` in `src/lib/progress.ts`). Unticking it takes it out, and ticking it again starts at 5 days.
+
+Progress is kept in the browser's `localStorage`, so each browser and each address (`localhost` or the published site) has its own, and clearing the site's data clears it. It is stored by page address: renaming a `.cpp` file starts that problem over.
 
 ## Add a visualization
 
@@ -59,5 +66,7 @@ Every module except DSA fundamentals and sorting is complete: `npm test` fails i
 | `scripts/extract.ts` | writes `src/generated/content.json` (not committed) |
 | `scripts/run-outputs.ts` | compiles and runs every file into `src/data/outputs.json` (committed) |
 | `scripts/links.ts` | relative links in notes to site pages |
+| `src/data/links.json` | where to solve each problem |
+| `src/lib/progress.ts`, `tracker.ts` | review dates, and the checkboxes on the page |
 | `src/viz/` | visualizations |
 | `src/components/Player.tsx`, `views.tsx` | the player and how each structure is drawn |

@@ -31,11 +31,13 @@ const is = (p: string) => here === url(p).replace(/\/$/, '');
           <summary>Topics</summary>
           <div class="drop">
             {modules.map((m) => <a href={url(`/${m.slug}`)}>{m.title}</a>)}
+            <a class="only-small" href={url('/tracker')}>Tracker<span class="badge-n" data-due hidden></span></a>
             <a class="only-small" href={url('/visualize')}>Visualizer</a>
             <a class="only-small" href={url('/cpp-reference')}>C++ containers</a>
             <a class="only-small" href={url('/complexity-analysis')}>Complexity analysis</a>
           </div>
         </details>
+        <a class="opt" href={url('/tracker')} aria-current={is('/tracker') || is('/tracker/review') ? 'page' : undefined}>Tracker<span class="badge-n" data-due hidden title="Problems to review"></span></a>
         <a class="opt" href={url('/visualize')} aria-current={is('/visualize') ? 'page' : undefined}>Visualizer</a>
         <a class="opt" href={url('/cpp-reference')} aria-current={is('/cpp-reference') ? 'page' : undefined}>C++ containers</a>
         <a class="opt" href={url('/complexity-analysis')} aria-current={is('/complexity-analysis') ? 'page' : undefined}>Complexity</a>
@@ -48,8 +50,10 @@ const is = (p: string) => here === url(p).replace(/\/$/, '');
       <input id="search-box" type="search" placeholder="Problem, topic or note" autocomplete="off" aria-label="Search problems and notes" />
       <div class="hits" role="list"></div>
     </dialog>
+    <div class="undo" data-undo-bar role="status"><span></span><button type="button">Undo</button></div>
     <script>
       import '../lib/client.ts';
+      import '../lib/tracker.ts';
     </script>
   </body>
 </html>

@@ -1,0 +1,8 @@
+---
+import { url } from '../lib/content.ts';
+const { on } = Astro.props as { on: 'problems' | 'review' };
+---
+<nav class="tabs" aria-label="Tracker">
+  <a href={url('/tracker')} aria-current={on === 'problems' ? 'page' : undefined}>Problems</a>
+  <a href={url('/tracker/review')} aria-current={on === 'review' ? 'page' : undefined}>Review<span class="badge-n" data-due hidden></span></a>
+</nav>

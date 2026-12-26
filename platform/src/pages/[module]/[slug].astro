@@ -6,7 +6,7 @@ import Sidebar from '../../components/Sidebar.astro';
 import Viz from '../../components/Viz.astro';
 import Base from '../../layouts/Base.astro';
 import { inline } from '../../lib/inline.ts';
-import { inModule, modules, outputOf, type Problem, problems, url } from '../../lib/content.ts';
+import { inModule, linkOf, modules, outputOf, type Problem, problems, siteOf, url } from '../../lib/content.ts';
 import { vizForFile } from '../../viz/index.ts';
 
 export function getStaticPaths() {
@@ -33,6 +33,11 @@ const lead = first?.t === 'p' ? first.text : (p.approaches[0].title || p.title);
       <header class="head">
         <p class="crumbs"><a href={url(`/${m.slug}`)}>{m.title}</a>{section.slug !== 'all' && <> / <a href={url(`/${m.slug}#${section.slug}`)}>{section.title}</a></>}{p.source && <span class="soft"> · {p.source.site} {p.source.id}</span>}</p>
         <h1>{p.title}</h1>
+        <div class="solve-bar" data-track={p.route.slice(1)} data-module={p.module} data-title={p.title}>
+          <label><input type="checkbox" autocomplete="off" /> Solved</label>
+          <span class="when"><span data-when></span><button type="button" data-again hidden>Solved again</button></span>
+          {linkOf(p) && <a href={linkOf(p)} target="_blank" rel="noopener">Solve on {siteOf(linkOf(p))} ↗</a>}
+        </div>
         <nav class="jump" aria-label="On this page">
           {p.statement.length > 0 && <a href="#problem">Problem</a>}
           {viz && <a href="#visualize">Visualize</a>}

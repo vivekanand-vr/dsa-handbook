@@ -1,5 +1,4 @@
 // Notes link to each other and to .cpp files by relative path. This maps those to site pages.
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, REPO } from './catalog.ts';
@@ -21,21 +20,11 @@ function routes() {
     if (c.notes.some((n) => n.route === `/${m.slug}/notes/overview`)) table.set(`${m.folder}/notes`.toLowerCase(), `/${m.slug}/notes/overview`);
   }
   table.set('readme.md', '/');
-  // the complexity notes number their chapters 1..30 across six files
-  for (const n of c.notes.filter((x) => x.module === 'complexity-analysis')) {
-    for (const m of fs.readFileSync(path.join(REPO, n.file), 'utf8').matchAll(/^#+ (\d+)\. /gm)) if (!table.has(`chapter ${m[1]}`)) table.set(`chapter ${m[1]}`, n.route);
-  }
   return table;
 }
 
 /** Site path for a relative link found in `file`, or null when it is not a repo link. */
 export function resolveLink(href: string, file: string): string | null {
-  // left behind by the tool that exported the complexity notes: about:blank#21-worked-analyses
-  const chapter = href.match(/^about:blank#((\d+)-.*)$/);
-  if (chapter) {
-    const route = routes().get(`chapter ${chapter[2]}`);
-    return route ? `${route}#${chapter[1]}` : null;
-  }
   if (!href || /^([a-z]+:|#|\/)/i.test(href)) return null;
   const [target, hash] = href.split('#');
   const rel = path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURI(target))).replace(/\/$/, '');

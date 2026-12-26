@@ -1,6 +1,7 @@
 import type { ModuleInfo, NoteEntry } from '../../scripts/catalog.ts';
 import type { ParsedFile } from '../../scripts/parse.ts';
 import type { Entry } from '../../scripts/catalog.ts';
+import links from '../data/links.json';
 import outputs from '../data/outputs.json';
 import raw from '../generated/content.json';
 
@@ -13,7 +14,11 @@ export const inModule = (slug: string) => problems.filter((p) => p.module === sl
 export const notesOf = (slug: string) => notes.filter((n) => n.module === slug);
 export const outputOf = (p: Entry) => (outputs as Record<string, { output?: string }>)[p.file]?.output ?? '';
 
+/** Where to solve it: always LeetCode or GeeksforGeeks. */
+export const linkOf = (p: Entry) => (links as Record<string, string>)[p.route.slice(1)];
+export const siteOf = (link: string) => (link.includes('leetcode.com') ? 'LeetCode' : 'GeeksforGeeks');
+
 export const BOOKS = [
-  { slug: 'complexity-analysis', title: 'Complexity analysis', blurb: 'Growth rates, recurrences, amortised cost and lower bounds, in six parts.' },
+  { slug: 'complexity-analysis', title: 'Complexity analysis', blurb: 'What Big O means, how to read it from code, how sorting algorithms compare, and a cheat sheet for interviews.' },
   { slug: 'cpp-reference', title: 'C++ containers', blurb: 'What each STL container offers, what every call costs, and the usual traps.' },
 ];
