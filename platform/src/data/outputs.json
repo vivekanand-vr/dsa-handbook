@@ -1640,27 +1640,27 @@
   "output": "tab = 15, optimized = 15\ntab = 7, optimized = 7"
  },
  "Module 17-Tries/01-Theory/01-implement_trie.cpp": {
-  "hash": "315115d2be1c",
+  "hash": "cff4ab2dc65a",
   "output": "search(apple):   true\nsearch(app):     false\nstartsWith(app): true\nsearch(app):     true"
  },
  "Module 17-Tries/02-Problems/01-implement_trie_II.cpp": {
-  "hash": "1d068dbffc23",
+  "hash": "05ddf3acab34",
   "output": "equal to apple:    2\nstarting with app: 3\nafter erase(apple)\nequal to apple:    1\nstarting with app: 2\nafter erase(appl)\nstarting with app: 2"
  },
  "Module 17-Tries/02-Problems/02-longest_string_with_all_prefixes.cpp": {
-  "hash": "31b938eb1a66",
+  "hash": "264170ddd017",
   "output": "ninja\nabc\nNone"
  },
  "Module 17-Tries/02-Problems/03-number_of_distinct_substrings.cpp": {
-  "hash": "5e5ab9ac44d5",
+  "hash": "72359f6e4ec9",
   "output": "aba: 6\nabab: 8\naaa: 4"
  },
  "Module 17-Tries/02-Problems/04-maximum_xor_of_two_numbers.cpp": {
-  "hash": "bfb0a8935b6d",
+  "hash": "236cb5585523",
   "output": "maximum XOR: 28\nmaximum XOR: 0\nmaximum XOR: 127"
  },
  "Module 17-Tries/02-Problems/05-maximum_xor_with_element_from_array.cpp": {
-  "hash": "693aac39eff6",
+  "hash": "9b11770997f1",
   "output": "answers: 3 3 7\nanswers: 15 -1 5"
  }
 }

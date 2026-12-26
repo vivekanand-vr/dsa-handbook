@@ -57,6 +57,18 @@ Every run can also be read as a table under the player, one row per frame, so wr
 
 Every module except DSA fundamentals and sorting is complete: `npm test` fails if a problem there has no visualization or fewer than four dry runs. For a new one, add a line to `scripts/viz-modules.test.ts` that works out the answer another way. The last frame must carry the result in `vars.ans`.
 
+## When a solution changes
+
+The site reads the `.cpp` files as they are, so changing a solution means changing its page too. Do it in the same change:
+
+1. Find the player: search `src/viz/` for the file name.
+2. Update `fns` if a function or class was added, renamed or removed. Matching uses the start of the line, so `class Trie {` is needed to skip `class TrieNode`.
+3. Update every `at` that pointed at a line you changed. Add `@2`, `@3` and so on when the same line now appears more than once.
+4. Reword any `note` that describes the old code, such as "nodes.push_back" after a switch to pointers.
+5. Run `npm run outputs`, then `npm test`, `npm run check` and `npm run build`.
+
+`npm test` catches an `at` with no matching line, but not one that still matches while meaning something else. Step through the changed player once in `npm run dev`.
+
 ## Layout
 
 | Path | What it does |

@@ -20,81 +20,118 @@ using namespace std;
     Approach: two counters per node instead of one flag
 
     - 01-implement_trie.cpp stores in each node whether a word ends there. For
-      copies this has to be a number, endCount.
+      copies this has to be a number: cntEndWith, the stored words that stop at
+      this node.
     - To count the words with a given prefix, one could visit the whole subtree
       below it. Shorter: each word passes through every node on its path, so
-      count that while inserting. passCount of a node = the number of stored
+      count that while inserting. cntPrefix of a node = the number of stored
       words that begin with the string of this node.
-    - erase undoes an insert: lower passCount along the path and endCount at the
-      end. It must first check that the word exists. Otherwise the counters of
-      other words with the same prefix would be damaged.
-    - Nodes are not deleted. A node with passCount 0 simply answers every question
-      with 0, and a later insert can use it again.
+    - As in the first trie, each TrieNode has 26 links and small helpers
+      (containsKey / getKey / putKey, plus one helper per counter change), so
+      the Trie methods read like the steps below.
+    - erase undoes an insert: lower cntPrefix along the path and cntEndWith at
+      the end. It must first check that the word exists. Otherwise the counters
+      of other words with the same prefix would be damaged.
+    - Nodes are not deleted. A node with cntPrefix 0 simply answers every
+      question with 0, and a later insert can use it again.
 
     Algorithm Steps
     ----------------
-    1. insert: move along the letters (creating missing nodes), passCount++ on each
-       node entered; endCount++ on the last one.
-    2. countWordsEqualTo: walk; return endCount of the last node, or 0.
-    3. countWordsStartingWith: walk; return passCount of the last node, or 0.
+    1. insert: move along the letters (creating missing nodes), increasePrefix()
+       on each node entered; increaseEnd() on the last one.
+    2. countWordsEqualTo: walk; return 0 if a link is missing, else getEnd() of
+       the last node.
+    3. countWordsStartingWith: walk; return 0 if a link is missing, else
+       getPrefix() of the last node.
     4. erase: if countWordsEqualTo(word) is 0, return. Otherwise walk again with
-       passCount-- on each node, and endCount-- on the last one.
+       reducePrefix() on each node, and deleteEnd() on the last one.
 
     Time Complexity: O(L) per operation - one or two walks along the word
-    Space Complexity: O(26 * N) - N nodes, at most one per inserted letter
+    Space Complexity: O(26 * N) - N nodes, at most one per inserted letter,
+                      each holding 26 links
 */
-class Trie {
-  struct Node {
-    int child[26] = {};  // 0 = no child
-    int passCount = 0;   // stored words that go through this node
-    int endCount = 0;    // stored words that stop here
-  };
-  vector<Node> nodes;
-
-  int walk(const string& s) {
-    int cur = 0;
-    for (char c : s) {
-      cur = nodes[cur].child[c - 'a'];
-      if (cur == 0) return -1;
-    }
-    return cur;
-  }
-
+class TrieNode {
  public:
-  Trie() : nodes(1) {}
+  TrieNode* links[26];  // one for each lowercase letter
+  int cntEndWith;       // stored words that stop at this node
+  int cntPrefix;        // stored words that pass through this node
 
-  void insert(const string& word) {
-    int cur = 0;
-    for (char c : word) {
-      if (nodes[cur].child[c - 'a'] == 0) {
-        nodes[cur].child[c - 'a'] = nodes.size();
-        nodes.push_back(Node());
-      }
-      cur = nodes[cur].child[c - 'a'];
-      nodes[cur].passCount++;
+  TrieNode() {
+    for (int i = 0; i < 26; ++i) {
+      links[i] = nullptr;
     }
-    nodes[cur].endCount++;
+    cntEndWith = 0;
+    cntPrefix = 0;
   }
 
-  int countWordsEqualTo(const string& word) {
-    int node = walk(word);
-    return node == -1 ? 0 : nodes[node].endCount;
+  bool containsKey(char c) { return links[c - 'a'] != nullptr; }
+
+  TrieNode* putKey(char c, TrieNode* node) { return links[c - 'a'] = node; }
+
+  TrieNode* getKey(char c) { return links[c - 'a']; }
+
+  void increaseEnd() { cntEndWith++; }
+
+  void increasePrefix() { cntPrefix++; }
+
+  void deleteEnd() { cntEndWith--; }
+
+  void reducePrefix() { cntPrefix--; }
+
+  int getEnd() { return cntEndWith; }
+
+  int getPrefix() { return cntPrefix; }
+};
+
+class Trie {
+ public:
+  TrieNode* root;
+
+  Trie() { root = new TrieNode(); }
+
+  void insert(string word) {
+    TrieNode* node = root;
+    for (char c : word) {
+      if (!node->containsKey(c)) {
+        node->putKey(c, new TrieNode());  // no word went this way yet
+      }
+      node = node->getKey(c);
+      node->increasePrefix();  // one more word passes through here
+    }
+    node->increaseEnd();  // and one more word stops here
+  }
+
+  int countWordsEqualTo(string word) {
+    TrieNode* node = root;
+    for (char c : word) {
+      if (!node->containsKey(c)) {
+        return 0;  // the path breaks off: the word was never stored
+      }
+      node = node->getKey(c);
+    }
+    return node->getEnd();
   }
 
   // prefix must not be empty: the root itself is not counted
-  int countWordsStartingWith(const string& prefix) {
-    int node = walk(prefix);
-    return node == -1 ? 0 : nodes[node].passCount;
+  int countWordsStartingWith(string prefix) {
+    TrieNode* node = root;
+    for (char c : prefix) {
+      if (!node->containsKey(c)) {
+        return 0;
+      }
+      node = node->getKey(c);
+    }
+    return node->getPrefix();
   }
 
-  void erase(const string& word) {
+  void erase(string word) {
     if (countWordsEqualTo(word) == 0) return;  // do not damage the counters of other words
-    int cur = 0;
+    TrieNode* node = root;
     for (char c : word) {
-      cur = nodes[cur].child[c - 'a'];
-      nodes[cur].passCount--;
+      node = node->getKey(c);  // the path exists: the check above walked it
+      node->reducePrefix();
     }
-    nodes[cur].endCount--;
+    node->deleteEnd();
   }
 };
 
@@ -122,7 +159,7 @@ int main() {
     DRY RUN: insert "ab", "ab", "abc", then erase "ab" and erase "a"
     ==========================================================================
 
-    Each node is written as letter(passCount, endCount).
+    Each node is written as letter(cntPrefix, cntEndWith).
 
     --------------------------------------------------------------------------
     insert "ab"
@@ -135,15 +172,15 @@ int main() {
       path         a(3,0) - b(3,2) - c(1,1)
     --------------------------------------------------------------------------
     questions
-      equal to "ab"          endCount of b  = 2
-      starting with "ab"     passCount of b = 3
+      equal to "ab"          getEnd() of b    = 2
+      starting with "ab"     getPrefix() of b = 3
     --------------------------------------------------------------------------
     erase "ab"
-      exists?      endCount 2 -> yes
+      exists?      getEnd() is 2 -> yes
       path         a(2,0) - b(2,1) - c(1,1)
     --------------------------------------------------------------------------
     erase "a"
-      exists?      endCount of a is 0 -> nothing to do
+      exists?      getEnd() of a is 0 -> nothing to do
       note         without this check a would become (1,-1), although 2 words
                    still begin with "a".
     --------------------------------------------------------------------------

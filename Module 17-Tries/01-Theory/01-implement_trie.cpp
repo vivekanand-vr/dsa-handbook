@@ -20,65 +20,104 @@ using namespace std;
     - Every edge is a letter, and every node stands for the string spelled on the
       way from the root. Words with the same beginning use the same nodes, so
       "apple" and "app" need only 5 nodes together.
+    - Each TrieNode has 26 links, one per lowercase letter: links[c - 'a'] is
+      the child reached by letter c, or nullptr if no stored word continues
+      with c. The small helpers containsKey / getKey / putKey hide the index
+      arithmetic, so insert and search read like the idea itself.
     - A path that exists is not enough to know that a word was inserted: "app" is
-      on the way to "apple". So each node has a flag isEnd, set where an inserted
-      word stops. search needs the path AND the flag, startsWith only the path.
+      on the way to "apple". So each node has a flag isEndOfWord, set where an
+      inserted word stops. search needs the path AND the flag, startsWith only
+      the path.
     - A hash set can do insert and search, but for startsWith it would have to
       look at every word. In a trie the cost depends only on the length of the
       prefix, not on the number of words.
-    - All nodes are kept in one vector, and a child is stored as an index into it.
-      The root is node 0 and is nobody's child, so 0 can mean "no child". This
-      avoids new / delete.
+    - Alternative (not applied here): keep all nodes in one vector and store a
+      child as an index into it, with the root at 0 meaning "no child". That
+      avoids new and makes freeing the trie free.
 
     Algorithm Steps
     ----------------
-    1. insert: start at the root; for each letter create the child if it is
-       missing, then move to it. Mark the last node as an end.
-    2. walk(s): follow the letters of s; return -1 if a child is missing,
-       otherwise the last node.
-    3. search: walk found a node and it is an end. startsWith: walk found a node.
+    1. insert: start at the root; for each letter, if the link is missing put a
+       new node there; move to the child. Mark the last node with setEnd().
+    2. search: start at the root; for each letter, if the link is missing return
+       false; move to the child. At the end return isEnd() of the last node.
+    3. startsWith: the same walk as search, but return true once every letter
+       of the prefix was found.
 
     Time Complexity: O(L) per operation - one step per letter of the argument
-    Space Complexity: O(26 * N) - N nodes, at most one per inserted letter
+    Space Complexity: O(26 * N) - N nodes, at most one per inserted letter,
+                      each holding 26 links
 */
-class Trie {
-  struct Node {
-    int child[26] = {};  // 0 = no child
-    bool isEnd = false;
-  };
-  vector<Node> nodes;
-
-  int walk(const string& s) {
-    int cur = 0;
-    for (char c : s) {
-      cur = nodes[cur].child[c - 'a'];
-      if (cur == 0) return -1;
-    }
-    return cur;
-  }
-
+class TrieNode {
  public:
-  Trie() : nodes(1) {}  // node 0 is the root
+  TrieNode* links[26];  // one for each lowercase letter
+  bool isEndOfWord;
 
-  void insert(const string& word) {
-    int cur = 0;
-    for (char c : word) {
-      if (nodes[cur].child[c - 'a'] == 0) {
-        nodes[cur].child[c - 'a'] = nodes.size();
-        nodes.push_back(Node());
-      }
-      cur = nodes[cur].child[c - 'a'];
+  TrieNode() {
+    for (int i = 0; i < 26; ++i) {
+      links[i] = nullptr;
     }
-    nodes[cur].isEnd = true;
+    isEndOfWord = false;
   }
 
-  bool search(const string& word) {
-    int node = walk(word);
-    return node != -1 && nodes[node].isEnd;
-  }
+  bool containsKey(char c) { return links[c - 'a'] != nullptr; }
 
-  bool startsWith(const string& prefix) { return walk(prefix) != -1; }
+  TrieNode* putKey(char c, TrieNode* node) { return links[c - 'a'] = node; }
+
+  TrieNode* getKey(char c) { return links[c - 'a']; }
+
+  bool isEnd() { return isEndOfWord; }
+
+  void setEnd() { isEndOfWord = true; }
 };
+
+class Trie {
+ public:
+  TrieNode* root;
+
+  Trie() { root = new TrieNode(); }
+
+  void insert(string word) {
+    TrieNode* node = root;
+    for (char c : word) {
+      if (!node->containsKey(c)) {
+        node->putKey(c, new TrieNode());  // no word went this way yet
+      }
+      node = node->getKey(c);
+    }
+    node->setEnd();  // a word stops here
+  }
+
+  bool search(string word) {
+    TrieNode* node = root;
+    for (char c : word) {
+      if (!node->containsKey(c)) {
+        return false;  // the path breaks off: nothing stored starts like this
+      }
+      node = node->getKey(c);
+    }
+    return node->isEnd();  // the path exists, but did a word stop here?
+  }
+
+  bool startsWith(string prefix) {
+    TrieNode* node = root;
+    for (char c : prefix) {
+      if (!node->containsKey(c)) {
+        return false;
+      }
+      node = node->getKey(c);
+    }
+    return true;  // the whole prefix is a path: some word continues it
+  }
+};
+
+/**
+ * Your Trie object will be instantiated and called as such:
+ * Trie* obj = new Trie();
+ * obj->insert(word);
+ * bool param_2 = obj->search(word);
+ * bool param_3 = obj->startsWith(prefix);
+ */
 
 int main() {
   Trie trie;
@@ -97,7 +136,7 @@ int main() {
     DRY RUN: insert "app", "apt", "bat", then search and startsWith
     ==========================================================================
 
-    A * marks a node with isEnd = true.
+    A * marks a node with isEndOfWord = true.
 
     --------------------------------------------------------------------------
     insert "app"
@@ -124,14 +163,15 @@ int main() {
              b - a - t*
     --------------------------------------------------------------------------
     search "ap"
-      walk         root -> 1 -> 2
-      isEnd        false -> not a word
+      follow a, p  root -> 1 -> 2
+      isEnd()      false -> not a word
     --------------------------------------------------------------------------
     startsWith "ap"
-      walk         reaches node 2 -> true
+      follow a, p  every link exists -> true
     --------------------------------------------------------------------------
     search "bad"
-      walk         root -> 5 -> 6, no child d -> -1
+      follow b, a  root -> 5 -> 6
+      d            containsKey('d') is false -> return false
     --------------------------------------------------------------------------
     RETURN false, true, false
 

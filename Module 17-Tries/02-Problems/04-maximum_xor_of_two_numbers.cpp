@@ -39,34 +39,47 @@ using namespace std;
     Time Complexity: O(31 * n) - one insert and one walk per number
     Space Complexity: O(31 * n) - at most 31 nodes per number
 */
-class BitTrie {
-  vector<array<int, 2>> child;  // 0 = no child
-
+class TrieNode {
  public:
-  BitTrie() : child(1, {0, 0}) {}
+  TrieNode* links[2];  // links[0] for bit 0, links[1] for bit 1
+
+  TrieNode() { links[0] = links[1] = nullptr; }
+
+  bool containsKey(int bit) { return links[bit] != nullptr; }
+
+  TrieNode* putKey(int bit, TrieNode* node) { return links[bit] = node; }
+
+  TrieNode* getKey(int bit) { return links[bit]; }
+};
+
+class BitTrie {
+ public:
+  TrieNode* root;
+
+  BitTrie() { root = new TrieNode(); }
 
   void insert(int x) {
-    int cur = 0;
+    TrieNode* node = root;
     for (int i = 30; i >= 0; --i) {
       int b = (x >> i) & 1;
-      if (child[cur][b] == 0) {
-        child[cur][b] = child.size();
-        child.push_back({0, 0});
+      if (!node->containsKey(b)) {
+        node->putKey(b, new TrieNode());
       }
-      cur = child[cur][b];
+      node = node->getKey(b);
     }
   }
 
   // largest x ^ y over all inserted y; at least one number must be inserted
   int maxXor(int x) {
-    int cur = 0, best = 0;
+    TrieNode* node = root;
+    int best = 0;
     for (int i = 30; i >= 0; --i) {
       int b = (x >> i) & 1;
-      if (child[cur][1 - b]) {
+      if (node->containsKey(1 - b)) {
         best |= 1 << i;  // the bits differ: this bit of the XOR is 1
-        cur = child[cur][1 - b];
+        node = node->getKey(1 - b);
       } else {
-        cur = child[cur][b];
+        node = node->getKey(b);  // every path is 31 bits long, so this one exists
       }
     }
     return best;

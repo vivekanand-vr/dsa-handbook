@@ -36,34 +36,52 @@ using namespace std;
                      twice
     Space Complexity: O(26 * S) - at most one node per letter
 */
-class Trie {
-  struct Node {
-    int child[26] = {};  // 0 = no child
-    bool isEnd = false;
-  };
-  vector<Node> nodes;
-
+class TrieNode {
  public:
-  Trie() : nodes(1) {}
+  TrieNode* links[26];  // one for each lowercase letter
+  bool isEndOfWord;
 
-  void insert(const string& word) {
-    int cur = 0;
-    for (char c : word) {
-      if (nodes[cur].child[c - 'a'] == 0) {
-        nodes[cur].child[c - 'a'] = nodes.size();
-        nodes.push_back(Node());
-      }
-      cur = nodes[cur].child[c - 'a'];
+  TrieNode() {
+    for (int i = 0; i < 26; ++i) {
+      links[i] = nullptr;
     }
-    nodes[cur].isEnd = true;
+    isEndOfWord = false;
+  }
+
+  bool containsKey(char c) { return links[c - 'a'] != nullptr; }
+
+  TrieNode* putKey(char c, TrieNode* node) { return links[c - 'a'] = node; }
+
+  TrieNode* getKey(char c) { return links[c - 'a']; }
+
+  bool isEnd() { return isEndOfWord; }
+
+  void setEnd() { isEndOfWord = true; }
+};
+
+class Trie {
+ public:
+  TrieNode* root;
+
+  Trie() { root = new TrieNode(); }
+
+  void insert(string word) {
+    TrieNode* node = root;
+    for (char c : word) {
+      if (!node->containsKey(c)) {
+        node->putKey(c, new TrieNode());
+      }
+      node = node->getKey(c);
+    }
+    node->setEnd();
   }
 
   // word was inserted before, so its path exists
-  bool allPrefixesExist(const string& word) {
-    int cur = 0;
+  bool allPrefixesExist(string word) {
+    TrieNode* node = root;
     for (char c : word) {
-      cur = nodes[cur].child[c - 'a'];
-      if (!nodes[cur].isEnd) return false;
+      node = node->getKey(c);
+      if (!node->isEnd()) return false;  // this prefix is not a word of the list
     }
     return true;
   }

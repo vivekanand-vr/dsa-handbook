@@ -29,28 +29,45 @@ using namespace std;
     1. Create the root.
     2. For each start i: go back to the root; for j = i .. n - 1 follow the letter
        s[j], creating the node if it is missing.
-    3. Return the number of nodes, including the root.
+    3. Count every node created, and return that count + 1 for the root (the
+       empty substring).
 
     Time Complexity: O(n^2) - n suffixes with up to n letters
     Space Complexity: O(26 * n^2) - up to n(n + 1)/2 + 1 nodes, if all substrings
                       are different
 */
-int countDistinctSubstrings(const string& s) {
-  vector<array<int, 26>> child(1);  // child[node][letter], 0 = no child
-  child[0].fill(0);
+class TrieNode {
+ public:
+  TrieNode* links[26];  // one for each lowercase letter
 
-  for (int i = 0; i < (int)s.size(); ++i) {
-    int cur = 0;
-    for (int j = i; j < (int)s.size(); ++j) {
-      int c = s[j] - 'a';
-      if (child[cur][c] == 0) {  // s[i .. j] was never seen before
-        child[cur][c] = child.size();
-        child.push_back({});
-      }
-      cur = child[cur][c];
+  TrieNode() {
+    for (int i = 0; i < 26; ++i) {
+      links[i] = nullptr;
     }
   }
-  return child.size();  // the root counts for the empty substring
+
+  bool containsKey(char c) { return links[c - 'a'] != nullptr; }
+
+  TrieNode* putKey(char c, TrieNode* node) { return links[c - 'a'] = node; }
+
+  TrieNode* getKey(char c) { return links[c - 'a']; }
+};
+
+int countDistinctSubstrings(string s) {
+  TrieNode* root = new TrieNode();
+  int count = 0;  // nodes created below the root
+
+  for (int i = 0; i < (int)s.size(); ++i) {
+    TrieNode* node = root;  // every suffix starts at the root
+    for (int j = i; j < (int)s.size(); ++j) {
+      if (!node->containsKey(s[j])) {  // s[i .. j] was never seen before
+        node->putKey(s[j], new TrieNode());
+        count++;
+      }
+      node = node->getKey(s[j]);
+    }
+  }
+  return count + 1;  // + 1 for the empty substring, which the root stands for
 }
 
 int main() {
