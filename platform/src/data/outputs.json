@@ -895,6 +895,22 @@
   "hash": "a8cb0c5b1662",
   "output": "Input:  s = \"abcdebdde\", t = \"bde\"\nOutput: \"bcde\"\n\nInput:  s = \"abcdebdde\", t = \"bdd\"\nOutput: \"bdd\"\n\nInput:  s = \"abc\", t = \"d\"\nOutput: \"\""
  },
+ "Module 11-Heaps/01-Learning/01-priority_queue_using_binary_heap.cpp": {
+  "hash": "9a3789e8d2b2",
+  "output": "after pushes:           [45, 31, 14, 13, 20, 7, 11, 12, 7]\npop() = 45:             [31, 20, 14, 13, 7, 7, 11, 12]\nchangePriority(2, 49):  [49, 20, 31, 13, 7, 7, 11, 12]\nremove(3):              [49, 20, 31, 12, 7, 7, 11]\npopping everything:     49 31 20 12 11 7 7"
+ },
+ "Module 11-Heaps/01-Learning/02-min_heap_and_max_heap_implementation.cpp": {
+  "hash": "5a8c6a27f00f",
+  "output": "min-heap: peek = 1, insert 4, extract all = 1 2 3 4 5 8 9 \nmax-heap: peek = 9, insert 4, extract all = 9 8 5 4 3 2 1"
+ },
+ "Module 11-Heaps/01-Learning/03-check_array_represents_min_heap.cpp": {
+  "hash": "011e846b4fcd",
+  "output": "nums = [10,20,30,21,23]: true\nnums = [10,20,30,25,15]: false\nnums = [7]: true"
+ },
+ "Module 11-Heaps/01-Learning/04-convert_min_heap_to_max_heap.cpp": {
+  "hash": "e9aa5522008c",
+  "output": "max-heap: [30, 23, 10, 21, 20]\nmax-heap: [-1, -2, -3, -5, -4]\nmax-heap: [120, 100, 5, 2, 6, 4, 3]"
+ },
  "Module 11-Heaps/02-Medium/01-kth_largest_number_in_array.cpp": {
   "hash": "3361dbf2298e",
   "output": "nums = {3, 2, 1, 5, 6, 4}, k = 2\nkth largest: 5\n\nnums = {3, 2, 3, 1, 2, 4, 5, 5, 6}, k = 4\nkth largest: 4"
@@ -902,6 +918,50 @@
  "Module 11-Heaps/02-Medium/02-kth_smallest_number_in_array.cpp": {
   "hash": "93b688af5530",
   "output": "nums = {7, 10, 4, 3, 20, 15}, k = 3\nkth smallest: 7\n\nnums = {3, 2, 3, 1, 2, 4, 5, 5, 6}, k = 4\nkth smallest: 3"
+ },
+ "Module 11-Heaps/02-Medium/03-sort_k_sorted_array.cpp": {
+  "hash": "d3168a0fc6b8",
+  "output": "k = 3: [2, 3, 5, 6, 8, 9, 10]\nk = 1: [1, 2, 3, 4]"
+ },
+ "Module 11-Heaps/02-Medium/04-merge_k_sorted_lists.cpp": {
+  "hash": "c52028cc4665",
+  "output": "merged: 1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6\nno lists: empty"
+ },
+ "Module 11-Heaps/02-Medium/05-replace_elements_by_rank.cpp": {
+  "hash": "c4949884b51e",
+  "output": "ranks: [4, 3, 5, 1, 6, 2]\nranks: [2, 2, 1, 3]"
+ },
+ "Module 11-Heaps/02-Medium/06-task_scheduler.cpp": {
+  "hash": "f1b96b10abe8",
+  "output": "tasks = AAABBB, n = 2: 8\ntasks = ACABDB, n = 1: 6\ntasks = AAABBB, n = 3: 10\ntasks = AAB, n = 0: 3"
+ },
+ "Module 11-Heaps/02-Medium/07-hand_of_straights.cpp": {
+  "hash": "1a15fda83619",
+  "output": "hand = [1,2,3,6,2,3,4,7,8], groupSize = 3: true\nhand = [1,2,3,4,5], groupSize = 4: false\nhand = [1,2,4,5], groupSize = 2: true\nhand = [1,2,4,6], groupSize = 2: false"
+ },
+ "Module 11-Heaps/03-Hard/01-design_twitter.cpp": {
+  "hash": "c6ec6f659d97",
+  "output": "feed of 1: [5]\nafter following 2: [6, 5]\nafter unfollowing 2: [5]"
+ },
+ "Module 11-Heaps/03-Hard/02-connect_n_ropes_with_min_cost.cpp": {
+  "hash": "60cd8384dee9",
+  "output": "ropes = [4,3,2,6]: 29\nropes = [1,8,3,5]: 30\nropes = [5]: 0"
+ },
+ "Module 11-Heaps/03-Hard/03-kth_largest_element_in_a_stream.cpp": {
+  "hash": "eaf28607f224",
+  "output": "add(3) -> 4\nadd(5) -> 5\nadd(10) -> 5\nadd(9) -> 8\nadd(4) -> 8"
+ },
+ "Module 11-Heaps/03-Hard/04-maximum_sum_combinations.cpp": {
+  "hash": "cb0077eca071",
+  "output": "[7, 6]\n[10, 9, 9, 8]"
+ },
+ "Module 11-Heaps/03-Hard/05-find_median_from_data_stream.cpp": {
+  "hash": "864e71dc8210",
+  "output": "add 5 -> median 5\nadd 2 -> median 3.5\nadd 8 -> median 5\nadd 1 -> median 3.5"
+ },
+ "Module 11-Heaps/03-Hard/06-top_k_frequent_elements.cpp": {
+  "hash": "f3cccd95193f",
+  "output": "k = 2: heap = [ 1 2 ], buckets = [ 1 2 ]\nk = 1: heap = [ 1 ], buckets = [ 1 ]\nk = 2: heap = [ 9 4 ], buckets = [ 9 4 ]"
  },
  "Module 12-Greedy Algorithms/01-Easy/01-assign_cookies.cpp": {
   "hash": "9dc108a837a2",
@@ -1207,6 +1267,22 @@
   "hash": "c7f24bb6f2bd",
   "output": "hit -> cog, wordList = [hot, dot, dog, lot, log, cog]\n  hit -> hot -> dot -> dog -> cog\n  hit -> hot -> lot -> log -> cog\n\nhit -> cog, wordList = [hot, dot, dog, lot, log]\n  (none)"
  },
+ "Module 15-Graphs/02-BFS & DFS Traversals/11-number_of_distinct_islands.cpp": {
+  "hash": "4339bc2b20a1",
+  "output": "distinct islands: 3\ndistinct islands: 1"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/11-number_of_distinct_islands_II.cpp": {
+  "hash": "555f5c24e412",
+  "output": "distinct islands: 1\ndistinct islands: 2"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/12-is_graph_bipartite.cpp": {
+  "hash": "bc6fd830911e",
+  "output": "true\nfalse\nfalse"
+ },
+ "Module 15-Graphs/02-BFS & DFS Traversals/13-undirected_graph_cycle_bfs.cpp": {
+  "hash": "8dd519c43c19",
+  "output": "square: true\ntwo paths: false"
+ },
  "Module 15-Graphs/03-Topo Sort/01-topological_sort.cpp": {
   "hash": "f7a75717aa50",
   "output": "V = 6, adj = {0: [], 1: [], 2: [3], 3: [1], 4: [0, 1], 5: [0, 2]}\norder: 5 4 2 3 1 0 \nvalid: true\n\nV = 4, adj = {0: [], 1: [0], 2: [0], 3: [0]}\norder: 3 2 1 0 \nvalid: true"
@@ -1234,6 +1310,10 @@
  "Module 15-Graphs/03-Topo Sort/07-eventual_safe_states.cpp": {
   "hash": "96c38aa3fa19",
   "output": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]\nsafe: 2 4 5 6 \n\ngraph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]\nsafe: 4"
+ },
+ "Module 15-Graphs/03-Topo Sort/08-alien_dictionary.cpp": {
+  "hash": "cd6713108a5c",
+  "output": "\"wertf\"\n\"zx\"\n\"\"\n\"\""
  },
  "Module 15-Graphs/04-Shortest Path Algorithms/01-shortest_path_undirected_graph.cpp": {
   "hash": "77f0d46a0c92",
@@ -1263,6 +1343,14 @@
   "hash": "3d48305de4fe",
   "output": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2\ndelay: 2\n\ntimes = [[1,2,1]], n = 2, k = 1\ndelay: 1\n\ntimes = [[1,2,1]], n = 2, k = 2\ndelay: -1\n\ntimes = [[1,2,4],[1,3,1],[3,2,2],[2,4,1],[3,4,5]], n = 4, k = 1\ndelay: 4"
  },
+ "Module 15-Graphs/04-Shortest Path Algorithms/08-ways_to_arrive_at_destination.cpp": {
+  "hash": "2ee0d86223be",
+  "output": "ways: 4\nways: 1"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/09-minimum_multiplications_to_reach_end.cpp": {
+  "hash": "f9618d3a7c63",
+  "output": "3 -> 30: 1\n7 -> 66175: 4\n3 -> 5: -1"
+ },
  "Module 15-Graphs/04-Shortest Path Algorithms/10-bellman_ford_algorithm.cpp": {
   "hash": "cd70ea2211e1",
   "output": "V = 5, edges = [[1,3,2],[4,3,-1],[2,4,1],[1,2,1],[0,1,5]], src = 0\ndist: 0 5 6 6 7 \n\nV = 4, edges = [[0,1,4],[1,2,-6],[2,3,5],[3,1,-2]], src = 0\ndist: -1 \n\nV = 3, edges = [[0,1,3]], src = 0\ndist: 0 3 100000000"
@@ -1270,6 +1358,10 @@
  "Module 15-Graphs/04-Shortest Path Algorithms/11-floyd_warshall_algorithm.cpp": {
   "hash": "24fc93473f5f",
   "output": "dist = [[0,-1,2],[1,0,INF],[3,1,0]]\n0 -1 2 \n1 0 3 \n2 1 0 \n\ndist = [[0,4,INF,5,INF],[INF,0,1,INF,6],[2,INF,0,3,INF],[INF,INF,1,0,2],[1,INF,INF,4,0]]\n0 4 5 5 7 \n3 0 1 4 6 \n2 6 0 3 5 \n3 7 1 0 2 \n1 5 5 4 0 \n\ndist = [[0,2],[INF,0]]\n0 2 \nINF 0 \n\ndist = [[0,1,INF],[INF,0,-1],[-1,INF,0]]\nnegative cycle: yes"
+ },
+ "Module 15-Graphs/04-Shortest Path Algorithms/12-city_with_smallest_number_of_neighbors.cpp": {
+  "hash": "b9ad13742af0",
+  "output": "city: 3\ncity: 0"
  },
  "Module 15-Graphs/05-MST & Disjoint Sets/01-mst_prims_algorithm.cpp": {
   "hash": "4cce96d58cba",
@@ -1291,6 +1383,38 @@
   "hash": "977522cea63d",
   "output": "n = 4, con = [[0,1],[0,2],[1,2]]\noperations: 1\n\nn = 6, con = [[0,1],[0,2],[0,3],[1,2],[1,3]]\noperations: 2\n\nn = 6, con = [[0,1],[0,2],[0,3],[1,2]]\noperations: -1"
  },
+ "Module 15-Graphs/05-MST & Disjoint Sets/06-most_stones_removed.cpp": {
+  "hash": "28147d3eb9db",
+  "output": "removed: 5\nremoved: 3\nremoved: 0"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/07-accounts_merge.cpp": {
+  "hash": "250271a2fc78",
+  "output": "John: john00@mail.com john_newyork@mail.com johnsmith@mail.com\nMary: mary@mail.com\nJohn: johnnybravo@mail.com"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/08-number_of_islands_II.cpp": {
+  "hash": "083b9109ac3f",
+  "output": "islands after each step: 1 1 2 3 1 1"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/09-making_a_large_island.cpp": {
+  "hash": "31ce881b8a4e",
+  "output": "largest island: 3\nlargest island: 4\nlargest island: 4\nlargest island: 6"
+ },
+ "Module 15-Graphs/05-MST & Disjoint Sets/10-swim_in_rising_water.cpp": {
+  "hash": "967ce260b58d",
+  "output": "least time: 3\nleast time: 3\nleast time: 16"
+ },
+ "Module 15-Graphs/06-Other Algorithms/01-bridges_in_graph.cpp": {
+  "hash": "70c1f54ae110",
+  "output": "bridges: 1-3\nbridges: 0-1\nbridges: 2-3"
+ },
+ "Module 15-Graphs/06-Other Algorithms/02-articulation_points.cpp": {
+  "hash": "36a103f96ffe",
+  "output": "articulation points: 1 4\narticulation points: -1\narticulation points: 0"
+ },
+ "Module 15-Graphs/06-Other Algorithms/03-kosarajus_algorithm.cpp": {
+  "hash": "f24a95e6e208",
+  "output": "3 components: {0,1,2} {3} {4}\n1 components: {0,1,2}\n3 components: {0} {1} {2}"
+ },
  "Module 16-Dynamic Programming/01-1D DP/01-climbing_stairs.cpp": {
   "hash": "759c52b934a5",
   "output": "n = 2: memo = 2, tab = 2, optimized = 2\nn = 3: memo = 3, tab = 3, optimized = 3\nn = 5: memo = 8, tab = 8, optimized = 8\nn = 45: memo = 1836311903, tab = 1836311903, optimized = 1836311903"
@@ -1310,5 +1434,233 @@
  "Module 16-Dynamic Programming/01-1D DP/05-house_robber_II.cpp": {
   "hash": "db16342bc50d",
   "output": "nums = [2,3,2]: memo = 3, tab = 3, optimized = 3\nnums = [1,2,3,1]: memo = 4, tab = 4, optimized = 4\nnums = [2,7,9,3,1]: memo = 11, tab = 11, optimized = 11\nnums = [200,3,140,20,10]: memo = 340, tab = 340, optimized = 340\nnums = [5]: memo = 5, tab = 5, optimized = 5"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/01-ninjas_training.cpp": {
+  "hash": "bc35643d7c64",
+  "output": "memo = 210, tab = 210, optimized = 210\nmemo = 11, tab = 11, optimized = 11\nmemo = 110, tab = 110, optimized = 110"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/02-unique_paths.cpp": {
+  "hash": "dbb52170ffd6",
+  "output": "3 x 7: memo = 28, tab = 28, optimized = 28\n3 x 2: memo = 3, tab = 3, optimized = 3\n1 x 1: memo = 1, tab = 1, optimized = 1\n3 x 4: memo = 10, tab = 10, optimized = 10"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/03-unique_paths_II.cpp": {
+  "hash": "c68ccbe54ca9",
+  "output": "memo = 2, tab = 2, optimized = 2\nmemo = 1, tab = 1, optimized = 1\nmemo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/04-minimum_path_sum.cpp": {
+  "hash": "80f44876afb9",
+  "output": "memo = 7, tab = 7, optimized = 7\nmemo = 12, tab = 12, optimized = 12"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/05-triangle.cpp": {
+  "hash": "519a44fa8800",
+  "output": "memo = 11, tab = 11, optimized = 11\nmemo = -10, tab = -10, optimized = -10\nmemo = -1, tab = -1, optimized = -1"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/06-minimum_falling_path_sum.cpp": {
+  "hash": "2ac2bcdeff16",
+  "output": "memo = 13, tab = 13, optimized = 13\nmemo = -59, tab = -59, optimized = -59"
+ },
+ "Module 16-Dynamic Programming/02-2D DP and Grids/07-ninja_and_his_friends.cpp": {
+  "hash": "4b79fd2d1aeb",
+  "output": "memo = 21, tab = 21, optimized = 21\nmemo = 24, tab = 24, optimized = 24"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/01-subset_sum_equal_to_target.cpp": {
+  "hash": "ff6eed6a3f1f",
+  "output": "k = 4: memo = true, tab = true, optimized = true\nk = 11: memo = false, tab = false, optimized = false\nk = 10: memo = false, tab = false, optimized = false"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/02-partition_equal_subset_sum.cpp": {
+  "hash": "a573b801453b",
+  "output": "memo = true, tab = true, optimized = true\nmemo = false, tab = false, optimized = false\nmemo = false, tab = false, optimized = false"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/03-min_subset_sum_difference.cpp": {
+  "hash": "b8fc280874a9",
+  "output": "tab = 1, optimized = 1\ntab = 4, optimized = 4\ntab = 3, optimized = 3"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/03-min_subset_sum_difference_II.cpp": {
+  "hash": "2b6d52c0f155",
+  "output": "smallest difference: 2\nsmallest difference: 72\nsmallest difference: 0"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/04-count_subsets_with_sum_k.cpp": {
+  "hash": "6b6a6e521d6a",
+  "output": "k = 3: memo = 3, tab = 3, optimized = 3\nk = 1: memo = 2, tab = 2, optimized = 2\nk = 7: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/05-count_partitions_with_given_difference.cpp": {
+  "hash": "dc3c905319a1",
+  "output": "d = 3: memo = 1, tab = 1, optimized = 1\nd = 0: memo = 6, tab = 6, optimized = 6\nd = 2: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/06-knapsack_01.cpp": {
+  "hash": "3b728d20ff7e",
+  "output": "W = 5: memo = 13, tab = 13, optimized = 13\nW = 8: memo = 90, tab = 90, optimized = 90\nW = 3: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/07-coin_change.cpp": {
+  "hash": "5fdd7e9da4f0",
+  "output": "amount = 11: memo = 3, tab = 3, optimized = 3\namount = 3: memo = -1, tab = -1, optimized = -1\namount = 0: memo = 0, tab = 0, optimized = 0\namount = 6: memo = 2, tab = 2, optimized = 2"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/08-target_sum.cpp": {
+  "hash": "f3f8b3431e46",
+  "output": "target = 3: memo = 5, tab = 5, optimized = 5\ntarget = 1: memo = 1, tab = 1, optimized = 1\ntarget = 1: memo = 4, tab = 4, optimized = 4\ntarget = -4: memo = 1, tab = 1, optimized = 1"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/09-coin_change_II.cpp": {
+  "hash": "11e5abec46b3",
+  "output": "amount = 5: memo = 4, tab = 4, optimized = 4\namount = 3: memo = 0, tab = 0, optimized = 0\namount = 10: memo = 1, tab = 1, optimized = 1"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/10-unbounded_knapsack.cpp": {
+  "hash": "eda83cbd4f5d",
+  "output": "W = 10: memo = 27, tab = 27, optimized = 27\nW = 8: memo = 11, tab = 11, optimized = 11\nW = 4: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/03-DP on Subsequences/11-rod_cutting.cpp": {
+  "hash": "a707b383dc2a",
+  "output": "n = 5: memo = 12, tab = 12, optimized = 12\nn = 8: memo = 22, tab = 22, optimized = 22\nn = 1: memo = 3, tab = 3, optimized = 3"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/01-longest_common_subsequence.cpp": {
+  "hash": "3c7b1de8f064",
+  "output": "abcde, ace: memo = 3, tab = 3, optimized = 3\nabc, abc: memo = 3, tab = 3, optimized = 3\nabc, def: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/02-print_longest_common_subsequence.cpp": {
+  "hash": "df9194a2849e",
+  "output": "abcde, bdgek: one = bde, all = bde\nabaaa, baabaca: one = abaa, all = aaaa abaa baaa"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/03-longest_common_substring.cpp": {
+  "hash": "14899eb21cd5",
+  "output": "abcde, abfce: tab = 2, optimized = 2\nabcdxyz, xyzabcd: tab = 4, optimized = 4\nabc, xyz: tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/04-longest_palindromic_subsequence.cpp": {
+  "hash": "93cf83ed422f",
+  "output": "bbbab: memo = 4, tab = 4, optimized = 4\ncbbd: memo = 2, tab = 2, optimized = 2\na: memo = 1, tab = 1, optimized = 1"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/05-min_insertions_to_make_palindrome.cpp": {
+  "hash": "021a6704a181",
+  "output": "zzazz: memo = 0, optimized = 0\nmbadm: memo = 2, optimized = 2\nleetcode: memo = 5, optimized = 5"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/06-min_insertions_deletions_to_convert.cpp": {
+  "hash": "fc99ff350369",
+  "output": "sea -> eat: tab = 2, optimized = 2\nleetcode -> etco: tab = 4, optimized = 4\nabc -> abc: tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/07-shortest_common_supersequence.cpp": {
+  "hash": "21b789cbc5ae",
+  "output": "abac, cab: cabac (length 5)\nbrute, groot: gbrooute (length 8)\naaa, aaa: aaa (length 3)"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/08-distinct_subsequences.cpp": {
+  "hash": "506d9fa26c06",
+  "output": "rabbbit, rabbit: memo = 3, tab = 3, optimized = 3\nbabgbag, bag: memo = 5, tab = 5, optimized = 5\nabc, abcd: memo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/09-edit_distance.cpp": {
+  "hash": "6d69ddd23da0",
+  "output": "\"horse\" -> \"ros\": memo = 3, tab = 3, optimized = 3\n\"intention\" -> \"execution\": memo = 5, tab = 5, optimized = 5\n\"\" -> \"abc\": memo = 3, tab = 3, optimized = 3"
+ },
+ "Module 16-Dynamic Programming/04-DP on Strings/10-wildcard_matching.cpp": {
+  "hash": "c76d641cef8d",
+  "output": "\"aa\", \"a\": memo = false, tab = false, optimized = false\n\"aa\", \"*\": memo = true, tab = true, optimized = true\n\"cb\", \"?a\": memo = false, tab = false, optimized = false\n\"adceb\", \"*a*b\": memo = true, tab = true, optimized = true\n\"\", \"**\": memo = true, tab = true, optimized = true"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/01-best_time_to_buy_and_sell_stock.cpp": {
+  "hash": "ec546ef2779e",
+  "output": "profit: 5\nprofit: 0"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/02-best_time_to_buy_and_sell_stock_II.cpp": {
+  "hash": "a7ab67da8ecd",
+  "output": "memo = 7, tab = 7, optimized = 7\nmemo = 4, tab = 4, optimized = 4\nmemo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/03-best_time_to_buy_and_sell_stock_III.cpp": {
+  "hash": "2466b172a3e4",
+  "output": "memo = 6, tab = 6, optimized = 6\nmemo = 4, tab = 4, optimized = 4\nmemo = 0, tab = 0, optimized = 0"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/04-best_time_to_buy_and_sell_stock_IV.cpp": {
+  "hash": "6ce1e34cdf26",
+  "output": "k = 2: memo = 2, tab = 2, optimized = 2\nk = 2: memo = 7, tab = 7, optimized = 7\nk = 1: memo = 4, tab = 4, optimized = 4"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/05-best_time_to_buy_and_sell_stock_with_cooldown.cpp": {
+  "hash": "6d4f85b5330d",
+  "output": "memo = 3, tab = 3, optimized = 3\nmemo = 0, tab = 0, optimized = 0\nmemo = 6, tab = 6, optimized = 6"
+ },
+ "Module 16-Dynamic Programming/05-DP on Stocks/06-best_time_to_buy_and_sell_stock_with_fee.cpp": {
+  "hash": "4cdfa9d231ec",
+  "output": "fee = 2: memo = 8, tab = 8, optimized = 8\nfee = 3: memo = 6, tab = 6, optimized = 6"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/01-longest_increasing_subsequence.cpp": {
+  "hash": "34fec260da6c",
+  "output": "memo = 4, tab = 4\nmemo = 4, tab = 4\nmemo = 1, tab = 1"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/02-print_longest_increasing_subsequence.cpp": {
+  "hash": "450f378ffd5a",
+  "output": "LIS: 10 22 33 50 60 80\nLIS: 1 3 4\nLIS: 5"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/03-longest_increasing_subsequence_binary_search.cpp": {
+  "hash": "df660d80a2d4",
+  "output": "LIS length: 4\nLIS length: 5\nLIS length: 1"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/04-largest_divisible_subset.cpp": {
+  "hash": "498537b0a2ca",
+  "output": "subset: 1 2\nsubset: 1 4 8 16\nsubset: 9 18 90 180 360 720"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/05-longest_string_chain.cpp": {
+  "hash": "287a61689f2f",
+  "output": "longest chain: 4\nlongest chain: 5\nlongest chain: 1"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/06-longest_bitonic_subsequence.cpp": {
+  "hash": "4ed80225680a",
+  "output": "longest bitonic: 6\nlongest bitonic: 6\nlongest bitonic: 5"
+ },
+ "Module 16-Dynamic Programming/06-DP on LIS/07-number_of_longest_increasing_subsequences.cpp": {
+  "hash": "41f4f07cbb69",
+  "output": "number of LIS: 2\nnumber of LIS: 5\nnumber of LIS: 3"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/01-matrix_chain_multiplication.cpp": {
+  "hash": "f9fdb30bb18a",
+  "output": "memo = 26000, tab = 26000\nmemo = 6000, tab = 6000\nmemo = 4500, tab = 4500"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/02-minimum_cost_to_cut_a_stick.cpp": {
+  "hash": "18327f1f2d4f",
+  "output": "n = 7: memo = 16, tab = 16\nn = 9: memo = 22, tab = 22\nn = 7: memo = 10, tab = 10"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/03-burst_balloons.cpp": {
+  "hash": "c5cd691c0306",
+  "output": "memo = 167, tab = 167\nmemo = 10, tab = 10\nmemo = 35, tab = 35"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/04-evaluate_boolean_expression_to_true.cpp": {
+  "hash": "f9a9c0b67bba",
+  "output": "T^F|F: memo = 2, tab = 2\nT|T&F^T: memo = 4, tab = 4\nF&F: memo = 0, tab = 0\nT: memo = 1, tab = 1"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/04-parsing_a_boolean_expression.cpp": {
+  "hash": "beed9593ec64",
+  "output": "&(|(f)): false\n|(f,f,f,t): true\n!(&(f,t)): true\n|(&(t,f,t),!(t)): false"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/05-palindrome_partitioning_II.cpp": {
+  "hash": "c52241824d1f",
+  "output": "aab: memo = 1, tab = 1\na: memo = 0, tab = 0\nababbbabbababa: memo = 3, tab = 3"
+ },
+ "Module 16-Dynamic Programming/07-MCM and Partition DP/06-partition_array_for_maximum_sum.cpp": {
+  "hash": "ee4f614110a5",
+  "output": "k = 3: memo = 84, tab = 84\nk = 4: memo = 83, tab = 83\nk = 1: memo = 1, tab = 1"
+ },
+ "Module 16-Dynamic Programming/08-DP on Squares/01-maximal_rectangle.cpp": {
+  "hash": "fc0b5ed60680",
+  "output": "largest rectangle: 6\nlargest rectangle: 0\nlargest rectangle: 1"
+ },
+ "Module 16-Dynamic Programming/08-DP on Squares/02-count_square_submatrices.cpp": {
+  "hash": "617ec91a22c2",
+  "output": "tab = 15, optimized = 15\ntab = 7, optimized = 7"
+ },
+ "Module 17-Tries/01-Theory/01-implement_trie.cpp": {
+  "hash": "315115d2be1c",
+  "output": "search(apple):   true\nsearch(app):     false\nstartsWith(app): true\nsearch(app):     true"
+ },
+ "Module 17-Tries/02-Problems/01-implement_trie_II.cpp": {
+  "hash": "1d068dbffc23",
+  "output": "equal to apple:    2\nstarting with app: 3\nafter erase(apple)\nequal to apple:    1\nstarting with app: 2\nafter erase(appl)\nstarting with app: 2"
+ },
+ "Module 17-Tries/02-Problems/02-longest_string_with_all_prefixes.cpp": {
+  "hash": "31b938eb1a66",
+  "output": "ninja\nabc\nNone"
+ },
+ "Module 17-Tries/02-Problems/03-number_of_distinct_substrings.cpp": {
+  "hash": "5e5ab9ac44d5",
+  "output": "aba: 6\nabab: 8\naaa: 4"
+ },
+ "Module 17-Tries/02-Problems/04-maximum_xor_of_two_numbers.cpp": {
+  "hash": "bfb0a8935b6d",
+  "output": "maximum XOR: 28\nmaximum XOR: 0\nmaximum XOR: 127"
+ },
+ "Module 17-Tries/02-Problems/05-maximum_xor_with_element_from_array.cpp": {
+  "hash": "693aac39eff6",
+  "output": "answers: 3 3 7\nanswers: 15 -1 5"
  }
 }

@@ -445,7 +445,7 @@ export function splitHelpers(code: string, stem: string): { solution: string; he
       if (m) starts.push({ line: i, name: m[1] });
     }
   });
-  const owns = /build|construct|from|serialize|create/.test(stem);
+  const owns = /build|construct|from|serialize|create|representation/.test(stem);
   let cut = lines.length;
   for (let k = starts.length - 1; k > 0; k--) {
     const { name, line } = starts[k];

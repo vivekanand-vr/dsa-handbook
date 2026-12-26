@@ -1,12 +1,10 @@
 // Runs every visualization on its default input, checks each frame points at a real line of the
 // repo's C++, and compares results with independent answers on random input.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { test } from 'node:test';
 import { type Args, type Frame, lineOf, parseInput, pickFunctions, type View, type Viz } from '../src/viz/core.ts';
 import { VIZ, vizById } from '../src/viz/index.ts';
-import { REPO } from './catalog.ts';
+import { pageCode } from './page-code.ts';
 
 const defaults = (v: Viz): Args =>
   Object.fromEntries(v.inputs.map((i) => {
@@ -14,7 +12,7 @@ const defaults = (v: Viz): Args =>
     assert.equal(error, undefined, `${v.id}: default input`);
     return [i.key, value];
   }));
-const codeOf = (v: Viz) => pickFunctions(fs.readFileSync(path.join(REPO, v.file), 'utf8').replace(/\r/g, ''), v.fns);
+const codeOf = (v: Viz) => pickFunctions(pageCode(v.file), v.fns);
 const lines = (f: Frame[], v: Viz) => {
   const code = codeOf(v);
   for (const x of f) assert.ok(lineOf(code, x.at) >= 0, `${v.id}: no code line matches "${x.at}"`);
