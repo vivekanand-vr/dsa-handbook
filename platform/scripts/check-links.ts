@@ -18,7 +18,8 @@ for (const [page, html] of pages) {
     const href = m[1].replace(/&amp;/g, '&');
     if (/^(https?:|mailto:)/.test(href)) continue;
     n++;
-    const [p, hash] = href.split('#');
+    const [address, hash] = href.split('#');
+    const p = address.split('?')[0];
     const to = p ? decodeURI(p.slice(base.length)).replace(/\/$/, '') || '/' : page;
     const ok = (pages.has(to) && (!hash || ids.get(to)!.has(decodeURIComponent(hash)))) || files.has(to);
     if (!ok) bad.set(href, [...(bad.get(href) ?? []), page]);

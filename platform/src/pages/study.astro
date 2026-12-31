@@ -1,0 +1,267 @@
+---
+import { Views } from '../components/views.tsx';
+import { STAGES } from '../data/roadmap.ts';
+import Base from '../layouts/Base.astro';
+import { linkOf, modules, notesOf, problems, url } from '../lib/content.ts';
+import { items, patterns } from '../lib/patterns.ts';
+import { list, row } from '../notes/draw.ts';
+
+const sections = [
+  ['goal', 'What mastery means'],
+  ['cycle', 'How to learn one pattern'],
+  ['order', 'In what order'],
+  ['solve', 'How to attack a problem'],
+  ['recognise', 'How to recognise the pattern'],
+  ['constraints', 'What the limits tell you'],
+  ['signals', 'All patterns and their signals'],
+  ['stuck', 'When you are stuck, and after'],
+  ['week', 'A week that works'],
+  ['science', 'What the research says'],
+  ['next', 'Interviews and contests'],
+];
+const inTopic = (slug: string) => patterns.filter((p) => p.topic === slug);
+const own = (id: string) => items.filter((i) => i.pattern === id);
+const topic = (slug: string) => modules.find((m) => m.slug === slug)!;
+const enough = patterns.reduce((n, p) => n + Math.min(3, own(p.id).length), 0);
+const hours = (n: number) => Math.round((n * 40) / 60 / 10) * 10;
+const example = problems.find((p) => p.route === '/sliding-window-and-two-pointers/max-consecutive-ones-iii')!;
+const guide = url('/complexity-analysis');
+
+const limits = [
+  ['up to 10', 'O(n!)', 'try every order', ['generate', 'board-search']],
+  ['up to 20 or 25', 'O(2ⁿ)', 'try every selection', ['take-or-skip', 'bit-masks']],
+  ['up to 400', 'O(n³)', 'all pairs with a third loop', ['dp-partition', 'shortest-path']],
+  ['up to 5,000', 'O(n²)', 'all pairs, tables of two positions', ['dp-strings', 'dp-lis']],
+  ['up to 100,000', 'O(n log n)', 'sort, heap, binary search', ['intervals', 'top-k', 'bs-answers']],
+  ['up to 10 million', 'O(n)', 'one pass', ['window-longest', 'prefix-sum', 'monotonic-stack']],
+  ['a billion and more', 'O(log n) or O(√n)', 'halving, a formula', ['halving', 'digit-math']],
+] as [string, string, string, string[]][];
+
+// questions about a statement, in the order in which they rule out the most
+const ask = [
+  ['What do I have to return?', 'All solutions means backtracking. A number of ways or a best value points at DP, greedy or a formula. Yes or no is often a search.', ['take-or-skip', 'dp-knapsack', 'greedy-local']],
+  ['Contiguous, or may I skip elements?', 'A contiguous part calls for a window, prefix sums or Kadane. If elements may be skipped, it is DP or, when the choice is clearly safe, greedy.', ['window-longest', 'prefix-sum', 'dp-lis']],
+  ['Is something sorted, or may I sort?', 'Sorted data allows binary search and two pointers. Do not sort when the answer depends on the original positions.', ['bs-sorted', 'two-pointers', 'intervals']],
+  ['"Smallest that still works", "largest minimum"?', 'If a candidate is easy to check and the answers go no, no, yes, yes, search among the candidates.', ['bs-answers']],
+  ['Do I need the nearest, the largest or the k-th?', 'Nearest larger or smaller on one side is a monotonic stack. The largest again and again is a heap.', ['monotonic-stack', 'top-k', 'greedy-heap']],
+  ['Are there things and links between them?', 'Then it is a graph, even if the story is about words, courses or cells. Ask whether steps cost the same and whether links have a direction.', ['components', 'shortest-path', 'topological', 'disjoint-sets']],
+  ['Do the same smaller questions come up again?', 'Write the recursion. If two paths lead to the same call, store its answer.', ['dp-linear', 'dp-grid', 'dp-strings']],
+] as [string, string, string[]][];
+const name = (id: string) => {
+  const p = patterns.find((x) => x.id === id);
+  if (!p) throw new Error(`study.astro: no pattern ${id}`);
+  return p;
+};
+
+const steps = [
+  ['Say it back', '3 min', 'Tell the problem in one sentence without the story. Note input, output and limits.'],
+  ['Do it by hand', '3 min', 'Solve a small example on paper, then a nasty one: empty, one element, all equal, negative.'],
+  ['Write down the slow way', '2 min', 'There is nearly always one. Give its cost. It is your safety net and shows what is wasted.'],
+  ['Read the limits', '1 min', 'They say how fast the solution must be, and that rules out most ideas.'],
+  ['Look for the pattern', '10 min', 'What does the slow way compute twice? Which of the questions below fits? Say why the second-best pattern fails.'],
+  ['Say the plan aloud', '2 min', 'State what stays true in every round of the loop, or what a recursive call returns. If you cannot, you are not ready to code.'],
+  ['Code, then trace', '15 min', 'Write it in one go. Run your nasty example through it by hand before you press Run.'],
+];
+
+const research = [
+  { claim: 'Test yourself instead of reading again', did: 'Students read a text. A week later, those who had tested themselves after one reading remembered 61% of it, those who had only kept reading 40%. The readers had been more confident.', so: 'Close the note and write the code from an empty file. Reading a solution feels like learning and is the weakest form of it.', from: 'Roediger & Karpicke, 2006', href: 'https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/' },
+  { claim: 'Mix the topics', did: 'Seventh graders did the same mathematics problems, either grouped by type or mixed. In a later surprise test they scored 38% and 72%.', so: 'Grouped problems tell you the method before you start. In an interview nobody does. Use mixed sets as soon as you know three patterns.', from: 'Rohrer, Dedrick & Burgess, 2014', href: 'https://doi.org/10.3758/s13423-014-0588-3' },
+  { claim: 'Come back later, with growing gaps', did: 'In a study with more than 1,350 people, the best gap before a second session was 20 to 40% of the time until the test if that was a week, and 5 to 10% if it was a year.', so: 'Solved problems return here after 5, 10, 20 … days. For an interview in three months, days to weeks is the right gap, not hours.', from: 'Cepeda et al., 2008', href: 'https://pubmed.ncbi.nlm.nih.gov/19076480/' },
+  { claim: 'Experts sort by idea, beginners by story', did: 'Asked to group physics problems, beginners went by objects such as pulleys and slopes, experts by the law that solves them. It was a small study, but often cited.', so: 'After each problem, name the idea and not the story. "Koko eats bananas" is "smallest speed that still works".', from: 'Chi, Feltovich & Glaser, 1981', href: 'https://doi.org/10.1207/s15516709cog0502_2' },
+  { claim: 'Try first, then read', did: 'Across 53 studies, trying a problem before the explanation worked moderately better than the other way round (g = 0.36). Younger children were an exception.', so: 'Struggle for 25 to 40 minutes before you open a solution, even if you get nowhere. The attempt shows you what the explanation is for.', from: 'Sinha & Kapur, 2021', href: 'https://doi.org/10.3102/00346543211019105' },
+  { claim: 'Skip the highlighter', did: 'A review of ten study methods rated two as highly useful: testing yourself and spreading it out. Highlighting and rereading were rated low.', so: 'Do not collect courses, lists and colourful notes. One page of your own mistakes is worth more.', from: 'Dunlosky et al., 2013', href: 'https://doi.org/10.1177/1529100612453266' },
+  { claim: 'Points help a little', did: 'In a meta-analysis, game elements had a small positive effect on learning. The effect on motivation was less stable.', so: 'Points here are paid for what helps anyway: solving alone, and solving again after a pause. Ignore them if they distract you.', from: 'Sailer & Homner, 2020', href: 'https://doi.org/10.1007/s10648-019-09498-w' },
+];
+
+const beyond = [
+  ['Modular arithmetic and combinations', 'https://cp-algorithms.com/combinatorics/binomial-coefficients.html'],
+  ['Fenwick tree', 'https://cp-algorithms.com/data_structures/fenwick.html'],
+  ['Segment tree', 'https://cp-algorithms.com/data_structures/segment_tree.html'],
+  ['LCA with binary lifting', 'https://cp-algorithms.com/graph/lca_binary_lifting.html'],
+  ['String hashing', 'https://cp-algorithms.com/string/string-hashing.html'],
+  ['Maximum flow', 'https://cp-algorithms.com/graph/edmonds_karp.html'],
+  ['Game theory', 'https://cp-algorithms.com/game_theory/sprague-grundy-nim.html'],
+  ['Convex hull', 'https://cp-algorithms.com/geometry/convex-hull.html'],
+];
+---
+<Base title="How to study DSA" description="A method for mastering data structures and algorithms: what to learn in which order, how to recognise patterns, and how to practise so that it lasts." wide>
+  <div class="page study">
+    <h1>How to study data structures and algorithms</h1>
+    <p class="lead">Solving hundreds of problems is not the goal. Being able to solve one you have never seen is. This page shows how to get there: what to learn, in which order, how to tell which method a problem needs, and how to practise so that it stays.</p>
+    <p class="cta"><a class="solid" href={url('/practice')}>Get a problem set</a><a href={url('/practice/quiz')}>Name the pattern</a></p>
+
+    <div class="with-outline">
+      <article class="md">
+        <h2 id="goal">What mastery means</h2>
+        <p>Three different skills are needed, and each one is trained in its own way. Most people train only the last one.</p>
+        <table>
+          <thead><tr><th>Skill</th><th>You have it when</th><th>How to train it</th></tr></thead>
+          <tbody>
+            <tr><td><b>Know the tool</b></td><td>You can write binary search or a heap from an empty file and explain why it works.</td><td>Read the note, watch the animation, then rebuild it without looking.</td></tr>
+            <tr><td><b>Recognise</b></td><td>You read a new problem and can say what fits, and why the second-best idea does not.</td><td><a href={url('/practice/quiz')}>Name the pattern</a>, and mixed sets in which the pattern is hidden.</td></tr>
+            <tr><td><b>Carry it out</b></td><td>Your code is right after one or two runs, edge cases included.</td><td>Trace by hand before you run it, and keep a list of your mistakes.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="cycle">How to learn one pattern</h2>
+        <p>There are {patterns.length} patterns on this site. Take each one through the same five steps. The first three fit into one or two sessions, the last two make it last.</p>
+        <ol class="five">
+          <li><b>Understand</b><span>Read the note and step through the animation. Guess each next step before you click.</span></li>
+          <li><b>Rebuild</b><span>Close everything. Write the basic version from an empty file. Compare, delete, repeat until it is right.</span></li>
+          <li><b>Climb</b><span>Solve three to five problems of this pattern, easy to hard. That is a focus set.</span></li>
+          <li><b>Return</b><span>Solve one of them again after a few days. If you cannot, go back to step 2, not to step 1.</span></li>
+          <li><b>Mix</b><span>Solve it among others, without being told what it is. Only this shows that you own it.</span></li>
+        </ol>
+
+        <h2 id="order">In what order</h2>
+        <p>Each stage uses the one before. Move on when you can do what is written under "Go on when", not when every problem is solved. The marks show your progress from the <a href={url('/practice')}>practice page</a>.</p>
+        <ol class="stages">
+          {STAGES.map((s, i) => (
+            <li>
+              <h3><span>{i + 1}</span>{s.title}</h3>
+              <p>{s.why}</p>
+              {s.topics.map((t) => (
+                <div class="stage-topic">
+                  <p><a href={url(`/${t}`)}>{topic(t).title}</a> <span class="soft">{items.filter((x) => inTopic(t).some((p) => p.id === x.pattern)).length} problems</span> <a class="small" href={`${url('/practice')}?topic=${t}`}>Practise</a></p>
+                  <ul>{inTopic(t).map((p) => <li><a href={p.note.href} data-ids={own(p.id).map((x) => `${x.id}:${x.level}${x.named ? ':named' : ''}`).join(' ')}><i></i>{p.title}</a></li>)}</ul>
+                </div>
+              ))}
+              <p class="ready"><b>Go on when:</b> {s.ready}</p>
+            </li>
+          ))}
+        </ol>
+        <p>From stage 3 on, spend part of every week on older stages. You will forget some of it, and that is normal. Solving it again is what makes it stay.</p>
+
+        <h2 id="solve">How to attack a problem</h2>
+        <p>Use the same steps every time, also when the answer seems clear. In an interview they are what keeps you talking and thinking.</p>
+        <ol class="attack">{steps.map(([t, min, text]) => <li><b>{t}</b><small>{min}</small><span>{text}</span></li>)}</ol>
+        <p>The times are a rule of thumb for a medium problem. They add up to about 35 minutes.</p>
+        <h3>The steps on a real problem</h3>
+        <div class="worked">
+          <div class="pic"><Views views={[row([1, 1, 0, 0, 1, 1, 1, 0, 1], 'aaaaaaa..', { label: 'at most 2 zeros may be flipped: 7 is the longest', range: [0, 6], ptr: { left: 0, right: 6 } })]} /></div>
+          <dl>
+            <dt>Problem</dt><dd>An array of 0s and 1s is given. You may flip at most k zeros. How long can a block of 1s become?</dd>
+            <dt>Said back</dt><dd>Find the longest contiguous part with at most k zeros. Flipping was only the story.</dd>
+            <dt>Slow way</dt><dd>Take every start and extend to the right: O(n²).</dd>
+            <dt>Limits</dt><dd>n is up to 100,000, so n² is 10 billion steps. Too slow. About n log n or n is needed.</dd>
+            <dt>Pattern</dt><dd>Contiguous and longest: a window, prefix sums or Kadane. Making the part longer can only add zeros, making it shorter can only remove them. So a <a href={name('window-longest').note.href}>sliding window</a> works. Kadane does not fit, because there is a limit and not a sum to maximise.</dd>
+            <dt>What stays true</dt><dd>After each round, the part from left to right has at most k zeros.</dd>
+            <dt>Now you</dt><dd><a href={linkOf(example)} target="_blank" rel="noopener">Write it on LeetCode ↗</a>, then <a href={url(example.route)}>compare with the solution here</a>.</dd>
+          </dl>
+        </div>
+
+        <h2 id="recognise">How to recognise the pattern</h2>
+        <p>Ask these questions in this order. The early ones rule out the most.</p>
+        <ol class="asks">
+          {ask.map(([q, text, ids]) => <li><b>{q}</b><p>{text}</p><p class="pills">{ids.map((id) => <a href={name(id).note.href}>{name(id).title}</a>)}</p></li>)}
+        </ol>
+        <p>Two patterns often look alike. These pairs cause the most mistakes:</p>
+        <table>
+          <thead><tr><th>Either</th><th>Or</th><th>What decides</th></tr></thead>
+          <tbody>
+            <tr><td>Sliding window</td><td>Prefix sums with a map</td><td>With negative numbers, a longer part can have a smaller sum. Then the window does not know which end to move.</td></tr>
+            <tr><td>Greedy</td><td>DP</td><td>Look for a small counterexample. Coins 1, 3, 4 and the amount 6: the largest coin first needs three coins, 3 + 3 needs two.</td></tr>
+            <tr><td>Backtracking</td><td>DP</td><td>All solutions listed: backtracking. Only how many or how good: DP.</td></tr>
+            <tr><td>BFS</td><td>Dijkstra</td><td>If all steps cost the same, BFS is enough. Different costs need Dijkstra, negative ones Bellman-Ford.</td></tr>
+            <tr><td>Hash map</td><td>Two pointers</td><td>Need the original positions, or it is unsorted: map. Sorted, or memory is limited: two pointers.</td></tr>
+            <tr><td>Heap</td><td>Sorting</td><td>Everything known and needed once: sort. Data keeps arriving, or only k matter: heap.</td></tr>
+          </tbody>
+        </table>
+        <p>Every topic has its own questions in its overview: {STAGES.flatMap((s) => s.topics).filter((t) => notesOf(t).some((n) => n.title === 'Overview')).map((t, i) => <>{i > 0 && ', '}<a href={url(`/${t}/notes/overview`)}>{topic(t).title}</a></>)}.</p>
+
+        <h2 id="constraints">What the limits tell you</h2>
+        <p>A judge allows very roughly 100 million simple steps per second. So the size of the input tells you how fast the solution has to be, before you have any idea. More about this is in the <a href={guide}>complexity guide</a>.</p>
+        <table>
+          <thead><tr><th>n is</th><th>Fast enough</th><th>Which usually means</th><th>For example</th></tr></thead>
+          <tbody>{limits.map(([n, cost, means, ids]) => <tr><td>{n}</td><td><b>{cost}</b></td><td>{means}</td><td>{ids.map((id, i) => <>{i > 0 && ', '}<a href={name(id).note.href}>{name(id).title}</a></>)}</td></tr>)}</tbody>
+        </table>
+
+        <h2 id="signals">All patterns and their signals</h2>
+        <p>Do not learn this table by heart. Cover the right side, read a signal and name the pattern. The <a href={url('/practice/quiz')}>quiz</a> does the same with real problems.</p>
+        {STAGES.map((s, i) => (
+          <details class="signals" open={i === 1}>
+            <summary>{s.title}</summary>
+            <ul>{s.topics.flatMap(inTopic).map((p) => <li><p>{p.clue}</p><p><a href={p.note.href}>{p.title}</a> <a class="small" href={`${url('/practice')}?pattern=${p.id}`}>Practise</a></p></li>)}</ul>
+          </details>
+        ))}
+
+        <h2 id="stuck">When you are stuck, and after</h2>
+        <p>Set a timer. As long as you have new ideas, go on. After 25 to 40 minutes without one, take help in small portions, and try again after each:</p>
+        <ol>
+          <li>The hint: what in the statement gives it away?</li>
+          <li>The name of the pattern, and its note.</li>
+          <li>The solution. Read it until you can explain it, close it, and write your own from an empty file. Solve the problem again the next day.</li>
+        </ol>
+        <p>A <a href={url('/practice')}>practice set</a> offers help in exactly this order and brings the problem back at the right time.</p>
+        <p>After each problem, write down three lines. This is the most useful five minutes of the session:</p>
+        <pre class="text">{`Signal    contiguous + longest + "at most k"
+Idea      window; shrink from the left while there are more than k zeros
+Mistake   updated the answer before shrinking`}</pre>
+        <p>Read the list of mistakes once a week. You will find that you make the same four or five again and again.</p>
+
+        <h2 id="week">A week that works</h2>
+        <p>Regular short sessions beat one long day. A session of 90 minutes can look like this:</p>
+        <div class="session" role="img" aria-label="10 minutes quiz, 20 minutes review, 50 minutes new problems, 10 minutes notes">
+          <span style="flex: 10">10<small>quiz</small></span><span style="flex: 20">20<small>review</small></span><span style="flex: 50">50<small>new problems</small></span><span style="flex: 10">10<small>notes</small></span>
+        </div>
+        <table>
+          <thead><tr><th>Day</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td>1 and 2</td><td>A new pattern: note, animation, rebuild, then a focus set</td></tr>
+            <tr><td>3</td><td>Review what is due, and finish the focus set</td></tr>
+            <tr><td>4</td><td>The next pattern</td></tr>
+            <tr><td>5</td><td>A mixed set over everything so far</td></tr>
+            <tr><td>6</td><td>A contest set with the clock running, then go over each problem you missed</td></tr>
+            <tr><td>7</td><td>Free. Rest is part of the plan.</td></tr>
+          </tbody>
+        </table>
+        <p>How long does it take? Bringing every pattern to "Solid" needs about {enough} problems. At 40 minutes each, that is around {hours(enough)} hours without the reviews: about {Math.round(hours(enough) / 10)} weeks at 10 hours a week, or {Math.round(hours(enough) / 5)} weeks at 5. All {items.length} different problems take around {hours(items.length)} hours. This is a rough estimate. Beginners need longer at first.</p>
+
+        <h2 id="science">What the research says</h2>
+        <p>The method above rests on these findings. Most come from school and university subjects and not from programming, so take them as good evidence and not as proof.</p>
+        <div class="mixing">
+          <Views views={[row('AAABBBCCC', 'aaacccddd', { label: 'grouped: feels easy, is forgotten sooner', index: false }), row('BACCABACB', 'caddacadc', { label: 'mixed: feels hard, lasts longer', index: false }), list('days between reviews', [5, 10, 20, 40, 80, 160], 'aaaaaa')]} />
+        </div>
+        <ul class="research">
+          {research.map((r) => <li><h3>{r.claim}</h3><p>{r.did}</p><p><b>So:</b> {r.so}</p><p class="small"><a href={r.href} target="_blank" rel="noopener">{r.from} ↗</a></p></li>)}
+        </ul>
+
+        <h2 id="next">Interviews and contests</h2>
+        <p>Both need the same base: all seven stages, with most patterns at "Solid". After that, the training differs.</p>
+        <h3>For interviews</h3>
+        <ul>
+          <li>Work through the <a href={url('/tracker/sde')}>SDE sheet</a>. It is the short list of problems that are asked often.</li>
+          <li>Talk while you solve. Say the slow way first, its cost, then the better idea. Record yourself once, it helps more than you would think.</li>
+          <li>Write without autocompletion, and test by tracing.</li>
+          <li>Do a contest set twice a week, and in the last two weeks mostly reviews instead of new problems.</li>
+        </ul>
+        <h3>For competitive programming</h3>
+        <ul>
+          <li>Take part in real contests on <a href="https://codeforces.com/contests" target="_blank" rel="noopener">Codeforces ↗</a> or <a href="https://atcoder.jp/contests/" target="_blank" rel="noopener">AtCoder ↗</a> as early as stage 3. You do not have to be ready.</li>
+          <li>Afterwards, solve the first problem you did not manage. This step brings more than the contest itself.</li>
+          <li>Practise on problems you solve about half of the time. On Codeforces, that is a little above your own rating.</li>
+          <li>Work through the <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES problem set ↗</a>. The free <a href="https://cses.fi/book/book.pdf" target="_blank" rel="noopener">Competitive Programmer's Handbook ↗</a> was written to go with it.</li>
+        </ul>
+        <p>Contests also use topics that this site does not cover yet. Learn them in about this order:</p>
+        <p class="pills">{beyond.map(([t, href]) => <a href={href} target="_blank" rel="noopener">{t} ↗</a>)}</p>
+
+        <div class="begin">
+          <h2>Begin now</h2>
+          <p>Do not plan any further. Take three problems from the first stage you are unsure about.</p>
+          <p class="cta"><a class="solid" href={url('/practice')}>Get a problem set</a></p>
+        </div>
+      </article>
+      <nav class="outline" aria-label="On this page"><h2>On this page</h2>{sections.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+    </div>
+  </div>
+</Base>
+<script>
+  // marks each pattern of the roadmap with the rank reached on the practice page
+  import { history, KEY, type Level, parseSave, rankOf, RANKS } from '../lib/practice.ts';
+  const by = history(parseSave(localStorage.getItem(KEY)).log);
+  for (const a of document.querySelectorAll<HTMLElement>('[data-ids]')) {
+    const rank = rankOf(a.dataset.ids!.split(' ').map((x) => ({ id: x.split(':')[0], level: x.split(':')[1] as Level, named: x.endsWith(':named') })), by);
+    a.classList.add(`rank-${rank}`);
+    if (rank) a.title = RANKS[rank];
+  }
+</script>

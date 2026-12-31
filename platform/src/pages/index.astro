@@ -14,7 +14,7 @@ const pick = ['binary-search', 'reverse-list', 'level-order', 'dijkstra', 'longe
       <div>
         <h1>Data structures and algorithms, step by step</h1>
         <p>{traced} problems solved in C++, each with the idea behind it, the code and a full dry run. {VIZ.length} algorithms play as animations.</p>
-        <p class="cta"><a class="solid" href={url('/arrays')}>Start with arrays</a><a href={url('/visualize')}>Open the visualizer</a></p>
+        <p class="cta"><a class="solid" href={url('/study')}>How to study</a><a href={url('/practice')}>Get a problem set</a></p>
       </div>
       <figure>
         <Viz viz={vizById('quick-sort')} hero />
@@ -23,6 +23,14 @@ const pick = ['binary-search', 'reverse-list', 'level-order', 'dijkstra', 'longe
     </div>
   </div>
   <div class="page">
+    <section>
+      <h2>Learn it so that it stays</h2>
+      <ul class="books">
+        <li><a href={url('/study')}>How to study</a><p>What to learn in which order, how to recognise the pattern of a problem, and what research says about practising.</p></li>
+        <li><a href={url('/practice')}>Practice sets</a><p>Pick topics and get a set of problems. Every pattern has a rank, and problems return before you forget them.</p></li>
+        <li><a href={url('/practice/quiz')}>Name the pattern</a><p>Short problems without a label. Decide what solves them, no code needed.</p></li>
+      </ul>
+    </section>
     <section>
       <h2>Topics</h2>
       <ol class="topics">

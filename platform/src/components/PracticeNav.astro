@@ -1,0 +1,9 @@
+---
+import { url } from '../lib/content.ts';
+interface Props { on: 'sets' | 'quiz' }
+const { on } = Astro.props;
+---
+<nav class="tabs" aria-label="Practice">
+  <a href={url('/practice')} aria-current={on === 'sets' ? 'page' : undefined}>Problem sets</a>
+  <a href={url('/practice/quiz')} aria-current={on === 'quiz' ? 'page' : undefined}>Name the pattern</a>
+</nav>

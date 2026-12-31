@@ -29,7 +29,8 @@ One setting has to be made once: **Settings → Pages → Build and deployment �
 2. Run `npm run outputs` to record what the program prints. This needs `g++`; set `GXX` to choose a compiler. Skipping it only leaves out the output section.
 3. Run `npm run dev` or `npm run build`. The page, sidebar, search and links appear by themselves. While `dev` is already running, `npm run extract` picks up changes.
 4. Add the page's address and its LeetCode or GeeksforGeeks link to `src/data/links.json`. `npm test` fails if it is missing.
-5. The new problem is now in the A2Z tracker. If it answers a problem of the SDE sheet, set `page` on that row of `src/data/sde-sheet.json` too. If it belongs only there, also list it under `notInA2Z` in the same file.
+5. Add it to its pattern in `src/data/patterns.ts`, with a level. That puts it into practice sets. `npm test` fails if it is missing.
+6. The new problem is now in the A2Z tracker. If it answers a problem of the SDE sheet, set `page` on that row of `src/data/sde-sheet.json` too. If it belongs only there, also list it under `notInA2Z` in the same file.
 
 In a dry run, each `-----` line starts a new slide and a `=====` banner starts a new section.
 
@@ -56,6 +57,21 @@ In `sde-sheet.json`, `page` is the solution and `link` is where to solve the pro
 A solved problem is due 5 days after the first time it was solved, then 10, 20, 40, 80 and 160 days after each later time, and every 160 days from there (`gapAfter` in `src/lib/progress.ts`). Unticking it takes it out, and ticking it again starts at 5 days.
 
 Progress is kept in the browser's `localStorage`, so each browser and each address (`localhost` or the published site) has its own, and clearing the site's data clears it. In the A2Z tracker it is stored by page address: renaming a `.cpp` file starts that problem over.
+
+## Study guide and practice
+
+`/study` explains the method, `/practice` builds problem sets, and `/practice/quiz` asks for the pattern of a problem. All three use the same data:
+
+| File | Holds |
+| --- | --- |
+| `src/data/patterns.ts` | every problem, sorted into patterns, with a level and the signal that points at the pattern |
+| `src/data/roadmap.ts` | the stages of the study guide |
+| `src/data/quiz.ts` | the quiz questions. The wrong answers are the `near` patterns of the right one, so `near` must not list one that would also work |
+| `src/lib/practice.ts` | the rules: choice of problems, return dates, ranks, points and milestones |
+
+A pattern is **solid** after three problems solved alone, one of them at least medium. It is **mastered** when one was also solved again after a week, and one with the pattern hidden. Patterns with fewer problems need all of them. Titles that name their method, marked with `=`, are kept out of sets with hidden patterns.
+
+Levels are estimates close to those of LeetCode. Correct them in the file where they feel wrong. Practice progress is kept in `localStorage` under `dsa-practice`, apart from both trackers. The page can save it to a file and load it again.
 
 ## Add a visualization
 
@@ -99,6 +115,7 @@ The site reads the `.cpp` files as they are, so changing a solution means changi
 | `scripts/links.ts` | relative links in notes to site pages |
 | `src/data/links.json` | where to solve each problem |
 | `src/data/sde-sheet.json`, `src/lib/sheets.ts` | the SDE sheet, and the list of trackers |
+| `src/lib/practice.ts`, `src/components/Practice.tsx`, `Quiz.tsx` | practice sets and the quiz |
 | `src/lib/progress.ts`, `tracker.ts` | review dates, and the checkboxes on the page |
 | `src/viz/` | visualizations |
 | `src/components/Player.tsx`, `views.tsx` | the player and how each structure is drawn |

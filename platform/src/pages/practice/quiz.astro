@@ -1,0 +1,21 @@
+---
+import PracticeNav from '../../components/PracticeNav.astro';
+import Quiz from '../../components/Quiz.tsx';
+import { QUESTIONS } from '../../data/quiz.ts';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/content.ts';
+import { patterns } from '../../lib/patterns.ts';
+// the place among the questions of one pattern is the id under which answers are saved
+const questions = QUESTIONS.map((q, i) => ({ ...q, id: `${q.pattern}-${QUESTIONS.slice(0, i).filter((x) => x.pattern === q.pattern).length + 1}` }));
+---
+<Base title="Name the pattern" description="A quiz that trains recognising which algorithm a problem needs." wide>
+  <div class="page">
+    <h1>Name the pattern</h1>
+    <p class="lead">Read the problem, decide what solves it, and say to yourself why. No code. Ten questions are a good start to any session.</p>
+    <PracticeNav on="quiz" />
+    <Quiz client:only="react" questions={questions} patterns={patterns} practice={url('/practice')}>
+      <p slot="fallback" class="soft">Loading …</p>
+    </Quiz>
+    <noscript><p>The quiz needs JavaScript. The <a href={url('/study')}>study guide</a> lists the signals of every pattern.</p></noscript>
+  </div>
+</Base>

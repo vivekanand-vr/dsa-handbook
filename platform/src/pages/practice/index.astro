@@ -1,0 +1,18 @@
+---
+import Practice from '../../components/Practice.tsx';
+import PracticeNav from '../../components/PracticeNav.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/content.ts';
+import { items, patterns, topics } from '../../lib/patterns.ts';
+---
+<Base title="Practice" description="Pick topics and get a set of data structure and algorithm problems, with hints, reviews and mastery for every pattern." wide>
+  <div class="page">
+    <h1>Practice</h1>
+    <p class="lead">Pick topics, get a set, solve it on LeetCode or GeeksforGeeks, and record how it went. The page decides what comes next and when a problem returns. <a href={url('/study')}>Why it works this way</a></p>
+    <PracticeNav on="sets" />
+    <Practice client:only="react" items={items} patterns={patterns} topics={topics} base={url('')}>
+      <p slot="fallback" class="soft">Loading your progress …</p>
+    </Practice>
+    <noscript><p>Practice sets need JavaScript. The <a href={url('/tracker')}>tracker</a> lists all problems.</p></noscript>
+  </div>
+</Base>
