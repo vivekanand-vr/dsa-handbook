@@ -1,8 +1,20 @@
 ---
+// Which sheet, and which of its two pages.
 import { url } from '../lib/content.ts';
-const { on } = Astro.props as { on: 'problems' | 'review' };
+import { rowsOf, type Sheet, SHEETS } from '../lib/sheets.ts';
+interface Props { sheet: Sheet; on: 'problems' | 'review' }
+const { sheet, on } = Astro.props;
 ---
-<nav class="tabs" aria-label="Tracker">
-  <a href={url('/tracker')} aria-current={on === 'problems' ? 'page' : undefined}>Problems</a>
-  <a href={url('/tracker/review')} aria-current={on === 'review' ? 'page' : undefined}>Review<span class="badge-n" data-due hidden></span></a>
+<nav class="sheets" aria-label="Sheets">
+  {SHEETS.map((s) => (
+    <a href={url(s.path)} aria-current={s === sheet ? 'true' : undefined}>
+      <b>{s.title}</b>
+      <span class="soft">{s.blurb}</span>
+      <span class="meter" data-sheet-meter={s.id}><progress max={rowsOf(s).length} value="0" aria-label={`${s.title} solved`}></progress><span class="n"><b>0</b> / {rowsOf(s).length}</span></span>
+    </a>
+  ))}
+</nav>
+<nav class="tabs" aria-label={sheet.title}>
+  <a href={url(sheet.path)} aria-current={on === 'problems' ? 'page' : undefined}>Problems</a>
+  <a href={url(`${sheet.path}/review`)} aria-current={on === 'review' ? 'page' : undefined}>Review<span class="badge-n" data-due={sheet.id} hidden></span></a>
 </nav>

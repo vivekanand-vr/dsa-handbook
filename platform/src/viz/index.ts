@@ -24,6 +24,8 @@ import heaps from './heaps.ts';
 import linear from './linear.ts';
 import linkedList from './linked-list.ts';
 import recursion from './recursion.ts';
+import sdeSequences from './sde-sequences.ts';
+import sdeTreesGraphs from './sde-trees-graphs.ts';
 import sorting from './sorting.ts';
 import stacks from './stacks.ts';
 import strings from './strings.ts';
@@ -31,6 +33,6 @@ import trees from './trees.ts';
 import tries from './tries.ts';
 import windows from './windows.ts';
 
-export const VIZ: Viz[] = [...sorting, ...arrayBasics, ...arrayHard, ...arrays, ...binarySearch, ...strings, ...linkedList, ...recursion, ...linear, ...stacks, ...caches, ...windows, ...greedy, ...bits, ...trees, ...binaryTrees, ...bst, ...heaps, ...graphs, ...graphTraversal, ...graphOrder, ...graphPaths, ...graphSets, ...dp, ...dpGrids, ...dpSubsets, ...dpStrings, ...dpStocks, ...dpLis, ...dpPartition, ...tries];
+export const VIZ: Viz[] = [...sorting, ...arrayBasics, ...arrayHard, ...arrays, ...binarySearch, ...strings, ...linkedList, ...recursion, ...linear, ...stacks, ...caches, ...windows, ...greedy, ...bits, ...trees, ...binaryTrees, ...bst, ...heaps, ...graphs, ...graphTraversal, ...graphOrder, ...graphPaths, ...graphSets, ...dp, ...dpGrids, ...dpSubsets, ...dpStrings, ...dpStocks, ...dpLis, ...dpPartition, ...tries, ...sdeSequences, ...sdeTreesGraphs];
 export const vizById = (id: string) => VIZ.find((v) => v.id === id)!;
 export const vizForFile = (file: string) => VIZ.find((v) => v.file === file);

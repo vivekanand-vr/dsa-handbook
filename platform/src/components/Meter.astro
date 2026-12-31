@@ -1,0 +1,10 @@
+---
+// A progress bar with its count. tracker.ts counts the rows in the nearest [data-scope].
+interface Props { total: number; label: string; level?: string; percent?: boolean }
+const { total, label, level, percent = false } = Astro.props;
+---
+<span class="meter" data-meter data-level={level}>
+  <progress max={total} value="0" aria-label={label}></progress>
+  <span class="n"><b>0</b> / {total}</span>
+  {percent && <span class="pct" data-pct>0%</span>}
+</span>

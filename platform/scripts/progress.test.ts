@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import links from '../src/data/links.json' with { type: 'json' };
-import { addDays, dayOf, daysBetween, dueDay, forget, isDue, parseProgress, type Progress, solve } from '../src/lib/progress.ts';
+import sde from '../src/data/sde-sheet.json' with { type: 'json' };
+import { addDays, dayOf, daysBetween, dueDay, forget, isDue, keyFor, parseProgress, type Progress, solve } from '../src/lib/progress.ts';
 import { buildCatalog } from './catalog.ts';
 
 test('the gap doubles with every solve, up to 160 days', () => {
@@ -42,6 +43,25 @@ test('a reset removes only what it names', () => {
 test('damaged saved data is skipped', () => {
   for (const bad of [null, '', 'oops', '[]', '3', 'null']) assert.deepEqual(parseProgress(bad), {});
   assert.deepEqual(parseProgress('{"a":["2026-01-02","2026-01-01",7,"x","2026-99-99"],"b":[],"c":5}'), { a: ['2026-01-01', '2026-01-02'] });
+});
+
+test('each sheet has its own progress, and the A2Z sheet keeps what was saved before', () => {
+  assert.equal(keyFor('a2z'), 'dsa-progress');
+  assert.notEqual(keyFor('sde'), keyFor('a2z'));
+});
+
+test('the SDE sheet is complete and points at real pages', () => {
+  const pages = new Set(buildCatalog().problems.map((p) => p.route.slice(1)));
+  const rows = sde.topics.flatMap((t) => t.sections.flatMap((s) => s.problems)) as { id: string; title: string; page?: string; link: string; level: string }[];
+  assert.equal(rows.length, 190);
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length, 'ids are unique');
+  assert.equal(new Set(sde.topics.map((t) => t.title)).size, sde.topics.length, 'topics are unique');
+  for (const r of rows) {
+    if (r.page) assert.ok(pages.has(r.page), `${r.title}: no page ${r.page}`);
+    assert.match(r.link, /^https:\/\/((www\.)?(geeksforgeeks|takeuforward|spoj)\.(org|com)|leetcode\.com|www\.interviewbit\.com)\/\S+$/, r.title);
+    assert.ok(['Easy', 'Medium', 'Hard'].includes(r.level), r.title);
+  }
+  for (const id of sde.notInA2Z) assert.ok(pages.has(id) && rows.some((r) => r.page === id), `${id} is in no tracker`);
 });
 
 test('every problem links to LeetCode or GeeksforGeeks', () => {

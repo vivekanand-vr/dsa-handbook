@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { FIRST_GAP, gapAfter } from '../lib/progress.ts';
+import { rowsIn, rowsOf, type Sheet } from '../lib/sheets.ts';
+import Meter from './Meter.astro';
+import TrackNav from './TrackNav.astro';
+import TrackRow from './TrackRow.astro';
+interface Props { sheet: Sheet }
+const { sheet } = Astro.props;
+const rows = rowsOf(sheet);
+const levels = ['Easy', 'Medium', 'Hard'].filter((l) => rows.some((r) => r.level === l));
+---
+<Base title={`${sheet.title} tracker`} description={`Tick off the ${rows.length} problems of the ${sheet.title} and get each one back for review.`}>
+  <div class="page tracker" data-scope>
+    <h1>Tracker</h1>
+    <p class="intro">Tick a problem when you solve it. It comes back under Review {FIRST_GAP} days later, then after {gapAfter(2)}, {gapAfter(3)} and {gapAfter(4)} days, with a longer gap each time you solve it again. Each sheet keeps its own progress.</p>
+    <TrackNav sheet={sheet} on="problems" />
+    <div class="overall">
+      <Meter total={rows.length} label={`${sheet.title} solved`} percent />
+      <button type="button" data-reset="" data-sheet={sheet.id} data-title={`the ${sheet.title}`} disabled>Reset this sheet</button>
+      {levels.length > 0 && <div class="levels">{levels.map((l) => <div><span class={`level ${l.toLowerCase()}`}>{l}</span><Meter total={rows.filter((r) => r.level === l).length} level={l} label={`${l} problems solved`} /></div>)}</div>}
+    </div>
+    {sheet.topics.map((t) => (
+      <details class="topic" data-topic={t.slug} data-scope>
+        <summary>
+          <h2>{t.title}</h2>
+          <Meter total={rowsIn(t).length} label={`${t.title} solved`} percent />
+        </summary>
+        {t.sections.filter((s) => s.rows.length).map((s) => (
+          <section data-scope>
+            {t.sections.length > 1 && <header><h3>{s.title}</h3><Meter total={s.rows.length} label={`${t.title}, ${s.title} solved`} /></header>}
+            <ol class="track">{s.rows.map((row) => <TrackRow row={row} sheet={sheet} topic={t} />)}</ol>
+          </section>
+        ))}
+        <button type="button" data-reset={t.slug} data-sheet={sheet.id} data-title={t.title} disabled>Reset {t.title}</button>
+      </details>
+    ))}
+  </div>
+</Base>

@@ -5,7 +5,10 @@ export const LONGEST_GAP = 160;
 /** Days until the next review: 5 after the first solve, then double each time, up to the longest gap. */
 export const gapAfter = (solves: number) => Math.min(FIRST_GAP * 2 ** (solves - 1), LONGEST_GAP);
 
-/** Page id ("arrays/two-sum") to the days it was solved on, oldest first. */
+/** Where a sheet's progress is saved. The A2Z sheet was the only one at first, so it keeps the plain key. */
+export const keyFor = (sheet: string) => (sheet === 'a2z' ? 'dsa-progress' : `dsa-progress-${sheet}`);
+
+/** Row id ("arrays/two-sum") to the days it was solved on, oldest first. One of these is kept for each sheet. */
 export type Progress = Record<string, string[]>;
 
 const DAY = /^\d{4}-\d\d-\d\d$/;

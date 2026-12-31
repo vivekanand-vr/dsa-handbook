@@ -1,0 +1,301 @@
+{
+ "source": "https://codolio.com/question-tracker/sheet/striver-sde-sheet",
+ "notInA2Z": [
+  "arrays/find-the-duplicate-number",
+  "linked-list/merge-two-sorted-lists",
+  "recursion/permutations",
+  "recursion/kth-permutation-sequence",
+  "stacks-and-queues/maximum-of-minimums-of-every-window",
+  "stacks-and-queues/celebrity-problem",
+  "strings/compare-version-numbers",
+  "strings/z-function",
+  "strings/rabin-karp",
+  "sliding-window-and-two-pointers/distinct-numbers-in-window",
+  "heaps/merge-k-sorted-arrays",
+  "binary-trees/preorder-inorder-postorder-in-one-traversal",
+  "binary-trees/binary-tree-left-side-view",
+  "binary-trees/populating-next-right-pointers",
+  "binary-trees/binary-tree-to-doubly-linked-list",
+  "binary-search-trees/sorted-array-to-bst",
+  "binary-search-trees/kth-largest-in-bst",
+  "binary-search-trees/predecessor-and-successor-in-bst",
+  "graphs/clone-graph",
+  "graphs/number-of-islands",
+  "graphs/is-graph-bipartite-bfs",
+  "dynamic-programming/maximum-sum-increasing-subsequence",
+  "dynamic-programming/super-egg-drop",
+  "dynamic-programming/maximum-profit-in-job-scheduling"
+ ],
+ "topics": [
+  { "title": "Arrays", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"set-matrix-zeros","title":"Set Matrix Zeros","page":"arrays/set-zeros","link":"https://leetcode.com/problems/set-matrix-zeroes/","level":"Medium"},
+    {"id":"pascals-triangle","title":"Pascal's Triangle","page":"arrays/pascals-triangle","link":"https://leetcode.com/problems/pascals-triangle/","level":"Easy"},
+    {"id":"next-permutation","title":"Next Permutation","page":"arrays/next-permutation","link":"https://leetcode.com/problems/next-permutation/","level":"Medium"},
+    {"id":"kadanes-algorithm","title":"Kadane's Algorithm","page":"arrays/max-subarray-sum","link":"https://leetcode.com/problems/maximum-subarray/","level":"Medium"},
+    {"id":"sort-an-array-of-0s-1s-and-2s","title":"Sort an Array of 0s, 1s and 2s","page":"arrays/sort-colors","link":"https://leetcode.com/problems/sort-colors/","level":"Medium"},
+    {"id":"stock-buy-and-sell","title":"Stock Buy and Sell","page":"arrays/buy-and-sell-stock","link":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/","level":"Easy"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"rotate-matrix","title":"Rotate Matrix","page":"arrays/rotate","link":"https://leetcode.com/problems/rotate-image/","level":"Medium"},
+    {"id":"merge-overlapping-subintervals","title":"Merge Overlapping Subintervals","page":"arrays/merge-intervals","link":"https://leetcode.com/problems/merge-intervals/","level":"Medium"},
+    {"id":"merge-two-sorted-arrays-without-extra-space","title":"Merge Two Sorted Arrays Without Extra Space","page":"arrays/merge-sorted-arrays","link":"https://leetcode.com/problems/merge-sorted-array/","level":"Easy"},
+    {"id":"find-the-duplicate-number","title":"Find the Duplicate Number","page":"arrays/find-the-duplicate-number","link":"https://leetcode.com/problems/find-the-duplicate-number/","level":"Medium"},
+    {"id":"repeat-and-missing-number","title":"Repeat and Missing Number","page":"arrays/missing-and-repeating-number","link":"https://www.interviewbit.com/problems/repeat-and-missing-number-array","level":"Medium"},
+    {"id":"count-inversions","title":"Count Inversions","page":"arrays/inversion-count","link":"https://takeuforward.org/practice/dsa/count-inversions","level":"Medium"}
+   ] },
+   { "title": "Part III", "problems": [
+    {"id":"search-in-a-2d-matrix","title":"Search in a 2D Matrix","page":"binary-search/search-in-2d-matrix","link":"https://leetcode.com/problems/search-a-2d-matrix/","level":"Medium"},
+    {"id":"pow-x-n","title":"Pow(x, n)","page":"bit-manipulation/pow","link":"https://leetcode.com/problems/powx-n/","level":"Medium"},
+    {"id":"majority-element-more-than-n-2-times","title":"Majority Element (more than n/2 times)","page":"arrays/majority-element","link":"https://leetcode.com/problems/majority-element/","level":"Easy"},
+    {"id":"majority-element-more-than-n-3-times","title":"Majority Element (more than n/3 times)","page":"arrays/majority-element-ii","link":"https://leetcode.com/problems/majority-element-ii/","level":"Medium"},
+    {"id":"grid-unique-paths","title":"Grid Unique Paths","page":"dynamic-programming/unique-paths","link":"https://leetcode.com/problems/unique-paths/","level":"Medium"},
+    {"id":"reverse-pairs","title":"Reverse Pairs","page":"arrays/reverse-pairs","link":"https://leetcode.com/problems/reverse-pairs/","level":"Hard"}
+   ] },
+   { "title": "Part IV", "problems": [
+    {"id":"two-sum","title":"Two Sum","page":"arrays/two-sum","link":"https://leetcode.com/problems/two-sum/","level":"Easy"},
+    {"id":"four-sum","title":"Four Sum","page":"arrays/four-sum","link":"https://leetcode.com/problems/4sum/","level":"Medium"},
+    {"id":"longest-consecutive-sequence","title":"Longest Consecutive Sequence","page":"arrays/longest-consecutive","link":"https://leetcode.com/problems/longest-consecutive-sequence/","level":"Medium"},
+    {"id":"longest-subarray-with-sum-k","title":"Longest Subarray with Sum K","page":"arrays/longest-subarray-with-sum-k","link":"https://takeuforward.org/practice/dsa/longest-subarray-with-sum-k","level":"Medium"},
+    {"id":"count-subarrays-with-xor-k","title":"Count Subarrays with XOR K","page":"arrays/subarrays-with-xor-k","link":"https://www.interviewbit.com/problems/subarray-with-given-xor","level":"Medium"},
+    {"id":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","page":"sliding-window-and-two-pointers/longest-substring-with-uniques","link":"https://leetcode.com/problems/longest-substring-without-repeating-characters/","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Linked List", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"reverse-a-linked-list","title":"Reverse a Linked List","page":"linked-list/reverse-a-linked-list","link":"https://leetcode.com/problems/reverse-linked-list/","level":"Easy"},
+    {"id":"middle-of-a-linked-list","title":"Middle of a Linked List","page":"linked-list/middle-of-linked-list","link":"https://leetcode.com/problems/middle-of-the-linked-list/","level":"Easy"},
+    {"id":"merge-two-sorted-linked-lists","title":"Merge Two Sorted Linked Lists","page":"linked-list/merge-two-sorted-lists","link":"https://leetcode.com/problems/merge-two-sorted-lists/","level":"Easy"},
+    {"id":"remove-the-nth-node-from-the-back","title":"Remove the Nth Node from the Back","page":"linked-list/remove-nth-node-from-back-in-ll","link":"https://leetcode.com/problems/remove-nth-node-from-end-of-list/","level":"Medium"},
+    {"id":"add-two-numbers-as-linked-lists","title":"Add Two Numbers as Linked Lists","page":"linked-list/add-two-numbers-in-linked-list","link":"https://leetcode.com/problems/add-two-numbers/","level":"Medium"},
+    {"id":"delete-a-node-without-the-head","title":"Delete a Node Without the Head","page":"linked-list/delete-node-without-head","link":"https://leetcode.com/problems/delete-node-in-a-linked-list/","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"intersection-of-two-linked-lists","title":"Intersection of Two Linked Lists","page":"linked-list/intersection-of-2-linked-lists","link":"https://leetcode.com/problems/intersection-of-two-linked-lists/","level":"Easy"},
+    {"id":"detect-a-cycle-in-a-linked-list","title":"Detect a Cycle in a Linked List","page":"linked-list/detect-cycle-in-linked-list","link":"https://leetcode.com/problems/linked-list-cycle/","level":"Easy"},
+    {"id":"reverse-a-linked-list-in-groups-of-k","title":"Reverse a Linked List in Groups of K","page":"linked-list/reverse-nodes-in-k-groups","link":"https://leetcode.com/problems/reverse-nodes-in-k-group/","level":"Hard"},
+    {"id":"palindrome-linked-list","title":"Palindrome Linked List","page":"linked-list/palindrome-linked-list","link":"https://leetcode.com/problems/palindrome-linked-list/","level":"Easy"},
+    {"id":"starting-point-of-the-loop","title":"Starting Point of the Loop","page":"linked-list/starting-point-of-loop-in-ll","link":"https://leetcode.com/problems/linked-list-cycle-ii/","level":"Medium"},
+    {"id":"flatten-a-linked-list","title":"Flatten a Linked List","page":"linked-list/flatten-linked-list","link":"https://takeuforward.org/practice/dsa/flattening-of-ll","level":"Medium"}
+   ] },
+   { "title": "Linked List and Arrays", "problems": [
+    {"id":"rotate-a-linked-list","title":"Rotate a Linked List","page":"linked-list/right-rotate-linked-list","link":"https://leetcode.com/problems/rotate-list/","level":"Medium"},
+    {"id":"clone-a-linked-list-with-random-pointers","title":"Clone a Linked List with Random Pointers","page":"linked-list/copy-list-with-random-pointer","link":"https://leetcode.com/problems/copy-list-with-random-pointer/","level":"Medium"},
+    {"id":"three-sum","title":"Three Sum","page":"arrays/three-sum","link":"https://leetcode.com/problems/3sum/","level":"Medium"},
+    {"id":"trapping-rain-water","title":"Trapping Rain Water","page":"stacks-and-queues/trapping-rain-water","link":"https://leetcode.com/problems/trapping-rain-water/","level":"Hard"},
+    {"id":"remove-duplicates-from-sorted-array","title":"Remove Duplicates from Sorted Array","page":"arrays/remove-duplicates","link":"https://leetcode.com/problems/remove-duplicates-from-sorted-array/","level":"Easy"},
+    {"id":"max-consecutive-ones","title":"Max Consecutive Ones","page":"arrays/max-consecutive-ones","link":"https://leetcode.com/problems/max-consecutive-ones/","level":"Easy"}
+   ] }
+  ] },
+  { "title": "Greedy Algorithms", "sections": [
+   { "title": "Greedy", "problems": [
+    {"id":"n-meetings-in-one-room","title":"N Meetings in One Room","page":"greedy-algorithms/activity-selection","link":"https://takeuforward.org/practice/dsa/n-meetings-in-one-room","level":"Easy"},
+    {"id":"minimum-platforms-for-a-railway-station","title":"Minimum Platforms for a Railway Station","page":"greedy-algorithms/minimum-platforms","link":"https://takeuforward.org/practice/dsa/minimum-number-of-platforms-required-for-a-railway","level":"Medium"},
+    {"id":"job-sequencing","title":"Job Sequencing","page":"greedy-algorithms/job-sequencing","link":"https://takeuforward.org/practice/dsa/job-sequencing-problem","level":"Medium"},
+    {"id":"fractional-knapsack","title":"Fractional Knapsack","page":"greedy-algorithms/fractional-knapsack","link":"https://takeuforward.org/practice/dsa/fractional-knapsack","level":"Medium"},
+    {"id":"minimum-number-of-coins","title":"Minimum Number of Coins","page":"greedy-algorithms/minimum-coins","link":"https://takeuforward.org/practice/dsa/minimum-coins","level":"Easy"},
+    {"id":"assign-cookies","title":"Assign Cookies","page":"greedy-algorithms/assign-cookies","link":"https://leetcode.com/problems/assign-cookies/","level":"Easy"}
+   ] }
+  ] },
+  { "title": "Recursion", "sections": [
+   { "title": "Recursion", "problems": [
+    {"id":"subset-sums","title":"Subset Sums","page":"recursion/subset-sum","link":"https://www.geeksforgeeks.org/problems/subset-sums2234/1","level":"Medium"},
+    {"id":"subsets-ii","title":"Subsets II","page":"recursion/subsets-2","link":"https://leetcode.com/problems/subsets-ii/","level":"Medium"},
+    {"id":"combination-sum-i","title":"Combination Sum I","page":"recursion/combination-sum","link":"https://leetcode.com/problems/combination-sum/","level":"Medium"},
+    {"id":"combination-sum-ii","title":"Combination Sum II","page":"recursion/combination-sum-2","link":"https://leetcode.com/problems/combination-sum-ii/","level":"Medium"},
+    {"id":"palindrome-partitioning","title":"Palindrome Partitioning","page":"recursion/palindrome-partitioning","link":"https://leetcode.com/problems/palindrome-partitioning/","level":"Medium"},
+    {"id":"kth-permutation-sequence","title":"Kth Permutation Sequence","page":"recursion/kth-permutation-sequence","link":"https://leetcode.com/problems/permutation-sequence/","level":"Hard"}
+   ] },
+   { "title": "Backtracking", "problems": [
+    {"id":"print-all-permutations","title":"Print All Permutations","page":"recursion/permutations","link":"https://leetcode.com/problems/permutations/","level":"Medium"},
+    {"id":"n-queens","title":"N-Queens","page":"recursion/n-queens","link":"https://leetcode.com/problems/n-queens/","level":"Hard"},
+    {"id":"sudoku-solver","title":"Sudoku Solver","page":"recursion/sudoku-solver","link":"https://leetcode.com/problems/sudoku-solver/","level":"Hard"},
+    {"id":"m-coloring","title":"M-Coloring","page":"recursion/m-coloring","link":"https://takeuforward.org/practice/dsa/m-coloring-problem","level":"Medium"},
+    {"id":"rat-in-a-maze","title":"Rat in a Maze","page":"recursion/rat-in-a-maze","link":"https://takeuforward.org/practice/dsa/rat-in-a-maze","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Binary Search", "sections": [
+   { "title": "Binary Search", "problems": [
+    {"id":"median-of-a-row-sorted-matrix","title":"Median of a Row-Sorted Matrix","page":"binary-search/median-in-row-sorted-matrix","link":"https://takeuforward.org/practice/dsa/matrix-median","level":"Hard"},
+    {"id":"single-element-in-a-sorted-array","title":"Single Element in a Sorted Array","page":"binary-search/single-element-in-sorted","link":"https://leetcode.com/problems/single-element-in-a-sorted-array/","level":"Medium"},
+    {"id":"search-in-a-rotated-sorted-array","title":"Search in a Rotated Sorted Array","page":"binary-search/search-in-rotated-sorted","link":"https://leetcode.com/problems/search-in-rotated-sorted-array/","level":"Medium"},
+    {"id":"median-of-two-sorted-arrays","title":"Median of Two Sorted Arrays","page":"binary-search/median-of-2-sorted-arrays","link":"https://leetcode.com/problems/median-of-two-sorted-arrays/","level":"Hard"},
+    {"id":"kth-element-of-two-sorted-arrays","title":"Kth Element of Two Sorted Arrays","page":"binary-search/kth-element-of-2-sorted-arrays","link":"https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays","level":"Medium"},
+    {"id":"allocate-minimum-number-of-pages","title":"Allocate Minimum Number of Pages","page":"binary-search/allocate-minimum-pages","link":"https://www.interviewbit.com/problems/allocate-books","level":"Medium"},
+    {"id":"aggressive-cows","title":"Aggressive Cows","page":"binary-search/aggressive-cows","link":"https://www.spoj.com/problems/AGGRCOW/","level":"Hard"},
+    {"id":"nth-root-of-an-integer","title":"Nth Root of an Integer","page":"binary-search/nth-root-of-m","link":"https://takeuforward.org/practice/dsa/find-nth-root-of-a-number","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Heaps", "sections": [
+   { "title": "Heaps", "problems": [
+    {"id":"kth-largest-element","title":"Kth Largest Element","page":"heaps/kth-largest-number-in-array","link":"https://leetcode.com/problems/kth-largest-element-in-an-array/","level":"Medium"},
+    {"id":"maximum-sum-combination","title":"Maximum Sum Combination","page":"heaps/maximum-sum-combinations","link":"https://www.interviewbit.com/problems/maximum-sum-combinations","level":"Medium"},
+    {"id":"find-median-from-data-stream","title":"Find Median from Data Stream","page":"heaps/find-median-from-data-stream","link":"https://leetcode.com/problems/find-median-from-data-stream/","level":"Hard"},
+    {"id":"k-most-frequent-elements","title":"K Most Frequent Elements","page":"heaps/top-k-frequent-elements","link":"https://leetcode.com/problems/top-k-frequent-elements/","level":"Medium"},
+    {"id":"max-heap-and-min-heap-implementation","title":"Max Heap and Min Heap Implementation","page":"heaps/min-heap-and-max-heap-implementation","link":"https://takeuforward.org/practice/dsa/implement-max-heap","level":"Medium"},
+    {"id":"merge-k-sorted-arrays","title":"Merge K Sorted Arrays","page":"heaps/merge-k-sorted-arrays","link":"https://takeuforward.org/practice/dsa/merge-k-sorted-arrays","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Stack and Queue", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"implement-stack-using-arrays","title":"Implement Stack Using Arrays","page":"stacks-and-queues/implement-stack-using-array","link":"https://takeuforward.org/practice/dsa/implement-stack-using-arrays","level":"Easy"},
+    {"id":"implement-queue-using-arrays","title":"Implement Queue Using Arrays","page":"stacks-and-queues/implement-queue-using-array","link":"https://takeuforward.org/practice/dsa/implement-queue-using-arrays","level":"Easy"},
+    {"id":"implement-stack-using-one-queue","title":"Implement Stack Using One Queue","page":"stacks-and-queues/implement-stack-using-queue","link":"https://leetcode.com/problems/implement-stack-using-queues/","level":"Easy"},
+    {"id":"implement-queue-using-stacks","title":"Implement Queue Using Stacks","page":"stacks-and-queues/implement-queue-using-stack","link":"https://leetcode.com/problems/implement-queue-using-stacks/","level":"Easy"},
+    {"id":"balanced-parentheses","title":"Balanced Parentheses","page":"stacks-and-queues/balanced-parenthesis","link":"https://leetcode.com/problems/valid-parentheses/","level":"Easy"},
+    {"id":"next-greater-element","title":"Next Greater Element","page":"stacks-and-queues/next-greater-element","link":"https://leetcode.com/problems/next-greater-element-i/","level":"Easy"},
+    {"id":"sort-a-stack","title":"Sort a Stack","page":"recursion/sort-stack-using-recursion","link":"https://takeuforward.org/practice/dsa/sort-a-stack","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"next-smaller-element","title":"Next Smaller Element","page":"stacks-and-queues/next-smaller-element","link":"https://www.interviewbit.com/problems/nearest-smaller-element","level":"Easy"},
+    {"id":"lru-cache","title":"LRU Cache","page":"stacks-and-queues/lru-cache","link":"https://leetcode.com/problems/lru-cache/","level":"Medium"},
+    {"id":"lfu-cache","title":"LFU Cache","page":"stacks-and-queues/lfu-cache","link":"https://leetcode.com/problems/lfu-cache/","level":"Hard"},
+    {"id":"largest-rectangle-in-a-histogram","title":"Largest Rectangle in a Histogram","page":"stacks-and-queues/largest-rectangle-in-histogram","link":"https://leetcode.com/problems/largest-rectangle-in-histogram/","level":"Hard"},
+    {"id":"sliding-window-maximum","title":"Sliding Window Maximum","page":"stacks-and-queues/sliding-window-maximum","link":"https://leetcode.com/problems/sliding-window-maximum/","level":"Hard"},
+    {"id":"implement-min-stack","title":"Implement Min Stack","page":"stacks-and-queues/implement-min-stack","link":"https://leetcode.com/problems/min-stack/","level":"Medium"},
+    {"id":"rotten-oranges","title":"Rotten Oranges","page":"graphs/rotting-oranges","link":"https://leetcode.com/problems/rotting-oranges/","level":"Medium"},
+    {"id":"stock-span","title":"Stock Span","page":"stacks-and-queues/online-stock-span","link":"https://leetcode.com/problems/online-stock-span/","level":"Medium"},
+    {"id":"maximum-of-minimums-of-every-window-size","title":"Maximum of Minimums of Every Window Size","page":"stacks-and-queues/maximum-of-minimums-of-every-window","link":"https://takeuforward.org/practice/dsa/maximum-of-minimums-for-every-window-size","level":"Hard"},
+    {"id":"the-celebrity-problem","title":"The Celebrity Problem","page":"stacks-and-queues/celebrity-problem","link":"https://www.geeksforgeeks.org/problems/the-celebrity-problem/1","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Strings", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"reverse-words-in-a-string","title":"Reverse Words in a String","page":"strings/reverse-words","link":"https://leetcode.com/problems/reverse-words-in-a-string/","level":"Medium"},
+    {"id":"longest-palindromic-substring","title":"Longest Palindromic Substring","page":"strings/longest-palindromic-substring","link":"https://leetcode.com/problems/longest-palindromic-substring/","level":"Medium"},
+    {"id":"roman-number-to-integer","title":"Roman Number to Integer","page":"strings/roman-to-integer","link":"https://leetcode.com/problems/roman-to-integer/","level":"Easy"},
+    {"id":"implement-atoi","title":"Implement atoi","page":"strings/atoi","link":"https://leetcode.com/problems/string-to-integer-atoi/","level":"Medium"},
+    {"id":"longest-common-prefix","title":"Longest Common Prefix","page":"strings/longest-common-prefix","link":"https://leetcode.com/problems/longest-common-prefix/","level":"Easy"},
+    {"id":"rabin-karp","title":"Rabin-Karp","page":"strings/rabin-karp","link":"https://www.geeksforgeeks.org/problems/search-pattern-rabin-karp-algorithm--141631/1","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"minimum-characters-in-front-to-make-a-palindrome","title":"Minimum Characters in Front to Make a Palindrome","page":"strings/shortest-palindrome","link":"https://www.interviewbit.com/problems/minimum-characters-required-to-make-a-string-palindromic","level":"Medium"},
+    {"id":"check-for-anagrams","title":"Check for Anagrams","page":"strings/valid-angram","link":"https://leetcode.com/problems/valid-anagram/","level":"Easy"},
+    {"id":"count-and-say","title":"Count and Say","page":"strings/count-and-say","link":"https://leetcode.com/problems/count-and-say/","level":"Medium"},
+    {"id":"compare-version-numbers","title":"Compare Version Numbers","page":"strings/compare-version-numbers","link":"https://leetcode.com/problems/compare-version-numbers/","level":"Medium"},
+    {"id":"z-function","title":"Z Function","page":"strings/z-function","link":"https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/","level":"Easy"},
+    {"id":"kmp-and-the-lps-array","title":"KMP and the LPS Array","page":"strings/index-of-first-occuring-string","link":"https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/","level":"Easy"}
+   ] }
+  ] },
+  { "title": "Binary Tree", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"inorder-traversal","title":"Inorder Traversal","page":"binary-trees/inorder-traversal","link":"https://leetcode.com/problems/binary-tree-inorder-traversal/","level":"Easy"},
+    {"id":"preorder-traversal","title":"Preorder Traversal","page":"binary-trees/preorder-traversal","link":"https://leetcode.com/problems/binary-tree-preorder-traversal/","level":"Easy"},
+    {"id":"postorder-traversal","title":"Postorder Traversal","page":"binary-trees/postorder-traversal","link":"https://leetcode.com/problems/binary-tree-postorder-traversal/","level":"Easy"},
+    {"id":"morris-inorder-traversal","title":"Morris Inorder Traversal","page":"binary-trees/morris-inorder-traversal","link":"https://leetcode.com/problems/binary-tree-inorder-traversal/","level":"Easy"},
+    {"id":"left-view-of-a-binary-tree","title":"Left View of a Binary Tree","page":"binary-trees/binary-tree-left-side-view","link":"https://takeuforward.org/practice/dsa/right-left-view-of-bt","level":"Easy"},
+    {"id":"bottom-view-of-a-binary-tree","title":"Bottom View of a Binary Tree","page":"binary-trees/bottom-view-of-binary-tree","link":"https://takeuforward.org/practice/dsa/bottom-view-of-bt","level":"Medium"},
+    {"id":"top-view-of-a-binary-tree","title":"Top View of a Binary Tree","page":"binary-trees/top-view-of-binary-tree","link":"https://takeuforward.org/practice/dsa/top-view-of-bt","level":"Medium"},
+    {"id":"vertical-order-traversal","title":"Vertical Order Traversal","page":"binary-trees/vertical-order-traversal","link":"https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/","level":"Hard"},
+    {"id":"root-to-leaf-paths","title":"Root to Leaf Paths","page":"binary-trees/binary-tree-paths","link":"https://takeuforward.org/practice/dsa/print-root-to-leaf-path-in-bt","level":"Medium"},
+    {"id":"maximum-width-of-a-binary-tree","title":"Maximum Width of a Binary Tree","page":"binary-trees/max-width-of-binary-tree","link":"https://leetcode.com/problems/maximum-width-of-binary-tree/","level":"Medium"},
+    {"id":"morris-preorder-traversal","title":"Morris Preorder Traversal","page":"binary-trees/morris-preorder-traversal","link":"https://takeuforward.org/practice/dsa/morris-preorder-traversal-","level":"Easy"},
+    {"id":"preorder-inorder-and-postorder-in-one-traversal","title":"Preorder, Inorder and Postorder in One Traversal","page":"binary-trees/preorder-inorder-postorder-in-one-traversal","link":"https://takeuforward.org/practice/dsa/pre,-post,-inorder-in-one-traversal","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"level-order-traversal","title":"Level Order Traversal","page":"binary-trees/level-order-traversal","link":"https://leetcode.com/problems/binary-tree-level-order-traversal/","level":"Medium"},
+    {"id":"height-of-a-binary-tree","title":"Height of a Binary Tree","page":"binary-trees/max-depth-of-binary-tree","link":"https://leetcode.com/problems/maximum-depth-of-binary-tree/","level":"Easy"},
+    {"id":"diameter-of-a-binary-tree","title":"Diameter of a Binary Tree","page":"binary-trees/diameter-of-binary-tree","link":"https://leetcode.com/problems/diameter-of-binary-tree/","level":"Easy"},
+    {"id":"balanced-binary-tree","title":"Balanced Binary Tree","page":"binary-trees/balanced-binary-tree","link":"https://leetcode.com/problems/balanced-binary-tree/","level":"Easy"},
+    {"id":"lca-in-a-binary-tree","title":"LCA in a Binary Tree","page":"binary-trees/lca-in-a-binary-tree","link":"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/","level":"Medium"},
+    {"id":"identical-trees","title":"Identical Trees","page":"binary-trees/same-tree","link":"https://leetcode.com/problems/same-tree/","level":"Easy"},
+    {"id":"zigzag-traversal","title":"Zigzag Traversal","page":"binary-trees/zigzag-level-order-traversal","link":"https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/","level":"Medium"},
+    {"id":"boundary-traversal","title":"Boundary Traversal","page":"binary-trees/boundary-traversal","link":"https://leetcode.com/problems/boundary-of-binary-tree/","level":"Medium"}
+   ] },
+   { "title": "Part III", "problems": [
+    {"id":"maximum-path-sum","title":"Maximum Path Sum","page":"binary-trees/max-path-sum","link":"https://leetcode.com/problems/binary-tree-maximum-path-sum/","level":"Hard"},
+    {"id":"build-a-tree-from-inorder-and-preorder","title":"Build a Tree from Inorder and Preorder","page":"binary-trees/build-tree-from-inorder-and-preorder","link":"https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/","level":"Medium"},
+    {"id":"build-a-tree-from-inorder-and-postorder","title":"Build a Tree from Inorder and Postorder","page":"binary-trees/build-tree-from-inorder-and-postorder","link":"https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/","level":"Medium"},
+    {"id":"symmetric-binary-tree","title":"Symmetric Binary Tree","page":"binary-trees/symmetric-binary-tree","link":"https://leetcode.com/problems/symmetric-tree/","level":"Easy"},
+    {"id":"flatten-a-binary-tree-to-a-linked-list","title":"Flatten a Binary Tree to a Linked List","page":"binary-trees/flatten-binary-tree-to-linked-list","link":"https://leetcode.com/problems/flatten-binary-tree-to-linked-list/","level":"Medium"},
+    {"id":"is-a-binary-tree-the-mirror-of-itself","title":"Is a Binary Tree the Mirror of Itself?","page":"binary-trees/symmetric-binary-tree","link":"https://takeuforward.org/practice/dsa/check-for-symmetrical-bts","level":"Easy"},
+    {"id":"children-sum-property","title":"Children Sum Property","page":"binary-trees/children-sum","link":"https://takeuforward.org/practice/dsa/children-sum-property-in-binary-tree","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Binary Search Tree", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"populate-next-right-pointers","title":"Populate Next Right Pointers","page":"binary-trees/populating-next-right-pointers","link":"https://leetcode.com/problems/populating-next-right-pointers-in-each-node/","level":"Medium"},
+    {"id":"search-in-a-bst","title":"Search in a BST","page":"binary-search-trees/search-in-a-bst","link":"https://leetcode.com/problems/search-in-a-binary-search-tree/","level":"Easy"},
+    {"id":"construct-a-bst-from-sorted-keys","title":"Construct a BST from Sorted Keys","page":"binary-search-trees/sorted-array-to-bst","link":"https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/","level":"Easy"},
+    {"id":"construct-a-bst-from-preorder","title":"Construct a BST from Preorder","page":"binary-search-trees/bst-from-preorder-traversal","link":"https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/","level":"Medium"},
+    {"id":"check-if-a-tree-is-a-bst","title":"Check if a Tree Is a BST","page":"binary-search-trees/validate-bst","link":"https://leetcode.com/problems/validate-binary-search-tree/","level":"Medium"},
+    {"id":"lca-in-a-bst","title":"LCA in a BST","page":"binary-search-trees/lca-in-a-bst","link":"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/","level":"Medium"},
+    {"id":"inorder-predecessor-and-successor","title":"Inorder Predecessor and Successor","page":"binary-search-trees/predecessor-and-successor-in-bst","link":"https://takeuforward.org/practice/dsa/inorder-successor-and-predecessor-in-bst","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"kth-smallest-in-a-bst","title":"Kth Smallest in a BST","page":"binary-search-trees/kth-smallest-in-bst","link":"https://leetcode.com/problems/kth-smallest-element-in-a-bst/","level":"Medium"},
+    {"id":"kth-largest-in-a-bst","title":"Kth Largest in a BST","page":"binary-search-trees/kth-largest-in-bst","link":"https://takeuforward.org/practice/dsa/kth-smallest-and-largest-element-in-bst","level":"Easy"},
+    {"id":"pair-with-a-given-sum-in-a-bst","title":"Pair with a Given Sum in a BST","page":"binary-search-trees/two-sum-iv-input-in-bst","link":"https://leetcode.com/problems/two-sum-iv-input-is-a-bst/","level":"Easy"},
+    {"id":"bst-iterator","title":"BST Iterator","page":"binary-search-trees/bst-iterator","link":"https://leetcode.com/problems/binary-search-tree-iterator/","level":"Medium"},
+    {"id":"largest-bst-in-a-binary-tree","title":"Largest BST in a Binary Tree","page":"binary-search-trees/largest-bst-subtree","link":"https://www.geeksforgeeks.org/problems/largest-bst/1","level":"Hard"},
+    {"id":"serialize-and-deserialize-a-tree","title":"Serialize and Deserialize a Tree","page":"binary-trees/serialize-and-deserialize-tree","link":"https://leetcode.com/problems/serialize-and-deserialize-binary-tree/","level":"Hard"},
+    {"id":"floor-in-a-bst","title":"Floor in a BST","page":"binary-search-trees/find-floor-in-bst","link":"https://takeuforward.org/practice/dsa/floor-and-ceil-in-a-bst","level":"Medium"},
+    {"id":"ceil-in-a-bst","title":"Ceil in a BST","page":"binary-search-trees/find-ceil-in-bst","link":"https://takeuforward.org/practice/dsa/floor-and-ceil-in-a-bst","level":"Medium"}
+   ] },
+   { "title": "Miscellaneous", "problems": [
+    {"id":"binary-tree-to-doubly-linked-list","title":"Binary Tree to Doubly Linked List","page":"binary-trees/binary-tree-to-doubly-linked-list","link":"https://www.geeksforgeeks.org/problems/binary-tree-to-dll/1","level":"Medium"},
+    {"id":"median-of-running-integers","title":"Median of Running Integers","page":"heaps/find-median-from-data-stream","link":"https://leetcode.com/problems/find-median-from-data-stream/","level":"Hard"},
+    {"id":"kth-largest-in-a-stream","title":"Kth Largest in a Stream","page":"heaps/kth-largest-element-in-a-stream","link":"https://leetcode.com/problems/kth-largest-element-in-a-stream/","level":"Easy"},
+    {"id":"distinct-numbers-in-every-window","title":"Distinct Numbers in Every Window","page":"sliding-window-and-two-pointers/distinct-numbers-in-window","link":"https://www.interviewbit.com/problems/distinct-numbers-in-window","level":"Medium"},
+    {"id":"kth-largest-in-an-unsorted-array","title":"Kth Largest in an Unsorted Array","page":"heaps/kth-largest-number-in-array","link":"https://leetcode.com/problems/kth-largest-element-in-an-array/","level":"Medium"},
+    {"id":"flood-fill","title":"Flood Fill","page":"graphs/flood-fill","link":"https://leetcode.com/problems/flood-fill/","level":"Easy"}
+   ] }
+  ] },
+  { "title": "Graphs", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"clone-a-graph","title":"Clone a Graph","page":"graphs/clone-graph","link":"https://leetcode.com/problems/clone-graph/","level":"Medium"},
+    {"id":"dfs","title":"DFS","page":"graphs/dfs-traversal","link":"https://takeuforward.org/practice/dsa/traversal-techniques","level":"Easy"},
+    {"id":"bfs","title":"BFS","page":"graphs/bfs-traversal","link":"https://takeuforward.org/practice/dsa/traversal-techniques","level":"Easy"},
+    {"id":"cycle-in-an-undirected-graph-bfs","title":"Cycle in an Undirected Graph (BFS)","page":"graphs/undirected-graph-cycle-bfs","link":"https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1","level":"Medium"},
+    {"id":"cycle-in-an-undirected-graph-dfs","title":"Cycle in an Undirected Graph (DFS)","page":"graphs/undirected-graph-cycle","link":"https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1","level":"Medium"},
+    {"id":"cycle-in-a-directed-graph-dfs","title":"Cycle in a Directed Graph (DFS)","page":"graphs/cycle-detection-directed-dfs","link":"https://leetcode.com/problems/course-schedule/","level":"Medium"},
+    {"id":"cycle-in-a-directed-graph-bfs","title":"Cycle in a Directed Graph (BFS)","page":"graphs/cycle-detection-directed-bfs","link":"https://leetcode.com/problems/course-schedule/","level":"Medium"},
+    {"id":"topological-sort-bfs","title":"Topological Sort (BFS)","page":"graphs/kahns-algorithm","link":"https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm","level":"Medium"},
+    {"id":"topological-sort-dfs","title":"Topological Sort (DFS)","page":"graphs/topological-sort","link":"https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm","level":"Medium"},
+    {"id":"number-of-islands","title":"Number of Islands","page":"graphs/number-of-islands","link":"https://leetcode.com/problems/number-of-islands/","level":"Medium"},
+    {"id":"bipartite-check-bfs","title":"Bipartite Check (BFS)","page":"graphs/is-graph-bipartite-bfs","link":"https://leetcode.com/problems/is-graph-bipartite/","level":"Medium"},
+    {"id":"bipartite-check-dfs","title":"Bipartite Check (DFS)","page":"graphs/is-graph-bipartite","link":"https://leetcode.com/problems/is-graph-bipartite/","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"strongly-connected-components-kosaraju","title":"Strongly Connected Components (Kosaraju)","page":"graphs/kosarajus-algorithm","link":"https://www.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1","level":"Hard"},
+    {"id":"dijkstras-algorithm","title":"Dijkstra's Algorithm","page":"graphs/dijkstras-algorithm","link":"https://takeuforward.org/practice/dsa/dijkstra's-algorithm","level":"Medium"},
+    {"id":"bellman-ford-algorithm","title":"Bellman-Ford Algorithm","page":"graphs/bellman-ford-algorithm","link":"https://takeuforward.org/practice/dsa/bellman-ford-algorithm","level":"Medium"},
+    {"id":"floyd-warshall-algorithm","title":"Floyd-Warshall Algorithm","page":"graphs/floyd-warshall-algorithm","link":"https://takeuforward.org/practice/dsa/floyd-warshall-algorithm","level":"Medium"},
+    {"id":"mst-using-prims-algorithm","title":"MST Using Prim's Algorithm","page":"graphs/mst-prims-algorithm","link":"https://takeuforward.org/practice/dsa/find-the-mst-weight","level":"Medium"},
+    {"id":"mst-using-kruskals-algorithm","title":"MST Using Kruskal's Algorithm","page":"graphs/kruskals-algorithm","link":"https://takeuforward.org/practice/dsa/find-the-mst-weight","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Dynamic Programming", "sections": [
+   { "title": "Part I", "problems": [
+    {"id":"maximum-product-subarray","title":"Maximum Product Subarray","page":"arrays/maximum-product-subarray","link":"https://leetcode.com/problems/maximum-product-subarray/","level":"Medium"},
+    {"id":"longest-increasing-subsequence","title":"Longest Increasing Subsequence","page":"dynamic-programming/longest-increasing-subsequence","link":"https://leetcode.com/problems/longest-increasing-subsequence/","level":"Medium"},
+    {"id":"longest-common-subsequence","title":"Longest Common Subsequence","page":"dynamic-programming/longest-common-subsequence","link":"https://leetcode.com/problems/longest-common-subsequence/","level":"Medium"},
+    {"id":"edit-distance","title":"Edit Distance","page":"dynamic-programming/edit-distance","link":"https://leetcode.com/problems/edit-distance/","level":"Medium"},
+    {"id":"maximum-sum-increasing-subsequence","title":"Maximum Sum Increasing Subsequence","page":"dynamic-programming/maximum-sum-increasing-subsequence","link":"https://takeuforward.org/practice/dsa/maximum-sum-increasing-subsequence","level":"Medium"},
+    {"id":"matrix-chain-multiplication","title":"Matrix Chain Multiplication","page":"dynamic-programming/matrix-chain-multiplication","link":"https://takeuforward.org/practice/dsa/matrix-chain-multiplication","level":"Hard"},
+    {"id":"0-1-knapsack","title":"0-1 Knapsack","page":"dynamic-programming/knapsack-01","link":"https://takeuforward.org/practice/dsa/0-and-1-knapsack","level":"Medium"}
+   ] },
+   { "title": "Part II", "problems": [
+    {"id":"minimum-path-sum","title":"Minimum Path Sum","page":"dynamic-programming/minimum-path-sum","link":"https://leetcode.com/problems/minimum-path-sum/","level":"Medium"},
+    {"id":"coin-change","title":"Coin Change","page":"dynamic-programming/coin-change","link":"https://leetcode.com/problems/coin-change/","level":"Medium"},
+    {"id":"subset-sum-equal-to-target","title":"Subset Sum Equal to Target","page":"dynamic-programming/subset-sum-equal-to-target","link":"https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1","level":"Medium"},
+    {"id":"rod-cutting","title":"Rod Cutting","page":"dynamic-programming/rod-cutting","link":"https://www.geeksforgeeks.org/problems/rod-cutting0840/1","level":"Hard"},
+    {"id":"egg-dropping","title":"Egg Dropping","page":"dynamic-programming/super-egg-drop","link":"https://takeuforward.org/practice/dsa/super-egg-drop","level":"Medium"},
+    {"id":"word-break","title":"Word Break","page":"stacks-and-queues/word-break","link":"https://leetcode.com/problems/word-break/","level":"Medium"},
+    {"id":"palindrome-partitioning-ii-mcm","title":"Palindrome Partitioning II (MCM)","page":"dynamic-programming/palindrome-partitioning-ii","link":"https://takeuforward.org/practice/dsa/palindrome-partitioning","level":"Hard"},
+    {"id":"maximum-profit-in-job-scheduling","title":"Maximum Profit in Job Scheduling","page":"dynamic-programming/maximum-profit-in-job-scheduling","link":"https://leetcode.com/problems/maximum-profit-in-job-scheduling/","level":"Medium"}
+   ] }
+  ] },
+  { "title": "Tries", "sections": [
+   { "title": "Tries", "problems": [
+    {"id":"implement-trie","title":"Implement Trie","page":"tries/implement-trie","link":"https://leetcode.com/problems/implement-trie-prefix-tree/","level":"Medium"},
+    {"id":"implement-trie-ii","title":"Implement Trie II","page":"tries/implement-trie-ii","link":"https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations","level":"Medium"},
+    {"id":"longest-string-with-all-prefixes","title":"Longest String with All Prefixes","page":"tries/longest-string-with-all-prefixes","link":"https://takeuforward.org/practice/dsa/longest-word-with-all-prefixes","level":"Hard"},
+    {"id":"number-of-distinct-substrings","title":"Number of Distinct Substrings","page":"tries/number-of-distinct-substrings","link":"https://takeuforward.org/practice/dsa/number-of-distinct-substrings-in-a-string","level":"Medium"},
+    {"id":"power-set","title":"Power Set","page":"bit-manipulation/subsets","link":"https://takeuforward.org/practice/dsa/power-set","level":"Medium"},
+    {"id":"maximum-xor-of-two-numbers","title":"Maximum XOR of Two Numbers","page":"tries/maximum-xor-of-two-numbers","link":"https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/","level":"Medium"},
+    {"id":"maximum-xor-with-an-element-from-the-array","title":"Maximum XOR with an Element from the Array","page":"tries/maximum-xor-with-element-from-array","link":"https://leetcode.com/problems/maximum-xor-with-an-element-from-array/","level":"Hard"}
+   ] }
+  ] }
+ ]
+}

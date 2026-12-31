@@ -29,14 +29,26 @@ One setting has to be made once: **Settings → Pages → Build and deployment �
 2. Run `npm run outputs` to record what the program prints. This needs `g++`; set `GXX` to choose a compiler. Skipping it only leaves out the output section.
 3. Run `npm run dev` or `npm run build`. The page, sidebar, search and links appear by themselves. While `dev` is already running, `npm run extract` picks up changes.
 4. Add the page's address and its LeetCode or GeeksforGeeks link to `src/data/links.json`. `npm test` fails if it is missing.
+5. The new problem is now in the A2Z tracker. If it answers a problem of the SDE sheet, set `page` on that row of `src/data/sde-sheet.json` too. If it belongs only there, also list it under `notInA2Z` in the same file.
 
 In a dry run, each `-----` line starts a new slide and a `=====` banner starts a new section.
 
 ## Tracker
 
-`/tracker` lists every problem with a checkbox, and `/tracker/review` lists the ones to solve again. A solved problem is due 5 days after the first time it was solved, then 10, 20, 40, 80 and 160 days after each later time, and every 160 days from there (`gapAfter` in `src/lib/progress.ts`). Unticking it takes it out, and ticking it again starts at 5 days.
+There is one set of solutions and two trackers over it:
 
-Progress is kept in the browser's `localStorage`, so each browser and each address (`localhost` or the published site) has its own, and clearing the site's data clears it. It is stored by page address: renaming a `.cpp` file starts that problem over.
+| Tracker | Problems | Grouped by | Comes from |
+| --- | --- | --- | --- |
+| `/tracker`, the A2Z sheet | 416 | module and folder | the folders themselves |
+| `/tracker/sde`, the SDE sheet | 190 | the topics and parts of [Striver's SDE sheet](https://codolio.com/question-tracker/sheet/striver-sde-sheet) | `src/data/sde-sheet.json` |
+
+Each tracker has its own progress and its own review list (`/tracker/review`, `/tracker/sde/review`). A problem in both is ticked in each one separately, and its page has a checkbox for each. `src/lib/sheets.ts` defines the sheets: a new one needs an entry in `SHEETS` and two small pages like those in `src/pages/tracker/sde/`.
+
+In `sde-sheet.json`, `page` is the solution and `link` is where to solve the problem. A row without `page` is listed as having no solution yet. Links are the ones on the source sheet, except where that link is for a different problem than the title. The `id` of a row is what its progress is saved under, so do not change it.
+
+A solved problem is due 5 days after the first time it was solved, then 10, 20, 40, 80 and 160 days after each later time, and every 160 days from there (`gapAfter` in `src/lib/progress.ts`). Unticking it takes it out, and ticking it again starts at 5 days.
+
+Progress is kept in the browser's `localStorage`, so each browser and each address (`localhost` or the published site) has its own, and clearing the site's data clears it. In the A2Z tracker it is stored by page address: renaming a `.cpp` file starts that problem over.
 
 ## Add a visualization
 
@@ -79,6 +91,7 @@ The site reads the `.cpp` files as they are, so changing a solution means changi
 | `scripts/run-outputs.ts` | compiles and runs every file into `src/data/outputs.json` (committed) |
 | `scripts/links.ts` | relative links in notes to site pages |
 | `src/data/links.json` | where to solve each problem |
+| `src/data/sde-sheet.json`, `src/lib/sheets.ts` | the SDE sheet, and the list of trackers |
 | `src/lib/progress.ts`, `tracker.ts` | review dates, and the checkboxes on the page |
 | `src/viz/` | visualizations |
 | `src/components/Player.tsx`, `views.tsx` | the player and how each structure is drawn |

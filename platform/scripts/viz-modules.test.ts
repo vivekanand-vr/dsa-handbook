@@ -1210,6 +1210,66 @@ compare('trie-distinct-substrings', () => { const s = word(rnd(1, 6), 'ab'); ret
 compare('trie-max-xor', arr(() => list(rnd(1, 7), 0, 31), (a) => Math.max(...a.flatMap((x) => a.map((y) => x ^ y)))));
 compare('trie-xor-queries', () => { const a = list(rnd(1, 7), 0, 31); const qs = Array.from({ length: rnd(1, 5) }, () => list(2, 0, 31)); return [{ arr: a, qs }, csv(qs.map(([x, m]) => Math.max(-1, ...a.filter((y) => y <= m).map((y) => x ^ y))))]; });
 
+// problems that came with the SDE sheet
+compare('find-duplicate', () => { const n = rnd(1, 8); const d = rnd(1, n); const rest = distinct(n, 1, n).map((x) => (rnd(0, 3) ? x : d)); return [{ arr: shuffle([d, ...rest]) }, d]; });
+compare('merge-two-lists', () => { const [a, b] = [asc(list(rnd(0, 6), 0, 20)), asc(list(rnd(0, 6), 0, 20))]; return [{ a, b }, csv(asc([...a, ...b])) || 'empty']; });
+const arrangements = (a: number[]): number[][] => (a.length ? a.flatMap((x, i) => arrangements(a.filter((_, j) => j !== i)).map((p) => [x, ...p])) : [[]]);
+compare('permutations', () => { const a = distinct(rnd(1, 4), -9, 9); return [{ arr: a }, arrangements(a).map((p) => `[${csv(p)}]`).sort().join(' ')]; }, (s: string) => s.split('] [').map((x) => `[${x.replace(/[[\]]/g, '')}]`).sort().join(' '));
+compare('kth-permutation', () => { const n = rnd(1, 5); const all = arrangements(Array.from({ length: n }, (_, i) => i + 1)); const k = rnd(1, all.length); return [{ n, k }, all[k - 1].join('')]; });
+compare('max-of-mins', arr(() => list(rnd(1, 9), 1, 12), (a) => csv(a.map((_, w) => Math.max(...subs(a).filter((s) => s.length === w + 1).map((s) => Math.min(...s)))))));
+compare('celebrity', () => { const n = rnd(1, 6); const m = matrix(n, n, 0, 1); if (rnd(0, 2)) { const c = rnd(0, n - 1); m.forEach((x, i) => { x[c] = 1; m[c][i] = 0; }); } return [{ m }, m.findIndex((x, c) => m.every((y, i) => i === c || (!x[i] && y[c])))]; });
+compare('str-compare-versions', () => {
+  const make = () => Array.from({ length: rnd(1, 4) }, () => rnd(0, 2) * (rnd(0, 2) ? 1 : 10));
+  const a = make(); const b = rnd(0, 2) ? make() : [...a, ...Array(rnd(0, 1)).fill(0)];
+  const key = (v: number[]) => Array.from({ length: 5 }, (_, i) => String(v[i] ?? 0).padStart(3, '0')).join('');
+  const write = (v: number[]) => v.map((x) => '0'.repeat(rnd(0, 1)) + x).join('.');
+  return [{ a: write(a), b: write(b) }, key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0];
+});
+const fewLetters = (n: number, k = 2) => list(n, 0, k - 1).map((x) => 'abc'[x]).join('');
+compare('str-z-function', () => { const s = fewLetters(rnd(1, 14)); return [{ s }, csv([...s].map((_, i) => { let z = 0; for (let l = 1; i && i + l <= s.length; l++) if (s.startsWith(s.slice(i, i + l))) z = l; return z; }))]; });
+compare('str-rabin-karp', () => { const s = fewLetters(rnd(1, 12)); const p = fewLetters(rnd(1, 3)); return [{ s, p }, csv([...s].flatMap((_, i) => (s.startsWith(p, i) ? [i] : []))) || 'none']; });
+compare('distinct-in-window', () => { const a = list(rnd(1, 10), 0, 4); const k = rnd(1, a.length); return [{ arr: a, k }, csv(a.slice(k - 1).map((_, i) => new Set(a.slice(i, i + k)).size))]; });
+compare('merge-k-arrays', () => { const rows = Array.from({ length: rnd(1, 4) }, () => asc(list(rnd(0, 5), 0, 20))); return rows.flat().length ? [{ rows: rows.map(csv).join('; ') }, csv(asc(rows.flat()))] : null; });
+
+compare('three-traversals', () => { const t = randTree(); return [{ level: t.level }, [pre(t.root), values(t.root), post(t.root)].map(csv).join(' | ')]; });
+compare('left-side-view', () => { const t = randTree(); return [{ level: t.level }, csv(byLevel(t.root).map((l) => l[0].v))]; });
+compare('next-right-pointers', () => { const h = rnd(1, 4); const level = list(2 ** h - 1, 0, 30); return [{ level }, Array.from({ length: h }, (_, d) => level.slice(2 ** d - 1, 2 ** (d + 1) - 1).join(' → ')).join('; ')]; });
+compare('tree-to-dll', () => { const t = randTree(); return [{ level: t.level }, csv(values(t.root))]; });
+compare('sorted-array-to-bst', () => {
+  const a = asc(distinct(rnd(1, 11), -30, 30));
+  const height = (n: Node | null): number => (n ? 1 + Math.max(height(n.l), height(n.r)) : 0);
+  const even = (n: Node | null): boolean => !n || (Math.abs(height(n.l) - height(n.r)) < 2 && even(n.l) && even(n.r));
+  return [{ arr: a }, (got: string) => { const root = parse(got.split(', ').map((x) => (x === 'null' ? null : Number(x)))); return csv(values(root)) === csv(a) && even(root); }];
+});
+compare('bst-kth-largest', () => { const t = bst(); const k = rnd(1, 12); return [{ level: t.level, k }, t.vals.at(-k) ?? -1]; });
+compare('bst-pred-succ', () => { const t = bst(); const key = rnd(0, 32); return [{ level: t.level, key }, `${t.vals.findLast((v) => v < key) ?? -1}, ${t.vals.find((v) => v > key) ?? -1}`]; });
+compare('clone-graph', () => {
+  const n = rnd(1, 6); const edges = graph(n, rnd(0, 9), { from: 1 });
+  if (parts(n, edges.map(([a, b]) => [a - 1, b - 1])).length > 1) return null;
+  return [{ n, edges }, Array.from({ length: n }, (_, i) => `${i + 1}: ${edges.filter((e) => e.includes(i + 1)).map(([a, b]) => a + b - i - 1).join(' ') || '–'}`).join(', ')];
+});
+compare('number-of-islands', () => {
+  const m = matrix(rnd(1, 5), rnd(1, 5), 0, 1); const w = m[0].length;
+  const land = m.flat().flatMap((v, i) => (v ? [i] : []));
+  const edges = land.flatMap((a) => land.filter((b) => (b === a + 1 && b % w) || b === a + w).map((b) => [land.indexOf(a), land.indexOf(b)]));
+  return [{ m }, parts(land.length, edges).length];
+});
+compare('bipartite-bfs', () => { const g = plain(); return [g, Array.from({ length: 1 << g.n }, (_, m) => m).some((m) => g.edges.every(([a, b]) => ((m >> a) ^ (m >> b)) & 1))]; });
+/** Every way to choose some of the items, in order. */
+const choices = <T,>(a: T[]): T[][] => a.reduce<T[][]>((s, x) => [...s, ...s.map((t) => [...t, x])], [[]]);
+compare('dp-max-sum-is', arr(() => list(rnd(1, 8), 1, 20), (a) => Math.max(...choices(a).filter(rising).map(add))));
+compare('dp-egg-drop', () => {
+  const [k, n] = [rnd(1, 4), rnd(1, 30)];
+  const t = Array.from({ length: k + 1 }, (_, e) => Array.from({ length: n + 1 }, (_, f) => (e === 1 ? f : 0)));
+  for (let e = 2; e <= k; e++) for (let f = 1; f <= n; f++) t[e][f] = 1 + Math.min(...Array.from({ length: f }, (_, x) => Math.max(t[e - 1][x], t[e][f - x - 1])));
+  return [{ k, n }, t[k][n]];
+});
+compare('dp-job-scheduling', () => {
+  const n = rnd(1, 7); const s = list(n, 1, 15); const e = s.map((x) => x + rnd(1, 5)); const p = list(n, 1, 50);
+  const apart2 = (c: number[]) => c.every((i, a) => c.every((j, b) => a >= b || e[i] <= s[j] || e[j] <= s[i]));
+  return [{ s, e, p }, Math.max(...choices(Array.from({ length: n }, (_, i) => i)).filter(apart2).map((c) => add(c.map((i) => p[i]))))];
+});
+
 test('impossible input is turned down with a message', () => {
   const bad: [string, Args][] = [
     ['union', { a: [2, 1], b: [1] }], ['missing-number', { arr: [1, 1] }], ['single-number', { arr: [1, 1, 2, 2] }], ['rearrange-signs', { arr: [1, 2] }],
@@ -1242,6 +1302,9 @@ test('impossible input is turned down with a message', () => {
     ['stones-removed', { pts: [[0, 0], [0, 0]] }], ['accounts-merge', { list: 'Ann:' }], ['islands-ii', { m: 1, n: 1, pts: [[1, 1]] }], ['large-island', { m: [[1, 0]] }], ['swim-rising-water', { m: [[1]] }],
     ['frog-jump', { arr: [1] }], ['triangle', { t: '1; 2' }], ['falling-path-sum', { m: [[1, 2]] }], ['dp-partition-equal', { arr: [20, 20] }], ['dp-min-difference-ii', { arr: [1] }], ['dp-knapsack', { wt: [1], val: [1, 2], W: 1 }],
     ['dp-target-sum', { arr: [20, 20], target: 0 }], ['dp-divisible-subset', { arr: [2, 2] }], ['dp-string-chain', { list: 'a a' }], ['dp-cut-stick', { n: 3, cuts: [3] }], ['dp-parse-boolean', { s: '&(t' }], ['dp-partition-max-sum', { arr: [1], k: 2 }],
+    ['find-duplicate', { arr: [1, 2, 3] }], ['find-duplicate', { arr: [1, 1, 2, 2] }], ['merge-two-lists', { a: [2, 1], b: [] }], ['merge-k-arrays', { rows: '3, 1' }], ['permutations', { arr: [1, 1] }], ['kth-permutation', { n: 3, k: 7 }],
+    ['celebrity', { m: [[0, 1]] }], ['distinct-in-window', { arr: [1], k: 2 }], ['next-right-pointers', { level: [1, 2] }], ['sorted-array-to-bst', { arr: [1, 1] }], ['bst-kth-largest', { level: [1, 2], k: 1 }], ['bst-pred-succ', { level: [1, -3], key: 1 }],
+    ['clone-graph', { n: 3, edges: [[1, 2]] }], ['bipartite-bfs', { n: 2, edges: [[0, 2]] }], ['dp-egg-drop', { k: 1, n: 90 }], ['dp-job-scheduling', { s: [3], e: [3], p: [1] }],
     ['trie', { ops: Array(11).fill('search a').join(', ') }], ['trie-all-prefixes', { list: 'a b c d e f g h i' }],
   ];
   for (const [id, args] of bad) assert.equal(typeof vizById(id).check!(args), 'string', id);

@@ -16,7 +16,8 @@ export const outputOf = (p: Entry) => (outputs as Record<string, { output?: stri
 
 /** Where to solve it: always LeetCode or GeeksforGeeks. */
 export const linkOf = (p: Entry) => (links as Record<string, string>)[p.route.slice(1)];
-export const siteOf = (link: string) => (link.includes('leetcode.com') ? 'LeetCode' : 'GeeksforGeeks');
+const SITES = { 'leetcode.com': 'LeetCode', 'geeksforgeeks.org': 'GeeksforGeeks', 'takeuforward.org': 'takeUforward', 'interviewbit.com': 'InterviewBit', 'spoj.com': 'SPOJ' };
+export const siteOf = (link: string) => Object.entries(SITES).find(([host]) => link.includes(host))?.[1] ?? 'the web';
 
 export const BOOKS = [
   { slug: 'complexity-analysis', title: 'Complexity analysis', blurb: 'What Big O means, how to read it from code, how sorting algorithms compare, and a cheat sheet for interviews.' },
