@@ -85,6 +85,7 @@ Fill in the three design questions from [02 §4](02-Backtracking.md#4-the-three-
 | [08 Subsets II](../02-Subsequences%20Pattern/08-subsets_2.cpp) | Save at every node, duplicate skip — [Backtracking](02-Backtracking.md) §7.2, [Pruning](04-Duplicates-and-Pruning.md) §5 |
 | [09 Combination sum III](../02-Subsequences%20Pattern/09-combination_sum_3.cpp) | Loop over `1..9`, size + sum, tighter base case — [Pruning](04-Duplicates-and-Pruning.md) §9 |
 | [10 Letter combinations of a phone number](../02-Subsequences%20Pattern/10-letter_combinations_of_phone.cpp) | One letter per digit — [Constrained](05-Constrained-Generation.md) §4 |
+| [11 Distinct subsequences II](../02-Subsequences%20Pattern/11-distinct_subsequences_ii.cpp) | Take / skip, then remove repeats by last occurrence — [Subsequence Patterns](03-Subsequence-Patterns.md#2-shape-a--take-or-skip) §2 |
 
 ### 03-Try All Combos
 
@@ -95,3 +96,8 @@ Fill in the three design questions from [02 §4](02-Backtracking.md#4-the-three-
 | [03 N-Queens](../03-Try%20All%20Combos/03-n_queens.cpp) | One queen per row, `isSafe` before the call — [Backtracking](02-Backtracking.md) §4 |
 | [04 Rat in a maze](../03-Try%20All%20Combos/04-rat_in_a_maze.cpp) | Four-direction DFS, temporary visited mark, undo — [Backtracking](02-Backtracking.md) §4 |
 | [05 Word break (backtracking)](../03-Try%20All%20Combos/05-word_break_backtracking.cpp) | Try every prefix, existence with early `return true`; memoise to get DP — [Backtracking](02-Backtracking.md) §9, §10 |
+| [06 M coloring](../03-Try%20All%20Combos/06-m_coloring.cpp) | One vertex at a time, check its neighbours, undo — [Backtracking](02-Backtracking.md#4-the-three-design-questions) §4 |
+| [07 Sudoku solver](../03-Try%20All%20Combos/07-sudoku_solver.cpp) | First empty cell, try 1–9, stop at the first solution — [Backtracking](02-Backtracking.md#9-existence-enumeration-counting) §9 |
+| [08 Expression add operators](../03-Try%20All%20Combos/08-expression_add_operators.cpp) | Choose the next number, then the operator — [Backtracking](02-Backtracking.md#4-the-three-design-questions) §4 |
+| [09 Permutations](../03-Try%20All%20Combos/09-permutations.cpp) | Swap one value into the position, recurse, swap back — [Backtracking](02-Backtracking.md#5-choose-explore-undo--and-why-undo-exists) §5 |
+| [10 Kth permutation sequence](../03-Try%20All%20Combos/10-kth_permutation_sequence.cpp) | Skip whole blocks of `(n − 1)!` permutations — [Subsequence Patterns](03-Subsequence-Patterns.md#8-dont-enumerate-when-you-only-need-a-count) §8 |

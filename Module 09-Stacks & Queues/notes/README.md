@@ -94,6 +94,11 @@ Extremum of every window of size k?            -> monotonic deque               
 | --- | --- |
 | [01 Sliding window maximum](../04-Hard/01-sliding_window_maximum.cpp) | Monotonic deque of indices — [Monotonic Deque](05-Monotonic-Deque.md) |
 | [02 Online stock span](../04-Hard/02-online_stock_span.cpp) | Streaming previous-greater — [Monotonic Stack](04-Monotonic-Stack.md) §7 |
+| [03 Word break](../04-Hard/03-word_break.cpp) | DP over prefixes (not a stack solution); the backtracking form is in [Backtracking](../../Module%2007-Recursion/notes/02-Backtracking.md#10-backtracking-vs-plain-recursion-vs-dp) §10 |
+| [04 LRU cache](../04-Hard/04-lru_cache.cpp) | Hash map + doubly linked list by recency — [Doubly Linked List](../../Module%2006-Linked%20List/notes/02-Doubly-Linked-List.md#10-where-doubly-linked-lists-are-used) §10 |
+| [05 LFU cache](../04-Hard/05-lfu_cache.cpp) | One recency list per use count — [Doubly Linked List](../../Module%2006-Linked%20List/notes/02-Doubly-Linked-List.md#10-where-doubly-linked-lists-are-used) §10 |
+| [06 Maximum of minimums of every window](../04-Hard/06-maximum_of_minimums_of_every_window.cpp) | Previous and next smaller give the window each element rules — [Monotonic Stack](04-Monotonic-Stack.md#3-the-four-templates) §3 |
+| [07 Celebrity problem](../04-Hard/07-celebrity_problem.cpp) | Every question rules out one person, two pointers from both ends — [Two Pointers](../../Module%2003-Arrays/notes/04-Two-Pointers.md#3-shape-a--opposite-ends-converging) §3 |
 
 ---
 

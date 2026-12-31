@@ -1,14 +1,34 @@
 ---
 // A markdown page with its outline. Used by module notes and by the two reference books.
+// Module notes are also illustrated: src/notes holds the pictures, lib/note-parts.ts finds the places for them.
 import { getEntry, render } from 'astro:content';
 import type { NoteEntry } from '../../scripts/catalog.ts';
-import { notesOf, url } from '../lib/content.ts';
+import { modules, notes, notesOf, problems, url } from '../lib/content.ts';
+import { splitNote } from '../lib/note-parts.ts';
+import { storyOf } from '../notes/index.ts';
+import { vizById } from '../viz/index.ts';
+import Chooser from './Chooser.astro';
+import NoteCards from './NoteCards.astro';
+import Solutions from './Solutions.astro';
+import Story from './Story.astro';
+import Viz from './Viz.astro';
 interface Props { note: NoteEntry; crumb: string; /** the slot supplies the page title, so the markdown one is hidden */ titled?: boolean }
 const { note, crumb, titled } = Astro.props;
 const entry = await getEntry('notes', note.route);
 if (!entry) throw new Error(`No markdown entry for ${note.route}`);
-const { Content, headings } = await render(entry);
+const { headings } = await render(entry);
 const outline = headings.filter((h) => h.depth === 2 && !/table of contents/i.test(h.text));
+const story = storyOf(note.route);
+const inModule = modules.some((m) => m.slug === note.module);
+const base = url('');
+const local = (href: string) => (base && href.startsWith(base) ? href.slice(base.length) : href).split('#')[0];
+const parts = splitNote(entry.rendered!.html, entry.body ?? '', {
+  story: !!story,
+  run: !!story?.run,
+  overview: inModule && note.title === 'Overview',
+  routeOf: (href) => problems.find((p) => p.route === local(href))?.route ?? null,
+  isNote: (href) => notes.some((n) => n.module === note.module && n.route === local(href)),
+});
 const all = notesOf(note.module);
 const i = all.findIndex((n) => n.route === note.route);
 const [prev, next] = [all[i - 1], all[i + 1]];
@@ -17,7 +37,15 @@ const [prev, next] = [all[i - 1], all[i + 1]];
   <p class="crumbs"><a href={url(`/${note.module}`)}>{crumb}</a></p>
   <slot />
   <div class="with-outline">
-    <article class:list={['prose', 'md', { titled }]}><Content /></article>
+    <article class:list={['prose', 'md', { titled }]}>
+      {parts.map((p) =>
+        p.k === 'html' ? <Fragment set:html={p.html} />
+        : p.k === 'story' ? <Story panels={story!.panels} headings={headings} />
+        : p.k === 'run' ? <div class="run"><h2 id="watch-it-run">Watch it run: {vizById(story!.run!).title}</h2><Viz viz={vizById(story!.run!)} /></div>
+        : p.k === 'chooser' ? <Chooser source={p.source} module={note.module} />
+        : p.k === 'notes' ? <><NoteCards module={note.module} />{p.rest && <><p class="further">Also useful</p><ul set:html={p.rest} /></>}</>
+        : <Solutions items={p.items} small={p.small} />)}
+    </article>
     {outline.length > 2 && <nav class="outline" aria-label="On this page"><h2>On this page</h2>{outline.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
   </div>
   <nav class="pager" aria-label="Previous and next">

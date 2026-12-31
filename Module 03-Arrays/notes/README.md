@@ -73,6 +73,7 @@ Element occurring more than n/2 or n/3 times, O(1) space?
 | [12 Rotate matrix](../02-Medium/12-rotate.cpp) | Transpose + reverse rows |
 | [13 Spiral order](../02-Medium/13-spiral_order.cpp) | Four boundary pointers |
 | [14 Count subarrays with sum k](../02-Medium/14-subarray_sum.cpp) | [Prefix Sum](02-Prefix-Sum.md) + hash map |
+| [15 Find the duplicate number](../02-Medium/15-find_the_duplicate_number.cpp) | Treat the values as links, find the start of the cycle — [Tortoise and Hare](../../Module%2006-Linked%20List/notes/03-Tortoise-and-Hare.md#10-beyond-linked-lists--any-next-function) §10 |
 
 ### 03-Hard
 

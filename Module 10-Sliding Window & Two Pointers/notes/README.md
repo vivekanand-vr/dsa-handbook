@@ -51,6 +51,16 @@ SYMMETRIC structure inside a string?
 | Problem | Technique |
 | --- | --- |
 | [01 Longest substring with unique characters](../01-Medium/01-longest_substring_with_uniques.cpp) | Longest-window template, local duplicate check — [01 §4.1](01-Sliding-Window.md#41-longest-valid-window), [§6.1](01-Sliding-Window.md#61-no-repeats-at-all) |
+| [02 Max consecutive ones III](../01-Medium/02-max_consecutive_ones_III.cpp) | Longest window with at most `k` zeros — [Sliding Window](01-Sliding-Window.md#4-the-three-templates) §4 |
+| [03 Fruits into baskets](../01-Medium/03-fruits_into_baskets.cpp) | Longest window with at most 2 types — [Sliding Window](01-Sliding-Window.md#6-distinct-count-windows) §6 |
+| [04 Longest repeating character replacement](../01-Medium/04-longest_repeating_character_replacement.cpp) | Window is valid while `length − most frequent <= k` — [Sliding Window](01-Sliding-Window.md#4-the-three-templates) §4 |
+| [05 Binary subarray with sum](../01-Medium/05-binary_subarray_with_sum.cpp) | Prefix sums with a count map — [Prefix Sum](../../Module%2003-Arrays/notes/02-Prefix-Sum.md#4-prefix-sum--hash-map--the-big-pattern) §4 |
+| [05 Binary subarray with sum II](../01-Medium/05-binary_subarray_with_sum_II.cpp) | `atMost(k) − atMost(k − 1)` in O(1) space — [Sliding Window](01-Sliding-Window.md#7-the-exactly-k-reduction) §7 |
+| [06 Nice subarrays](../01-Medium/06-nice_subarrays.cpp) | `atMost(k) − atMost(k − 1)` on odd numbers — [Sliding Window](01-Sliding-Window.md#7-the-exactly-k-reduction) §7 |
+| [07 Substrings containing all chars](../01-Medium/07-substrings_containing_all_chars.cpp) | Last index of each letter, count by right end — [Sliding Window](01-Sliding-Window.md#5-measuring-vs-counting) §5 |
+| [08 Max points from cards](../01-Medium/08-max_points_from_cards.cpp) | Take `k` from the front, swap them one by one for back cards — [Sliding Window](01-Sliding-Window.md#9-fixed-size-windows) §9 |
+| [08 Max points from cards II](../01-Medium/08-max_points_from_cards_II.cpp) | Prefix sum + suffix sum, try all `k + 1` splits — [Prefix Sum](../../Module%2003-Arrays/notes/02-Prefix-Sum.md#7-suffix-sums-and-prefix--suffix-combinations) §7 |
+| [09 Distinct numbers in window](../01-Medium/09-distinct_numbers_in_window.cpp) | Fixed window with a frequency map — [Sliding Window](01-Sliding-Window.md#9-fixed-size-windows) §9 |
 
 ### 02-Hard
 
@@ -58,6 +68,8 @@ SYMMETRIC structure inside a string?
 | --- | --- |
 | [01 Longest substring with K unique characters](../02-Hard/01-longest_substring_with_k_uniques.cpp) | At-most-k window, measured only at exactly k — [01 §6.3](01-Sliding-Window.md#63-exactly-k-distinct--longest) |
 | [02 Subarrays with K different integers](../02-Hard/02-subarrays_with_k_different_integers.cpp) | Counting window + the exactly-k reduction — [01 §5](01-Sliding-Window.md#5-measuring-vs-counting), [§7](01-Sliding-Window.md#7-the-exactly-k-reduction) |
+| [03 Minimum window substring](../02-Hard/03-minimum_window_substring.cpp) | Shortest window with a map of missing letters — [Sliding Window](01-Sliding-Window.md#4-the-three-templates) §4 |
+| [04 Minimum window subsequence](../02-Hard/04-minimum_window_subsequence.cpp) | Forward to close a match, backward to tighten — [Two Pointers](02-Two-Pointers.md#6-shape-d--two-sequences) §6 |
 
 ### Related problems in other modules
 

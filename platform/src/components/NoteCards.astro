@@ -1,0 +1,19 @@
+---
+// The notes of a module as picture cards. The picture is the first one of the note's story.
+import { modules, notesOf, url } from '../lib/content.ts';
+import { nest } from '../notes/draw.ts';
+import { storyOf } from '../notes/index.ts';
+import Thumb from './Thumb.astro';
+interface Props { module: string; overview?: boolean }
+const { module, overview = false } = Astro.props;
+const all = notesOf(module);
+const topics = all.filter((n) => n.title !== 'Overview');
+const cards = all.filter((n) => overview || n.title !== 'Overview').map((n) => {
+  const story = storyOf(n.route);
+  if (n.title === 'Overview') return { n, view: nest(`?<${topics.map((_, i) => i + 1).join('|')}>`, 'a'), text: `Which technique fits which problem in ${modules.find((m) => m.slug === module)!.title.toLowerCase()}` };
+  return { n, view: story?.panels[0].views.find((v) => ['tree', 'graph', 'grid', 'list'].includes(v.k)) ?? story?.panels[0].views[0], text: story ? story.panels.map((p) => p.title).join(' · ') : 'Step by step reference' };
+});
+---
+<ul class="gallery note-cards">
+  {cards.map(({ n, view, text }) => <li><a href={url(n.route)}>{view && <Thumb view={view} />}<b>{n.title}</b><span>{text}</span></a></li>)}
+</ul>

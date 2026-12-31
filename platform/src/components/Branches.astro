@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import type { Branch } from '../lib/note-parts.ts';
+import { notesOf, url } from '../lib/content.ts';
+import Self from './Branches.astro';
+interface Props { items: Branch[]; module: string }
+const { items, module } = Astro.props;
+const entries = await getCollection('notes');
+/** "01 §4.1" → the note 01, at the heading that starts with 4.1 (or its section 4) */
+const link = (ref: string) => {
+  const [, no, section] = /^(\d\d)(?:\s*§\s*(\d+(?:\.\d+)?))?/.exec(ref)!;
+  const n = notesOf(module).find((x) => x.file.split('/').pop()!.startsWith(`${no}-`));
+  if (!n) throw new Error(`No note ${no} in ${module}`);
+  const headings: { slug: string; text: string }[] = (entries.find((e) => e.id === n.route)?.rendered?.metadata as any)?.headings ?? [];
+  const at = section && (headings.find((h) => new RegExp(`^${section.replace('.', '\\.')}\\.?\\s`).test(h.text)) ?? headings.find((h) => h.text.startsWith(section.split('.')[0] + '. ')));
+  return { href: url(n.route) + (at ? `#${at.slug}` : ''), text: n.title };
+};
+---
+<ul class="cases">
+  {items.map((b) => {
+    const to = [...new Map(b.refs.map((r) => { const l = link(r); return [l.href, l] as const; })).values()];
+    return (
+      <li>
+        <div class:list={['case', { alone: !b.text }]}>
+          {b.text && <span class="if">{b.text}</span>}
+          {b.answer && <span class="then"><b>{b.answer}</b>{to.map((l) => <a href={l.href}>{l.text}</a>)}</span>}
+        </div>
+        {b.kids.length > 0 && <Self module={module} items={b.kids} />}
+      </li>
+    );
+  })}
+</ul>

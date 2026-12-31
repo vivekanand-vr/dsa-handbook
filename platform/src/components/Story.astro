@@ -1,0 +1,32 @@
+---
+// The idea of a note in a few pictures. Each one leads to the section that explains it.
+import type { Panel } from '../notes/index.ts';
+import { Views } from './views.tsx';
+interface Props { panels: Panel[]; headings: { slug: string; text: string }[] }
+const { panels, headings } = Astro.props;
+const cards = panels.map((p) => {
+  const section = headings.find((h) => h.text.startsWith(`${p.to}. `));
+  if (!section) throw new Error(`Picture "${p.title}" points at section ${p.to}, which does not exist`);
+  // long lists and time lines need the full width
+  const long = p.views.some((v) => v.k === 'spans' || (v.k === 'list' && v.vals.length > 3));
+  return { ...p, section, long, wide: long };
+});
+// the others stand in pairs, and in an odd run the first one gets a row of its own
+for (let from = 0, i = 0; i <= cards.length; i++) {
+  if (i < cards.length && !cards[i].long) continue;
+  if ((i - from) % 2) cards[from].wide = true;
+  from = i + 1;
+}
+---
+<section class="story" aria-label="In pictures">
+  {cards.map((p, i) => (
+    <figure class:list={{ wide: p.wide, long: p.long }}>
+      <div class="pic"><Views views={p.views} /></div>
+      <figcaption>
+        <h3><span>{i + 1}</span>{p.title}</h3>
+        <p>{p.text}</p>
+        <a href={`#${p.section.slug}`}>Read section {p.to}</a>
+      </figcaption>
+    </figure>
+  ))}
+</section>

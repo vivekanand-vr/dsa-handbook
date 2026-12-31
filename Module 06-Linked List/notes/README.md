@@ -72,3 +72,34 @@ Might the list loop forever?
 | Problem | Technique |
 | --- | --- |
 | [01 Middle of linked list](../03-Medium%20Linked%20List/01-middle_of_linked_list.cpp) | Tortoise and hare, first middle + correction — [Tortoise and Hare](03-Tortoise-and-Hare.md) §2, §3.2 |
+| [02 Reverse a linked list](../03-Medium%20Linked%20List/02-reverse_a_linked_list.cpp) | `prev` / `curr` / `next` — [Singly Linked List](01-Singly-Linked-List.md#11-patterns-you-will-meet-next) §11 |
+| [03 Detect cycle in linked list](../03-Medium%20Linked%20List/03-detect_cycle_in_linked_list.cpp) | Slow and fast meet if there is a cycle — [Tortoise and Hare](03-Tortoise-and-Hare.md#4-detecting-a-cycle--floyds-algorithm) §4 |
+| [04 Starting point of loop in LL](../03-Medium%20Linked%20List/04-starting_point_of_loop_in_ll.cpp) | Reset one pointer to the head — [Tortoise and Hare](03-Tortoise-and-Hare.md#6-finding-where-the-cycle-starts) §6 |
+| [05 Length of loop in LL](../03-Medium%20Linked%20List/05-length_of_loop_in_ll.cpp) | Walk one lap from the meeting point — [Tortoise and Hare](03-Tortoise-and-Hare.md#7-length-of-the-cycle) §7 |
+| [06 Palindrome linked list](../03-Medium%20Linked%20List/06-palindrome_linked_list.cpp) | Middle, reverse the second half, compare — [Tortoise and Hare](03-Tortoise-and-Hare.md#9-combining-with-other-techniques) §9 |
+| [07 Odd even linked list](../03-Medium%20Linked%20List/07-odd_even_linked_list.cpp) | Two chains, then join them |
+| [08 Remove Nth node from back in LL](../03-Medium%20Linked%20List/08-remove_nth_node_from_back_in_ll.cpp) | Count, then stop on the node before; one pass with a head start in [Tortoise and Hare](03-Tortoise-and-Hare.md#8-same-speed-head-start--the-k-th-node-from-the-end) §8 |
+| [09 Delete middle of linked list](../03-Medium%20Linked%20List/09-delete_middle_of_linked_list.cpp) | Slow / fast with a trailing `prev` — [Tortoise and Hare](03-Tortoise-and-Hare.md#3-finding-the-middle) §3 |
+| [10 Sort linked list](../03-Medium%20Linked%20List/10-sort_linked_list.cpp) | Merge sort: split at the first middle — [Tortoise and Hare](03-Tortoise-and-Hare.md#9-combining-with-other-techniques) §9 |
+| [11 Sort linked list with 0, 1 and 2](../03-Medium%20Linked%20List/11-sort_linked_list_with_0_1_and_2.cpp) | Three dummy-headed lists — [Singly Linked List](01-Singly-Linked-List.md#8-the-dummy-sentinel-node-trick) §8 |
+| [12 Intersection of 2 linked lists](../03-Medium%20Linked%20List/12-intersection_of_2_linked_lists.cpp) | Cut the longer list to equal length — [Tortoise and Hare](03-Tortoise-and-Hare.md#8-same-speed-head-start--the-k-th-node-from-the-end) §8 |
+| [13 Add one to number in linked list](../03-Medium%20Linked%20List/13-add_one_to_number_in_linked_list.cpp) | The last digit that is not 9 takes the carry |
+| [14 Add two numbers in linked list](../03-Medium%20Linked%20List/14-add_two_numbers_in_linked_list.cpp) | Digit by digit with a carry, dummy head — [Singly Linked List](01-Singly-Linked-List.md#8-the-dummy-sentinel-node-trick) §8 |
+| [15 Merge two sorted lists](../03-Medium%20Linked%20List/15-merge_two_sorted_lists.cpp) | Merge walk with a dummy head — [Singly Linked List](01-Singly-Linked-List.md#8-the-dummy-sentinel-node-trick) §8 |
+
+### 04-Medium Doubly Linked List
+
+| Problem | Technique |
+| --- | --- |
+| [01 Delete all occurrences in DLL](../04-Medium%20Doubly%20Linked%20List/01-delete_all_occurances_in_dll.cpp) | Unlink every match in O(1) — [Doubly Linked List](02-Doubly-Linked-List.md#6-deletion--unlink-in-o1) §6 |
+| [02 Pair sum in sorted DLL](../04-Medium%20Doubly%20Linked%20List/02-pair_sum_in_sorted_dll.cpp) | Two pointers from both ends — [Doubly Linked List](02-Doubly-Linked-List.md#4-traversal-in-both-directions) §4 |
+| [03 Remove duplicates in sorted DLL](../04-Medium%20Doubly%20Linked%20List/03-remove%20duplicates_in_sorted_dll.cpp) | Unlink the next node while it repeats — [Doubly Linked List](02-Doubly-Linked-List.md#6-deletion--unlink-in-o1) §6 |
+
+### 05-Hard Linked List
+
+| Problem | Technique |
+| --- | --- |
+| [01 Reverse nodes in K groups](../05-Hard%20Linked%20List/01-reverse_nodes_in_k_groups.cpp) | Reverse `k` nodes, recurse on the rest — [Singly Linked List](01-Singly-Linked-List.md#10-recursion-on-linked-lists) §10, [Singly Linked List](01-Singly-Linked-List.md#11-patterns-you-will-meet-next) §11 |
+| [02 Right rotate linked list](../05-Hard%20Linked%20List/02-right_rotate_linked_list.cpp) | Split, then reverse twice — [Singly Linked List](01-Singly-Linked-List.md#11-patterns-you-will-meet-next) §11 |
+| [03 Flatten linked list](../05-Hard%20Linked%20List/03-flatten_linked_list.cpp) | Split the top row, merge the bottoms — [Tortoise and Hare](03-Tortoise-and-Hare.md#9-combining-with-other-techniques) §9 |
+| [04 Copy list with random pointer](../05-Hard%20Linked%20List/04-copy_list_with_random_pointer.cpp) | Hash map from each node to its copy |

@@ -1,0 +1,21 @@
+---
+// Links to solutions, each with a still of its animation.
+import { problems, url } from '../lib/content.ts';
+import type { Solution } from '../lib/note-parts.ts';
+import { vizForFile } from '../viz/index.ts';
+import Thumb from './Thumb.astro';
+interface Props { items: Solution[]; small: boolean }
+const { items, small } = Astro.props;
+const cards = items.map(({ route, blurb }) => {
+  const p = problems.find((x) => x.route === route)!;
+  return { p, blurb, viz: vizForFile(p.file) };
+});
+---
+<ul class:list={['gallery', small ? 'tiny' : 'solutions']}>
+  {cards.map(({ p, blurb, viz }) => (
+    <li><a href={url(p.route) + (viz ? '#visualize' : '')}>
+      {viz && <Thumb viz={viz} />}
+      <div><b>{p.title}</b>{small ? <span>{viz ? 'Solution and animation' : 'Solution'}</span> : <span set:html={blurb} />}</div>
+    </a></li>
+  ))}
+</ul>

@@ -1,17 +1,11 @@
 ---
 // Thumbnails are real frames, rendered to plain HTML at build time.
 import { problems, url } from '../lib/content.ts';
-import { parseInput, type Viz } from '../viz/core.ts';
-import { Views } from './views.tsx';
+import type { Viz } from '../viz/core.ts';
+import Thumb from './Thumb.astro';
 interface Props { items: Viz[] }
-const cards = Astro.props.items.map((v) => {
-  const frames = v.build(Object.fromEntries(v.inputs.map((i) => [i.key, parseInput(i, i.value).value])));
-  const frame = frames[Math.floor(frames.length * 0.55)];
-  return { v, views: [frame.views.find((w) => ['tree', 'graph', 'grid', 'list'].includes(w.k)) ?? frame.views[0]], href: url(problems.find((p) => p.file === v.file)!.route) + '#visualize' };
-});
+const cards = Astro.props.items.map((v) => ({ v, href: url(problems.find((p) => p.file === v.file)!.route) + '#visualize' }));
 ---
 <ul class="gallery">
-  {cards.map(({ v, views, href }) => (
-    <li><a href={href}><div class="thumb" aria-hidden="true"><Views views={views} /></div><b>{v.title}</b><span>{v.blurb}</span></a></li>
-  ))}
+  {cards.map(({ v, href }) => <li><a href={href}><Thumb viz={v} /><b>{v.title}</b><span>{v.blurb}</span></a></li>)}
 </ul>

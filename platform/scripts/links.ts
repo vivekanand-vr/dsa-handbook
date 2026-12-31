@@ -27,7 +27,7 @@ function routes() {
 export function resolveLink(href: string, file: string): string | null {
   if (!href || /^([a-z]+:|#|\/)/i.test(href)) return null;
   const [target, hash] = href.split('#');
-  const rel = path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURI(target))).replace(/\/$/, '');
+  const rel = path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURIComponent(target))).replace(/\/$/, '');
   const route = routes().get(rel.toLowerCase());
   if (!route) return rel.startsWith('..') ? null : GITHUB + encodeURI(rel);
   return hash ? route.split('#')[0] + '#' + hash : route;

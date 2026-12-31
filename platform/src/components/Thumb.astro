@@ -1,0 +1,14 @@
+---
+// A still of a visualization a little past the middle of its run, or any given view.
+import { parseInput, type View, type Viz } from '../viz/core.ts';
+import { Views } from './views.tsx';
+interface Props { viz?: Viz; view?: View }
+const { viz, view } = Astro.props;
+const still = (v: Viz) => {
+  const frames = v.build(Object.fromEntries(v.inputs.map((i) => [i.key, parseInput(i, i.value).value])));
+  const { views } = frames[Math.floor(frames.length * 0.55)];
+  return views.find((w) => ['tree', 'graph', 'grid', 'list'].includes(w.k)) ?? views[0];
+};
+const shown = view ?? (viz && still(viz));
+---
+<div class="thumb" aria-hidden="true">{shown && <Views views={[shown]} />}</div>

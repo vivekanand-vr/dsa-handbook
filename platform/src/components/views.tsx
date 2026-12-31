@@ -191,7 +191,7 @@ function TreeView({ v }: { v: Of<'tree'> }) {
 }
 
 function GraphView({ v }: { v: Of<'graph'> }) {
-  const W = 520;
+  const W = v.width ?? 520;
   const H = 250;
   const p = (id: number) => {
     const n = v.nodes.find((x) => x.id === id)!;

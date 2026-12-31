@@ -80,8 +80,8 @@ int hoarePartition(int arr[], int low, int high) {
 }
 
 // Median-of-three pivot selection: sorts arr[low], arr[mid], arr[high] relative
-// to each other, then moves the median value to arr[high] so the basic
-// partition() (which expects the pivot at arr[low]) instead picks a better pivot.
+// to each other, then moves the median value to arr[low], which is where
+// partition() reads its pivot.
 // This avoids worst-case O(n^2) behavior on already-sorted or reverse-sorted input.
 int medianOfThree(int arr[], int low, int high) {
   int mid = low + (high - low) / 2;
@@ -102,12 +102,12 @@ int medianOfThree(int arr[], int low, int high) {
     arr[mid] = temp;
   }
 
-  // arr[mid] is now the median of the three; move it to arr[high]
+  // arr[mid] is now the median of the three; move it to arr[low]
   int temp = arr[mid];
-  arr[mid] = arr[high];
-  arr[high] = temp;
+  arr[mid] = arr[low];
+  arr[low] = temp;
 
-  return arr[high];
+  return arr[low];
 }
 
 // Optimized Implementation (Hybrid with Insertion Sort + Median-of-three)

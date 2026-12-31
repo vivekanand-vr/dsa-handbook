@@ -33,6 +33,13 @@ One setting has to be made once: **Settings → Pages → Build and deployment �
 
 In a dry run, each `-----` line starts a new slide and a `=====` banner starts a new section.
 
+## Add a note
+
+1. Write the markdown file in the module's `notes/` folder. Topic notes are named `01-Name.md` and have numbered sections (`## 1. Title`).
+2. Add its pictures to `src/notes/sequences.ts` or `src/notes/structures.ts`: at least three panels, each with the number of the section it explains, and `run` with the id of the animation to embed. `src/notes/draw.ts` has the drawing functions. `npm test` fails if a note has no pictures or a panel points at a missing section.
+
+The rest comes from the markdown. Lines such as `→ [file.cpp](…)` and the table of related problems become cards. The first text tree under "Which technique…" in the overview becomes the chooser.
+
 ## Tracker
 
 There is one set of solutions and two trackers over it:

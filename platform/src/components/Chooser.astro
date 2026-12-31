@@ -1,0 +1,16 @@
+---
+// "Which technique for which problem?" as cards: a question, its cases, and the technique for each.
+import { parseChooser } from '../lib/note-parts.ts';
+import Branches from './Branches.astro';
+interface Props { source: string; module: string }
+const { source, module } = Astro.props;
+---
+<div class="chooser">
+  {parseChooser(source).map((q) => (
+    <section class="ask">
+      <h3>{q.text}</h3>
+      {q.answer && <Branches module={module} items={[{ ...q, text: '', kids: [] }]} />}
+      {q.kids.length > 0 && <Branches module={module} items={q.kids} />}
+    </section>
+  ))}
+</div>
