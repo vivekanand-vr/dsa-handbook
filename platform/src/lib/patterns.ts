@@ -1,6 +1,7 @@
 // Joins patterns.ts with the catalogue: titles, links, and the note section that explains each pattern. Build time only.
 import { getCollection } from 'astro:content';
 import { PATTERNS } from '../data/patterns.ts';
+import { EXTRA } from '../data/roadmap.ts';
 import { linkOf, modules, notes, problems, siteOf, url } from './content.ts';
 import type { Item, Level } from './practice.ts';
 
@@ -19,8 +20,8 @@ function noteFor(topic: string, ref?: string) {
   return { href: url(route) + (at ? `#${at.slug}` : ''), title: note.title === 'Overview' ? 'Topic overview' : note.title };
 }
 
-export type PatternInfo = { id: string; title: string; topic: string; clue: string; near: string[]; note: { href: string; title: string } };
-export const patterns: PatternInfo[] = PATTERNS.map(({ id, title, topic, clue, near, note }) => ({ id, title, topic, clue, near, note: noteFor(topic, note) }));
+export type PatternInfo = { id: string; title: string; topic: string; clue: string; near: string[]; note: { href: string; title: string }; /** a contest topic */ extra: boolean };
+export const patterns: PatternInfo[] = PATTERNS.map(({ id, title, topic, clue, near, note }) => ({ id, title, topic, clue, near, note: noteFor(topic, note), extra: EXTRA.includes(topic) }));
 
 /** Every problem that can be in a practice set, in learning order. */
 export const items: Item[] = PATTERNS.flatMap((p) =>

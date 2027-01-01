@@ -1,5 +1,6 @@
 // The trackers. Each sheet is its own way to group the same solutions, with its own progress.
 import sde from '../data/sde-sheet.json';
+import { EXTRA } from '../data/roadmap.ts';
 import { inModule, linkOf, modules, type Problem, problems } from './content.ts';
 
 export type Row = {
@@ -14,7 +15,7 @@ export type Row = {
 export type Topic = { slug: string; title: string; sections: { title: string; rows: Row[] }[] };
 export type Sheet = { id: string; title: string; blurb: string; path: string; topics: Topic[] };
 
-/** Solutions that are here for the SDE sheet only. Every other solution is in the A2Z tracker. */
+/** Solutions that are here for the SDE sheet only. Every other solution is in the A2Z tracker, except those of the contest topics (EXTRA). */
 export const NOT_IN_A2Z = new Set(sde.notInA2Z);
 
 const fromModule = (p: Problem): Row => ({ id: p.route.slice(1), title: p.title, page: p.route, link: linkOf(p) });
@@ -24,7 +25,7 @@ export const A2Z: Sheet = {
   title: 'A2Z sheet',
   blurb: 'Every topic from the ground up',
   path: '/tracker',
-  topics: modules.map((m) => {
+  topics: modules.filter((m) => !EXTRA.includes(m.slug)).map((m) => {
     const mine = inModule(m.slug).filter((p) => !NOT_IN_A2Z.has(p.route.slice(1)));
     return { slug: m.slug, title: m.title, sections: m.sections.map((s) => ({ title: s.title, rows: mine.filter((p) => p.section === s.slug).map(fromModule) })) };
   }),

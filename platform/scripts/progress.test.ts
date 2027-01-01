@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import links from '../src/data/links.json' with { type: 'json' };
+import { EXTRA } from '../src/data/roadmap.ts';
 import sde from '../src/data/sde-sheet.json' with { type: 'json' };
 import { addDays, dayOf, daysBetween, dueDay, forget, isDue, keyFor, parseProgress, type Progress, solve } from '../src/lib/progress.ts';
 import { buildCatalog } from './catalog.ts';
@@ -64,12 +65,13 @@ test('the SDE sheet is complete and points at real pages', () => {
   for (const id of sde.notInA2Z) assert.ok(pages.has(id) && rows.some((r) => r.page === id), `${id} is in no tracker`);
 });
 
-test('every problem links to LeetCode or GeeksforGeeks', () => {
+test('every problem links to LeetCode or GeeksforGeeks, contest topics also to CSES or SPOJ', () => {
   // neither site has these two
   const without = ['bit-manipulation/maximising-xor', 'heaps/convert-min-heap-to-max-heap'];
   const ids = buildCatalog().problems.map((p) => p.route.slice(1));
   const table: Record<string, string> = links;
   assert.deepEqual(ids.filter((id) => !table[id]), without, 'add the missing links to src/data/links.json');
   assert.deepEqual(Object.keys(table).filter((id) => !ids.includes(id)), [], 'links for pages that do not exist');
-  for (const u of Object.values(table)) assert.match(u, /^https:\/\/(leetcode\.com\/problems\/[a-z0-9-]+\/|www\.geeksforgeeks\.org\/problems\/[a-z0-9-]+\/1)$/);
+  const contest = /^https:\/\/(cses\.fi\/problemset\/task\/\d+|www\.spoj\.com\/problems\/[A-Z0-9]+\/)$/;
+  for (const [id, u] of Object.entries(table)) if (!EXTRA.includes(id.split('/')[0]) || !contest.test(u)) assert.match(u, /^https:\/\/(leetcode\.com\/problems\/[a-z0-9-]+\/|www\.geeksforgeeks\.org\/problems\/[a-z0-9-]+\/1)$/);
 });

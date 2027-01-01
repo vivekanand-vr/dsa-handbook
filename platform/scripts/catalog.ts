@@ -19,7 +19,7 @@ export type ModuleInfo = { slug: string; title: string; folder: string; number: 
 
 const SMALL = new Set(['a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to', 'with']);
 const EXACT: Record<string, string> = {
-  ll: 'LL', dll: 'DLL', bst: 'BST', bs: 'BS', lca: 'LCA', lru: 'LRU', xor: 'XOR', gcd: 'GCD', lcm: 'LCM', bfs: 'BFS', dfs: 'DFS',
+  ll: 'LL', dll: 'DLL', dna: 'DNA', bst: 'BST', bs: 'BS', lca: 'LCA', lru: 'LRU', xor: 'XOR', gcd: 'GCD', lcm: 'LCM', bfs: 'BFS', dfs: 'DFS',
   dag: 'DAG', atoi: 'atoi', sqrt: 'Square Root', ii: 'II', iii: 'III', iv: 'IV', '2d': '2D', '1s': '1s', k: 'K', m: 'M', n: 'N',
   kahns: "Kahn's", prims: "Prim's", kruskals: "Kruskal's", mst: 'MST', ops: 'Operations', dijkstras: "Dijkstra's", pascals: "Pascal's", kadanes: "Kadane's", painters: "Painter's",
   // spelling slips in file names that should not reach page titles

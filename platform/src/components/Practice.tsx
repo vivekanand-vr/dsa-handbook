@@ -1,7 +1,7 @@
 // The practice page: choose topics, get a set of links, record how it went. The rules are in lib/practice.ts.
 import { useEffect, useMemo, useState } from 'react';
 import type { PatternInfo } from '../lib/patterns.ts';
-import { comesBack, CONTEST_MINUTES, dueItems, HIDDEN, history, type Item, type Kind, type Level, levelFor, milestones, pickSet, points, RANKS, rankOf, record, type Result, type Save, startOf, stepsOf, streak } from '../lib/practice.ts';
+import { annotate, comesBack, CONTEST_MINUTES, dueItems, type Entry, HIDDEN, history, type Item, type Kind, lastNote, type Level, levelFor, milestones, mistakes, NOTE_LENGTH, pickSet, points, RANKS, rankOf, record, type Result, type Save, startOf, stepsOf, streak } from '../lib/practice.ts';
 import { dayOf, keyFor, parseProgress } from '../lib/progress.ts';
 import { useSave } from './useSave.ts';
 
@@ -60,11 +60,13 @@ export default function Practice({ items, patterns, topics, base }: Props) {
   const level = levelFor(total);
   const due = dueItems(items, save.log, today);
   const run = streak(save.log, today);
+  const wrote = mistakes(save.log, (id) => byId.get(id)?.pattern);
+  const write = (id: string, on: string, text: string) => change((s) => annotate(s, id, on, text));
   const goals = milestones(save, ranks, levelOf);
 
   const start = (k: Kind, only: string[]) => {
     const skip = skipTicked ? new Set(Object.keys(parseProgress(localStorage.getItem(keyFor('a2z'))))) : undefined;
-    const all = only.length ? only : patterns.map((p) => p.id);
+    const all = only.length ? only : patterns.filter((p) => !p.extra || k === 'review').map((p) => p.id);
     const set = pickSet(items, save.log, { kind: k, patterns: all, levels, count, today, skip });
     if (!set.length) return say(k === 'review' ? 'Nothing is due here today. New problems come from the other three kinds of set.' : k === 'focus' ? 'No new problems left for this choice. Add a topic or a level.' : 'No new problems with a hidden pattern left for this choice. Add a topic or a level, or take a focus set.');
     say(k !== 'contest' && set.length < count ? `Only ${many(set.length, 'problem')} left for this choice.` : '');
@@ -113,6 +115,8 @@ export default function Practice({ items, patterns, topics, base }: Props) {
               const shown = set.hints[i.id] ?? 0;
               const open = !HIDDEN.includes(set.kind) || !!result || shown >= 2;
               const back = by.get(i.id);
+              const now = result && back?.at(-1);
+              const old = lastNote(now ? back!.slice(0, -1) : back);
               return (
                 <li key={i.id} className={result ? 'has' : undefined}>
                   <div className="head">
@@ -121,6 +125,7 @@ export default function Practice({ items, patterns, topics, base }: Props) {
                     <span className="soft">{open ? <a href={p.note.href}>{p.title}</a> : 'Pattern hidden'}</span>
                   </div>
                   {shown > 0 && !result && <p className="hint">{p.clue}{shown >= 2 && <> The pattern is <b>{p.title}</b>. Read <a href={p.note.href}>{p.note.title}</a>.</>}{shown >= 3 && <> Here is the <a href={`${base}/${i.id}`}>solution with its explanation</a>. Close it before you write your own.</>}</p>}
+                  {old && (result || shown > 0 ? <p className="hint"><b>Your note from {day(old.day)}:</b> {old.note}</p> : <p className="after">You left yourself a note on {day(old.day)}. Try to remember it. It opens with the first hint.</p>)}
                   <div className="row">
                     {!result && shown < 3 && <button type="button" className="quiet" onClick={() => change((s) => (s.set ? { ...s, set: { ...s.set, hints: { ...s.set.hints, [i.id]: shown + 1 } } } : s))}>{HINTS[shown]}</button>}
                     <span className="results" role="group" aria-label={`Result for ${i.title}`}>
@@ -130,13 +135,14 @@ export default function Practice({ items, patterns, topics, base }: Props) {
                       })}
                     </span>
                   </div>
+                  {now && (result !== 'alone' || now.note) && <label className="missed">What did you miss?<input type="text" maxLength={NOTE_LENGTH} placeholder="For example: did not see that the answers are ordered" value={now.note ?? ''} onChange={(e) => write(i.id, now.day, e.target.value)} /></label>}
                   {result && <p className="after">Comes back on {day(comesBack(back!))}. <a href={`${base}/${i.id}`}>Compare with the solution here</a></p>}
                 </li>
               );
             })}
           </ol>
           <footer>
-            {done === set.ids.length && <p><b>Set complete.</b> Before you leave: for each problem you did not solve alone, write one line on what you missed.</p>}
+            {done === set.ids.length && <p><b>Set complete.</b> {setItems.some((i) => set.results[i.id] !== 'alone' && !by.get(i.id)?.at(-1)?.note) ? 'Before you leave: write one line on what you missed for each problem you did not solve alone. You will see it when the problem comes back.' : 'Well done.'}</p>}
             <button type="button" className={done === set.ids.length ? 'solid' : 'quiet'} onClick={() => change((s) => ({ ...s, set: null }))}>{done === set.ids.length ? 'Finish' : 'Close this set'}</button>
             {done > 0 && done < set.ids.length && <span className="soft">What you recorded is kept.</span>}
           </footer>
@@ -152,7 +158,7 @@ export default function Practice({ items, patterns, topics, base }: Props) {
           ))}
         </fieldset>
         <fieldset>
-          <legend>Topics <span className="soft">{chosen.length ? `(${chosen.length} of ${patterns.length} patterns)` : '(none chosen means all)'}</span></legend>
+          <legend>Topics <span className="soft">{chosen.length ? `(${chosen.length} of ${patterns.length} patterns)` : '(none chosen means all but the contest topics)'}</span></legend>
           <div className="chips">
             {topics.map((t) => {
               const ids = patterns.filter((p) => p.topic === t.slug).map((p) => p.id);
@@ -183,6 +189,18 @@ export default function Practice({ items, patterns, topics, base }: Props) {
           <button type="button" className="solid" disabled={!levels.length && kind !== 'contest' && kind !== 'review'} onClick={() => start(kind, chosen)}>{set && done < set.ids.length ? 'Replace the current set' : 'Get my set'}</button>
           <span role="status">{note}</span>
         </p>
+      </section>
+
+      <section id="mistakes">
+        <h2>Mistake log</h2>
+        {wrote.length ? <p className="soft map-help">Your own words on what you missed, most frequent pattern first. Read it before a contest or an interview. Empty a line to remove it.</p> : <p className="soft map-help">Nothing here yet. When you needed a hint or the solution, write one line on what you missed. It is collected here and shown again when the problem comes back.</p>}
+        {wrote.map(({ pattern, notes }) => (
+          <details className="mistakes" key={pattern}>
+            <summary>{info.get(pattern)!.title} <span className="soft">{many(notes.length, 'note')}</span></summary>
+            <ul>{notes.map((e) => <Mistake key={`${e.id} ${e.day}`} entry={e} title={byId.get(e.id)!.title} href={`${base}/${e.id}`} write={write} />)}</ul>
+            <p><button type="button" onClick={() => start('focus', [pattern])}>Practise this</button> <a href={info.get(pattern)!.note.href}>{info.get(pattern)!.note.title}</a></p>
+          </details>
+        ))}
       </section>
 
       <section>
@@ -221,6 +239,16 @@ export default function Practice({ items, patterns, topics, base }: Props) {
 
       <Backup save={save} replace={(s) => change(() => s)} known={(id) => byId.has(id)} />
     </div>
+  );
+}
+
+/** One line of the mistake log. It is saved on leaving the field, so that emptying it to write something new does not remove it. */
+function Mistake({ entry, title, href, write }: { entry: Entry; title: string; href: string; write: (id: string, day: string, text: string) => void }) {
+  return (
+    <li>
+      <span><a href={href}>{title}</a> <small className="soft">{day(entry.day)}</small></span>
+      <input type="text" key={entry.note} maxLength={NOTE_LENGTH} defaultValue={entry.note} aria-label={`Your note on ${title}`} onBlur={(e) => e.target.value !== entry.note && write(entry.id, entry.day, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+    </li>
   );
 }
 

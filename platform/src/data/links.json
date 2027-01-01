@@ -436,5 +436,18 @@
   "graphs/is-graph-bipartite-bfs": "https://leetcode.com/problems/is-graph-bipartite/",
   "dynamic-programming/maximum-sum-increasing-subsequence": "https://www.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
   "dynamic-programming/super-egg-drop": "https://leetcode.com/problems/super-egg-drop/",
-  "dynamic-programming/maximum-profit-in-job-scheduling": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+  "dynamic-programming/maximum-profit-in-job-scheduling": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+  "advanced-topics/range-sum-query-mutable": "https://leetcode.com/problems/range-sum-query-mutable/",
+  "advanced-topics/count-of-smaller-numbers-after-self": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+  "advanced-topics/dynamic-range-minimum-queries": "https://cses.fi/problemset/task/1649",
+  "advanced-topics/range-add-and-range-sum": "https://www.spoj.com/problems/HORRIBLE/",
+  "advanced-topics/longest-increasing-subsequence-ii": "https://leetcode.com/problems/longest-increasing-subsequence-ii/",
+  "advanced-topics/repeated-dna-sequences": "https://leetcode.com/problems/repeated-dna-sequences/",
+  "advanced-topics/longest-duplicate-substring": "https://leetcode.com/problems/longest-duplicate-substring/",
+  "advanced-topics/exponentiation-ii": "https://cses.fi/problemset/task/1712",
+  "advanced-topics/binomial-coefficients": "https://cses.fi/problemset/task/1079",
+  "advanced-topics/number-of-ways-to-reorder-array-to-get-same-bst": "https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/",
+  "advanced-topics/kth-ancestor-of-a-tree-node": "https://leetcode.com/problems/kth-ancestor-of-a-tree-node/",
+  "advanced-topics/company-queries-ii": "https://cses.fi/problemset/task/1688",
+  "advanced-topics/distance-queries": "https://cses.fi/problemset/task/1135"
 }

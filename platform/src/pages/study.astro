@@ -22,7 +22,9 @@ const sections = [
 const inTopic = (slug: string) => patterns.filter((p) => p.topic === slug);
 const own = (id: string) => items.filter((i) => i.pattern === id);
 const topic = (slug: string) => modules.find((m) => m.slug === slug)!;
-const enough = patterns.reduce((n, p) => n + Math.min(3, own(p.id).length), 0);
+const core = patterns.filter((p) => !p.extra);
+const coreItems = items.filter((i) => core.some((p) => p.id === i.pattern)).length;
+const enough = core.reduce((n, p) => n + Math.min(3, own(p.id).length), 0);
 const hours = (n: number) => Math.round((n * 40) / 60 / 10) * 10;
 const example = problems.find((p) => p.route === '/sliding-window-and-two-pointers/max-consecutive-ones-iii')!;
 const guide = url('/complexity-analysis');
@@ -74,11 +76,8 @@ const research = [
 ];
 
 const beyond = [
-  ['Modular arithmetic and combinations', 'https://cp-algorithms.com/combinatorics/binomial-coefficients.html'],
-  ['Fenwick tree', 'https://cp-algorithms.com/data_structures/fenwick.html'],
-  ['Segment tree', 'https://cp-algorithms.com/data_structures/segment_tree.html'],
-  ['LCA with binary lifting', 'https://cp-algorithms.com/graph/lca_binary_lifting.html'],
-  ['String hashing', 'https://cp-algorithms.com/string/string-hashing.html'],
+  ['Sparse table', 'https://cp-algorithms.com/data_structures/sparse-table.html'],
+  ['Suffix array', 'https://cp-algorithms.com/string/suffix-array.html'],
   ['Maximum flow', 'https://cp-algorithms.com/graph/edmonds_karp.html'],
   ['Game theory', 'https://cp-algorithms.com/game_theory/sprague-grundy-nim.html'],
   ['Convex hull', 'https://cp-algorithms.com/geometry/convex-hull.html'],
@@ -118,7 +117,7 @@ const beyond = [
         <ol class="stages">
           {STAGES.map((s, i) => (
             <li>
-              <h3><span>{i + 1}</span>{s.title}</h3>
+              <h3><span>{i + 1}</span>{s.title}{s.extra && <small class="soft">&nbsp;optional</small>}</h3>
               <p>{s.why}</p>
               {s.topics.map((t) => (
                 <div class="stage-topic">
@@ -197,7 +196,7 @@ const beyond = [
         <pre class="text">{`Signal    contiguous + longest + "at most k"
 Idea      window; shrink from the left while there are more than k zeros
 Mistake   updated the answer before shrinking`}</pre>
-        <p>Read the list of mistakes once a week. You will find that you make the same four or five again and again.</p>
+        <p>The practice page keeps this line for you in its <a href={`${url('/practice')}#mistakes`}>mistake log</a>, and shows it again when the problem comes back. Read the log once a week. You will find that you make the same four or five again and again.</p>
 
         <h2 id="week">A week that works</h2>
         <p>Regular short sessions beat one long day. A session of 90 minutes can look like this:</p>
@@ -215,7 +214,7 @@ Mistake   updated the answer before shrinking`}</pre>
             <tr><td>7</td><td>Free. Rest is part of the plan.</td></tr>
           </tbody>
         </table>
-        <p>How long does it take? Bringing every pattern to "Solid" needs about {enough} problems. At 40 minutes each, that is around {hours(enough)} hours without the reviews: about {Math.round(hours(enough) / 10)} weeks at 10 hours a week, or {Math.round(hours(enough) / 5)} weeks at 5. All {items.length} different problems take around {hours(items.length)} hours. This is a rough estimate. Beginners need longer at first.</p>
+        <p>How long does it take? Without the contest stage, bringing every pattern to "Solid" needs about {enough} problems. At 40 minutes each, that is around {hours(enough)} hours without the reviews: about {Math.round(hours(enough) / 10)} weeks at 10 hours a week, or {Math.round(hours(enough) / 5)} weeks at 5. All {coreItems} different problems take around {hours(coreItems)} hours. This is a rough estimate. Beginners need longer at first.</p>
 
         <h2 id="science">What the research says</h2>
         <p>The method above rests on these findings. Most come from school and university subjects and not from programming, so take them as good evidence and not as proof.</p>
@@ -227,7 +226,7 @@ Mistake   updated the answer before shrinking`}</pre>
         </ul>
 
         <h2 id="next">Interviews and contests</h2>
-        <p>Both need the same base: all seven stages, with most patterns at "Solid". After that, the training differs.</p>
+        <p>Both need the same base: stages 1 to {STAGES.filter((s) => !s.extra).length}, with most patterns at "Solid". After that, the training differs.</p>
         <h3>For interviews</h3>
         <ul>
           <li>Work through the <a href={url('/tracker/sde')}>SDE sheet</a>. It is the short list of problems that are asked often.</li>
@@ -242,7 +241,7 @@ Mistake   updated the answer before shrinking`}</pre>
           <li>Practise on problems you solve about half of the time. On Codeforces, that is a little above your own rating.</li>
           <li>Work through the <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES problem set ↗</a>. The free <a href="https://cses.fi/book/book.pdf" target="_blank" rel="noopener">Competitive Programmer's Handbook ↗</a> was written to go with it.</li>
         </ul>
-        <p>Contests also use topics that this site does not cover yet. Learn them in about this order:</p>
+        <p>When the base is firm, take up the contest stage: <a href={url('/advanced-topics')}>Fenwick and segment trees, string hashing, counting modulo a prime and binary lifting</a>. After that, these topics are still missing here. Learn them in about this order:</p>
         <p class="pills">{beyond.map(([t, href]) => <a href={href} target="_blank" rel="noopener">{t} ↗</a>)}</p>
 
         <div class="begin">
