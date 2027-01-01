@@ -1,5 +1,6 @@
 // The order of topics in the study guide. Every topic with patterns appears in exactly one stage.
-export type Stage = { title: string; topics: string[]; why: string; ready: string };
+/** extra: only for contests. Left out of the A2Z tracker, of time estimates, and of practice sets unless chosen. */
+export type Stage = { title: string; topics: string[]; why: string; ready: string; extra?: boolean };
 export const STAGES: Stage[] = [
   { title: 'Foundations', topics: ['dsa-fundamentals', 'sorting-algorithms'],
     why: 'Loops, simple recursion and sorting are used in everything that follows. Read the complexity guide alongside: without it you cannot judge whether an idea is good enough.',
@@ -22,4 +23,8 @@ export const STAGES: Stage[] = [
   { title: 'Dynamic programming', topics: ['dynamic-programming'],
     why: 'It comes last because it is recursion plus memory, and both must be easy by then. Always go from recursion to memo to table.',
     ready: 'You can write down state, choices and base case in words, and only then the code.' },
+  { title: 'For contests', topics: ['advanced-topics'], extra: true,
+    why: 'Interviews rarely ask for these. In contests they turn a correct but slow idea into one that passes. Each builds on something earlier: sums of beginnings, halving, trees and remainders.',
+    ready: 'You can write a segment tree from an empty file in ten minutes, and say when a Fenwick tree is enough.' },
 ];
+export const EXTRA = STAGES.filter((s) => s.extra).flatMap((s) => s.topics);

@@ -7,7 +7,7 @@ import links from '../src/data/links.json' with { type: 'json' };
 import { PATTERNS } from '../src/data/patterns.ts';
 import { QUESTIONS } from '../src/data/quiz.ts';
 import { STAGES } from '../src/data/roadmap.ts';
-import { comesBack, type Entry, history, type Item, levelFor, type Level, milestones, nextQuestion, parseSave, pickSet, points, rankOf, record, type Save, startOf, stepsOf, streak } from '../src/lib/practice.ts';
+import { annotate, comesBack, type Entry, history, type Item, lastNote, levelFor, type Level, milestones, mistakes, NOTE_LENGTH, nextQuestion, parseSave, pickSet, points, rankOf, record, type Save, startOf, stepsOf, streak } from '../src/lib/practice.ts';
 import { addDays } from '../src/lib/progress.ts';
 import { buildCatalog } from './catalog.ts';
 
@@ -179,6 +179,23 @@ test('damaged saved data is skipped', () => {
   assert.deepEqual(s.log, [e('a', today)]);
   assert.deepEqual(s.set, { kind: 'focus', ids: ['a'], hints: {}, results: {}, start: 0 });
   assert.deepEqual(Object.keys(s.quiz), ['x']);
+});
+
+test('notes on mistakes stay with their result and survive saving', () => {
+  const set: Save['set'] = { kind: 'review', ids: ['a', 'b'], hints: {}, results: {}, start: 0 };
+  let s = save([e('a', '2026-12-01', 'solution'), e('b', '2026-12-02', 'hint')], set);
+  s = annotate(s, 'a', '2026-12-01', 'forgot the empty case');
+  s = annotate(record(s, 'a', 'hint', today), 'a', today, 'x'.repeat(NOTE_LENGTH + 50));
+  assert.equal(s.log.length, 3);
+  assert.equal(s.log[0].note, 'forgot the empty case');
+  assert.equal(lastNote(s.log.filter((x) => x.id === 'a'))!.note!.length, NOTE_LENGTH);
+  assert.equal(record(s, 'a', 'solution', today).log[2].note, s.log[2].note, 'correcting the result keeps the note');
+  assert.deepEqual(parseSave(JSON.stringify(s)).log, s.log);
+  assert.ok(!('note' in annotate(s, 'a', today, '  ').log[2]), 'blank text removes it');
+  assert.equal(annotate(s, 'nobody', today, 'x'), s);
+  const p = mistakes(annotate(s, 'b', '2026-12-02', 'off by one').log, (id) => ({ a: 'P', b: 'Q' })[id]);
+  assert.deepEqual(p.map((x) => [x.pattern, ...x.notes.map((n) => n.day)]), [['P', today, '2026-12-01'], ['Q', '2026-12-02']]);
+  assert.deepEqual(parseSave(JSON.stringify({ log: [{ ...e('a', today), note: 5 }, { ...e('a', today), note: ' ' }] })).log, [e('a', today), e('a', today)]);
 });
 
 test('the quiz asks what was missed more often, and never twice in a row', () => {

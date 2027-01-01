@@ -7,7 +7,7 @@ import { VIZ, vizById } from '../src/viz/index.ts';
 import { buildCatalog } from './catalog.ts';
 import { pageCode } from './page-code.ts';
 
-const FULL = ['arrays', 'binary-search', 'strings', 'linked-list', 'bit-manipulation', 'binary-search-trees', 'stacks-and-queues', 'sliding-window-and-two-pointers', 'greedy-algorithms', 'recursion', 'binary-trees', 'heaps', 'graphs', 'dynamic-programming', 'tries'];
+const FULL = ['arrays', 'binary-search', 'strings', 'linked-list', 'bit-manipulation', 'binary-search-trees', 'stacks-and-queues', 'sliding-window-and-two-pointers', 'greedy-algorithms', 'recursion', 'binary-trees', 'heaps', 'graphs', 'dynamic-programming', 'tries', 'advanced-topics'];
 const covered = buildCatalog().problems.filter((p) => FULL.includes(p.module));
 const sources = new Map<string, string[]>();
 const codeOf = (v: Viz) => {
@@ -1210,6 +1210,30 @@ compare('trie-distinct-substrings', () => { const s = word(rnd(1, 6), 'ab'); ret
 compare('trie-max-xor', arr(() => list(rnd(1, 7), 0, 31), (a) => Math.max(...a.flatMap((x) => a.map((y) => x ^ y)))));
 compare('trie-xor-queries', () => { const a = list(rnd(1, 7), 0, 31); const qs = Array.from({ length: rnd(1, 5) }, () => list(2, 0, 31)); return [{ arr: a, qs }, csv(qs.map(([x, m]) => Math.max(-1, ...a.filter((y) => y <= m).map((y) => x ^ y))))]; });
 
+// advanced topics
+const calls = (n: number, one: () => string) => Array.from({ length: n }, one).join(', ');
+const between = (n: number) => asc([rnd(0, n - 1), rnd(0, n - 1)]);
+for (const [id, ask, best] of [['fenwick-sum', 'sum', add], ['segment-min', 'min', (a: number[]) => Math.min(...a)]] as [string, string, (a: number[]) => number][])
+  compare(id, () => { const arr = list(rnd(1, 8), -20, 20); const now = [...arr]; const got: number[] = []; const ops = calls(rnd(1, 6), () => { if (rnd(0, 2)) { const [l, r] = between(now.length); got.push(best(now.slice(l, r + 1))); return `${ask} ${l} ${r}`; } const i = rnd(0, now.length - 1); now[i] = rnd(-20, 20); return `set ${i} ${now[i]}`; }); return [{ arr, ops }, csv(got) || 'none']; });
+compare('segment-lazy', () => { const n = rnd(1, 8); const now = Array(n).fill(0); const got: number[] = []; const ops = calls(rnd(1, 7), () => { const [l, r] = between(n); if (rnd(0, 1)) { got.push(add(now.slice(l, r + 1))); return `sum ${l} ${r}`; } const v = rnd(-9, 9); for (let i = l; i <= r; i++) now[i] += v; return `add ${l} ${r} ${v}`; }); return [{ n, ops }, csv(got) || 'none']; });
+compare('count-smaller-after', arr(() => list(rnd(1, 8), -5, 5), (a) => csv(a.map((x, i) => a.slice(i + 1).filter((y) => y < x).length))));
+compare('lis-limited', () => { const a = list(rnd(1, 8), 1, 7); const k = rnd(1, 7); const all = Array.from({ length: 1 << a.length }, (_, m) => a.filter((_, i) => (m >> i) & 1)); return [{ arr: a, k }, Math.max(...all.filter((c) => c.every((x, i) => !i || (x > c[i - 1] && x - c[i - 1] <= k))).map((c) => c.length))]; });
+const pieces = (s: string, L: number) => Array.from({ length: Math.max(0, s.length - L + 1) }, (_, i) => s.slice(i, i + L));
+compare('dna-repeats', () => { const s = word(rnd(1, 16), 'ACGT'.slice(0, rnd(2, 4))); const L = rnd(1, 6); const w = pieces(s, L); return [{ s, L }, [...new Set(w.filter((x, i) => w.indexOf(x) !== i))].sort().join(' ') || 'none']; }, (x: string) => x.split(' ').sort().join(' '));
+compare('longest-repeat', () => { const s = word(rnd(1, 11), 'abc'); const twice = Array.from({ length: s.length }, (_, L) => pieces(s, L + 1)).map((w) => w.filter((x, i) => w.indexOf(x) !== i)).filter((w) => w.length); return [{ s }, (x: string) => (twice.length ? twice.at(-1)!.includes(x) : x === 'none')]; });
+compare('power-tower', () => { const [a, b, c] = [rnd(0, 12), rnd(0, 5), rnd(0, 5)]; return [{ a, b, c }, Number(BigInt(a) ** BigInt(b ** c) % 1000000007n)]; });
+test('power-tower: a huge exponent', () => assert.equal(vizById('power-tower').build({ a: 123456789, b: 987654321, c: 555555555 }).at(-1)!.vars!.ans, 199757174));
+compare('binomial', () => { const n = rnd(1, 12); const a = rnd(0, n); const b = rnd(0, 12); let c = 0; for (let m = 0; m < 1 << a; m++) if (pop(m) === b) c++; return [{ n, a, b }, c]; });
+/** The shape of the tree that inserting in this order gives. */
+const bstOf = (a: number[]): string => (a.length ? `${a[0]}(${bstOf(a.filter((x) => x < a[0]))},${bstOf(a.filter((x) => x > a[0]))})` : '');
+const ordersOf = (a: number[]): number[][] => (a.length ? a.flatMap((x, i) => ordersOf(a.filter((_, j) => j !== i)).map((p) => [x, ...p])) : [[]]);
+compare('same-bst', () => { const n = rnd(1, 6); const a = distinct(n, 1, n); return [{ arr: a }, ordersOf(a).filter((o) => bstOf(o) === bstOf(a)).length - 1]; });
+const family = () => [-1, ...Array.from({ length: rnd(1, 9) }, (_, i) => rnd(Math.max(0, i - 2), i))];
+const above = (par: number[], v: number): number[] => (v < 0 ? [] : [v, ...above(par, par[v])]);
+compare('kth-ancestor', () => { const par = family(); const node = rnd(0, par.length - 1); const k = rnd(0, 11); return [{ par, node, k }, above(par, node)[k] ?? -1]; });
+compare('lca-lifting', () => { const par = family(); const [a, b] = list(2, 0, par.length - 1); return [{ par, a, b }, above(par, a).find((x) => above(par, b).includes(x))]; });
+compare('tree-distance', () => { const par = family().slice(0, 9); const n = par.length; const names = [0, ...distinct(n - 1, 1, n - 1)]; const edges = shuffle(par.map((_, i) => i).slice(1)).map((i) => (rnd(0, 1) ? [names[i], names[par[i]]] : [names[par[i]], names[i]])); const [a, b] = list(2, 0, n - 1); const [x, y] = [above(par, a), above(par, b)]; return [{ n, edges, a: names[a], b: names[b] }, x.filter((v) => !y.includes(v)).length + y.filter((v) => !x.includes(v)).length]; });
+
 // problems that came with the SDE sheet
 compare('find-duplicate', () => { const n = rnd(1, 8); const d = rnd(1, n); const rest = distinct(n, 1, n).map((x) => (rnd(0, 3) ? x : d)); return [{ arr: shuffle([d, ...rest]) }, d]; });
 compare('merge-two-lists', () => { const [a, b] = [asc(list(rnd(0, 6), 0, 20)), asc(list(rnd(0, 6), 0, 20))]; return [{ a, b }, csv(asc([...a, ...b])) || 'empty']; });
@@ -1305,6 +1329,8 @@ test('impossible input is turned down with a message', () => {
     ['find-duplicate', { arr: [1, 2, 3] }], ['find-duplicate', { arr: [1, 1, 2, 2] }], ['merge-two-lists', { a: [2, 1], b: [] }], ['merge-k-arrays', { rows: '3, 1' }], ['permutations', { arr: [1, 1] }], ['kth-permutation', { n: 3, k: 7 }],
     ['celebrity', { m: [[0, 1]] }], ['distinct-in-window', { arr: [1], k: 2 }], ['next-right-pointers', { level: [1, 2] }], ['sorted-array-to-bst', { arr: [1, 1] }], ['bst-kth-largest', { level: [1, 2], k: 1 }], ['bst-pred-succ', { level: [1, -3], key: 1 }],
     ['clone-graph', { n: 3, edges: [[1, 2]] }], ['bipartite-bfs', { n: 2, edges: [[0, 2]] }], ['dp-egg-drop', { k: 1, n: 90 }], ['dp-job-scheduling', { s: [3], e: [3], p: [1] }],
+    ['fenwick-sum', { arr: [1, 2], ops: 'sum 0 2' }], ['fenwick-sum', { arr: [1, 2], ops: 'sum 1 0' }], ['segment-min', { arr: [1], ops: 'set 1 5' }], ['segment-lazy', { n: 3, ops: 'add 0 3 1' }], ['segment-lazy', { n: 3, ops: 'add 0 1 500' }],
+    ['binomial', { n: 3, a: 4, b: 1 }], ['same-bst', { arr: [1, 3] }], ['kth-ancestor', { par: [0, 0], node: 0, k: 1 }], ['kth-ancestor', { par: [-1, 0], node: 2, k: 1 }], ['lca-lifting', { par: [-1, 2, 0], a: 0, b: 1 }], ['tree-distance', { n: 3, edges: [[0, 1]], a: 0, b: 1 }],
     ['trie', { ops: Array(11).fill('search a').join(', ') }], ['trie-all-prefixes', { list: 'a b c d e f g h i' }],
   ];
   for (const [id, args] of bad) assert.equal(typeof vizById(id).check!(args), 'string', id);

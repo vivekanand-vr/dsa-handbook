@@ -1,3 +1,4 @@
+import advanced from './advanced.ts';
 import arrayBasics from './array-basics.ts';
 import arrayHard from './array-hard.ts';
 import arrays from './arrays.ts';
@@ -33,6 +34,6 @@ import trees from './trees.ts';
 import tries from './tries.ts';
 import windows from './windows.ts';
 
-export const VIZ: Viz[] = [...sorting, ...arrayBasics, ...arrayHard, ...arrays, ...binarySearch, ...strings, ...linkedList, ...recursion, ...linear, ...stacks, ...caches, ...windows, ...greedy, ...bits, ...trees, ...binaryTrees, ...bst, ...heaps, ...graphs, ...graphTraversal, ...graphOrder, ...graphPaths, ...graphSets, ...dp, ...dpGrids, ...dpSubsets, ...dpStrings, ...dpStocks, ...dpLis, ...dpPartition, ...tries, ...sdeSequences, ...sdeTreesGraphs];
+export const VIZ: Viz[] = [...sorting, ...arrayBasics, ...arrayHard, ...arrays, ...binarySearch, ...strings, ...linkedList, ...recursion, ...linear, ...stacks, ...caches, ...windows, ...greedy, ...bits, ...trees, ...binaryTrees, ...bst, ...heaps, ...graphs, ...graphTraversal, ...graphOrder, ...graphPaths, ...graphSets, ...dp, ...dpGrids, ...dpSubsets, ...dpStrings, ...dpStocks, ...dpLis, ...dpPartition, ...tries, ...sdeSequences, ...sdeTreesGraphs, ...advanced];
 export const vizById = (id: string) => VIZ.find((v) => v.id === id)!;
 export const vizForFile = (file: string) => VIZ.find((v) => v.file === file);

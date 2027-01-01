@@ -1758,5 +1758,57 @@
  "Module 17-Tries/02-Problems/05-maximum_xor_with_element_from_array.cpp": {
   "hash": "9b11770997f1",
   "output": "answers: 3 3 7\nanswers: 15 -1 5"
+ },
+ "Module 18-Advanced Topics/01-Fenwick Tree/01-range_sum_query_mutable.cpp": {
+  "hash": "4ac75fcb71ea",
+  "output": "sumRange(0, 2) = 9\nafter update(1, 2): 8\nsumRange(1, 1) = 2"
+ },
+ "Module 18-Advanced Topics/01-Fenwick Tree/02-count_of_smaller_numbers_after_self.cpp": {
+  "hash": "4fad9c670b84",
+  "output": "2 1 1 0 \n0 0 \n4 0 2 0 0"
+ },
+ "Module 18-Advanced Topics/02-Segment Tree/01-dynamic_range_minimum_queries.cpp": {
+  "hash": "ccd171c148e7",
+  "output": "query(0, 3) = 2\nquery(0, 3) = 3\nquery(3, 7) = 1"
+ },
+ "Module 18-Advanced Topics/02-Segment Tree/02-range_add_and_range_sum.cpp": {
+  "hash": "ae7808dab4b0",
+  "output": "sum(7, 7) = 80\nsum(3, 6) = 386\nsum(0, 7) = 588"
+ },
+ "Module 18-Advanced Topics/02-Segment Tree/03-longest_increasing_subsequence_II.cpp": {
+  "hash": "d1d493963040",
+  "output": "5\n4\n1"
+ },
+ "Module 18-Advanced Topics/03-String Hashing/01-repeated_dna_sequences.cpp": {
+  "hash": "d375f7101b4b",
+  "output": "AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT: AAAAACCCCC CCCCCAAAAA \nAAAAAAAAAAAAA: AAAAAAAAAA \nACGT: none"
+ },
+ "Module 18-Advanced Topics/03-String Hashing/02-longest_duplicate_substring.cpp": {
+  "hash": "ed39a484ae89",
+  "output": "banana: \"ana\"\nabcd: \"\"\naaaaa: \"aaaa\"\nmississippi: \"issi\""
+ },
+ "Module 18-Advanced Topics/04-Modular Arithmetic/01-exponentiation_II.cpp": {
+  "hash": "2844930fbe9b",
+  "output": "2187\n50625\n763327764\n1"
+ },
+ "Module 18-Advanced Topics/04-Modular Arithmetic/02-binomial_coefficients.cpp": {
+  "hash": "d978f62dabdb",
+  "output": "C(5, 3) = 10\nC(8, 1) = 8\nC(9, 5) = 126\nC(1000000, 500000) = 996692777"
+ },
+ "Module 18-Advanced Topics/04-Modular Arithmetic/03-number_of_ways_to_reorder_array_to_get_same_bst.cpp": {
+  "hash": "bfa8feeb4e51",
+  "output": "1\n5\n0"
+ },
+ "Module 18-Advanced Topics/05-Binary Lifting/01-kth_ancestor_of_a_tree_node.cpp": {
+  "hash": "95425e245a10",
+  "output": "1\n0\n-1"
+ },
+ "Module 18-Advanced Topics/05-Binary Lifting/02-company_queries_II.cpp": {
+  "hash": "641f66c6e34d",
+  "output": "lca(3, 4) = 2\nlca(1, 3) = 0\nlca(2, 4) = 2"
+ },
+ "Module 18-Advanced Topics/05-Binary Lifting/03-distance_queries.cpp": {
+  "hash": "41f08108ec80",
+  "output": "distance(0, 2) = 1\ndistance(1, 4) = 3\ndistance(3, 4) = 2"
  }
 }

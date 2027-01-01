@@ -8,7 +8,8 @@ export type Item = { id: string; title: string; level: Level; pattern: string; l
 export type Counted = Pick<Item, 'id' | 'level' | 'named'>;
 export type Result = 'alone' | 'hint' | 'solution';
 export type Kind = 'focus' | 'mixed' | 'contest' | 'review';
-export type Entry = { id: string; day: string; result: Result; kind: Kind };
+/** `note` is the learner's own line on what they missed. */
+export type Entry = { id: string; day: string; result: Result; kind: Kind; note?: string };
 export type SetState = { kind: Kind; ids: string[]; hints: Record<string, number>; results: Record<string, Result>; start: number; end?: number };
 export type Save = { log: Entry[]; set: SetState | null; quiz: Record<string, { right: number; wrong: number; day: string }> };
 
@@ -17,6 +18,7 @@ export const CONTEST_MINUTES = 100;
 export const RANKS = ['New', 'Started', 'Solid', 'Mastered'] as const;
 /** Days between two solves before the second one proves that something was remembered. */
 export const COMEBACK = 7;
+export const NOTE_LENGTH = 300;
 const LEVELS: Level[] = ['Easy', 'Medium', 'Hard'];
 const RESULTS: Result[] = ['alone', 'hint', 'solution'];
 const KINDS: Kind[] = ['focus', 'mixed', 'contest', 'review'];
@@ -35,7 +37,8 @@ export function parseSave(text: string | null, known: (id: string) => boolean = 
     raw = {};
   }
   const o = isObject(raw) ? raw : {};
-  const log = (Array.isArray(o.log) ? o.log : []).filter((e: any): e is Entry => isObject(e) && typeof e.id === 'string' && isDay(e.day) && RESULTS.includes(e.result) && KINDS.includes(e.kind));
+  const log = (Array.isArray(o.log) ? o.log : []).filter((e: any): e is Entry => isObject(e) && typeof e.id === 'string' && isDay(e.day) && RESULTS.includes(e.result) && KINDS.includes(e.kind))
+    .map(({ note, ...e }) => (typeof note === 'string' && note.trim() ? { ...e, note: note.slice(0, NOTE_LENGTH) } : e));
   let set: SetState | null = null;
   if (isObject(o.set) && KINDS.includes(o.set.kind) && Array.isArray(o.set.ids)) {
     const ids = o.set.ids.filter((id: unknown) => typeof id === 'string' && known(id));
@@ -215,6 +218,27 @@ export function record(save: Save, id: string, result: Result, today: string): S
     if (at >= 0) log[at] = { ...log[at], result };
   } else log.push({ id, day: today, result, kind: set.kind });
   return { ...save, log, set: { ...set, results: { ...set.results, [id]: result } } };
+}
+
+/** Writes, changes or (with blank text) removes the note of the entry for `id` on `day`. */
+export function annotate(save: Save, id: string, day: string, text: string): Save {
+  const at = save.log.findLastIndex((e) => e.id === id && e.day === day);
+  if (at < 0) return save;
+  const { note: _, ...entry } = save.log[at];
+  const log = [...save.log];
+  log[at] = text.trim() ? { ...entry, note: text.slice(0, NOTE_LENGTH) } : entry;
+  return { ...save, log };
+}
+/** The latest note on a problem. */
+export const lastNote = (entries: Entry[] = []) => entries.findLast((e) => e.note);
+/** All notes, newest first, under the pattern they belong to. Patterns with the most notes come first. */
+export function mistakes(log: Entry[], patternOf: (id: string) => string | undefined): { pattern: string; notes: Entry[] }[] {
+  const by = new Map<string, Entry[]>();
+  for (const e of log.toReversed()) {
+    const p = e.note && patternOf(e.id);
+    if (p) by.set(p, [...(by.get(p) ?? []), e]);
+  }
+  return [...by].map(([pattern, notes]) => ({ pattern, notes: notes.sort((a, b) => b.day.localeCompare(a.day)) })).sort((a, b) => b.notes.length - a.notes.length);
 }
 
 /** The next quiz question: never answered or often missed ones come first, and never the same twice in a row. */

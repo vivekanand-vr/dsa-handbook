@@ -14,9 +14,9 @@ export const inModule = (slug: string) => problems.filter((p) => p.module === sl
 export const notesOf = (slug: string) => notes.filter((n) => n.module === slug);
 export const outputOf = (p: Entry) => (outputs as Record<string, { output?: string }>)[p.file]?.output ?? '';
 
-/** Where to solve it: always LeetCode or GeeksforGeeks. */
+/** Where to solve it. */
 export const linkOf = (p: Entry) => (links as Record<string, string>)[p.route.slice(1)];
-const SITES = { 'leetcode.com': 'LeetCode', 'geeksforgeeks.org': 'GeeksforGeeks', 'takeuforward.org': 'takeUforward', 'interviewbit.com': 'InterviewBit', 'spoj.com': 'SPOJ' };
+const SITES = { 'leetcode.com': 'LeetCode', 'geeksforgeeks.org': 'GeeksforGeeks', 'takeuforward.org': 'takeUforward', 'interviewbit.com': 'InterviewBit', 'spoj.com': 'SPOJ', 'cses.fi': 'CSES' };
 export const siteOf = (link: string) => Object.entries(SITES).find(([host]) => link.includes(host))?.[1] ?? 'the web';
 
 export const BOOKS = [
